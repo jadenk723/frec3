@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FREC 3 prep course</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b5c44">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="FREC 3">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1512);--ink:light-dark(#0f1a17,#e7efe9);--mut:light-dark(#47564f,#a7b7af);--card:light-dark(#f1f6f2,#13221d);--line:light-dark(#d5dfd9,#25392f);--g:#0b5c44;--gd:light-dark(#0b5c44,#0f3a2d);--gt:light-dark(#0b5c44,#7fd3ad);--y:#e4ee1e;--r:#d42a1f;--rt:light-dark(#c0241a,#ff7a6e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.05;margin:0 0 .4em}
+h2{font-size:clamp(28px,4vw,40px);font-weight:800}
+h3{font-size:20px;font-weight:700;margin-top:1.2em}
+a{color:var(--gt)}
+button{font:inherit}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.alt-bg{background:var(--card)}
+.in{max-width:1240px;margin:0 auto}
+.btn{min-height:48px;padding:10px 18px;border:0;border-radius:10px;background:var(--y);color:#0b2a20;font-weight:700;cursor:pointer}
+.btn.alt{background:var(--g);color:#fff}
+.btn.ghost{background:transparent;color:var(--gt);border:2px solid currentColor;min-height:44px;padding:8px 14px}
+.btn:disabled{opacity:.45;cursor:default}
+.link{background:none;border:0;color:var(--mut);text-decoration:underline;min-height:44px;padding:0 8px;cursor:pointer}
+button:focus-visible,summary:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--r);outline-offset:2px}
+.scroll{overflow-x:auto}.scroll a{flex:none}
+.lead{color:var(--mut);max-width:65ch;margin:0}
+.small{font-size:14px;color:var(--mut)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.chk{display:flex;align-items:flex-start;gap:10px;min-height:44px;font-weight:600;cursor:pointer;padding-top:10px}
+.chk input{flex:none;width:22px;height:22px;margin:0;accent-color:#0b5c44}
+.tick[data-done=true]::after{content:attr(data-l);background:var(--y);color:#0b2a20;font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;white-space:nowrap}
+.trap b{color:var(--rt)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;white-space:normal;color:var(--mut);font-size:13px}.stack td:empty{display:none}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+.hero{background:var(--gd);color:#fff;padding-top:calc(clamp(28px,4vw,56px) + env(safe-area-inset-top,0px))}
+.hero .in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center}
+@media(max-width:760px){.hero .in{grid-template-columns:minmax(0,1fr)}}
+.hero h1{font-size:clamp(36px,5.5vw,52px);font-weight:900}
+.sub{font-size:17px;max-width:58ch;color:#e3f1ea;margin:0}
+.stats{display:flex;flex-wrap:wrap;gap:18px 32px;margin:22px 0}
+.stat b{display:block;font-size:24px;font-weight:800;color:var(--y);line-height:1.2}
+.stat span{font-size:14px;color:#cfe6db}
+.pb{height:8px;background:#ffffff33;border-radius:4px;margin-top:6px;width:150px;max-width:100%;overflow:hidden}
+.pb i{display:block;height:100%;width:0;background:var(--y);transition:width .3s}
+.acts{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.note{font-size:13px;color:#cfe6db;margin:16px 0 0;max-width:60ch}
+.abc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.abc div{background:var(--y);color:#0b2a20;border-radius:12px;padding:12px;min-height:clamp(100px,14vw,150px);display:flex;flex-direction:column;justify-content:space-between}
+.abc div:first-child{background:var(--r);color:#fff}
+.abc b{font-size:clamp(42px,7vw,72px);font-weight:900;line-height:1}
+.abc span{font-size:14px;font-weight:700;line-height:1.2}
+.batt{height:40px;background:repeating-conic-gradient(var(--y) 0 25%,#0b5c44 0 50%) 0 0/40px 40px}
+.hero .ghostw{display:inline-flex;align-items:center;text-decoration:none;border:2px solid #ffffff99}
+</style>
+<header class="hero band">
+  <div class="in">
+    <div>
+      <h1>FREC 3 prep course</h1>
+      <p class="sub">A full course that builds from Emergency First Aid at Work to FREC 3 standard: twelve modules, a skills lab, scenario drills and a 174-question mock exam, updated to the Resuscitation Council UK 2025 guidelines.</p>
+      <div class="stats">
+        <div class="stat"><b id="pn">0 of 12</b><span>Modules studied</span><div class="pb"><i id="pbar"></i></div></div>
+        <div class="stat"><b id="kn">0 of 20</b><span>Skills practised</span></div>
+        <div class="stat"><b id="best">Not taken yet</b><span>Best full mock</span></div>
+      </div>
+      <div class="acts">
+        <a href="#start" class="btn" style="display:inline-flex;align-items:center;text-decoration:none">Start here</a>
+        <button class="btn alt ghostw" id="full0">Full mock exam</button>
+      </div>
+      <p class="note">Unofficial study aid for personal revision, not produced by Qualsafe. Your centre's materials and instructors set the protocols and scope you're assessed on.</p>
+    </div>
+    <div class="abc" aria-label="The primary survey, &lt;C&gt;ABCDE">
+      <div><b>&lt;C&gt;</b><span>Catastrophic bleeding</span></div>
+      <div><b>A</b><span>Airway</span></div>
+      <div><b>B</b><span>Breathing</span></div>
+      <div><b>C</b><span>Circulation</span></div>
+      <div><b>D</b><span>Disability</span></div>
+      <div><b>E</b><span>Exposure</span></div>
+    </div>
+  </div>
+</header>
+<div class="batt" aria-hidden="true"></div>
+
+<style>
+nav.scroll{display:flex;gap:6px;padding:10px max(5vw,16px);border-bottom:1px solid var(--line);background:var(--bg)}
+nav a{padding:10px 14px;border-radius:999px;background:var(--card);color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;white-space:nowrap}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}html{scroll-padding-top:72px}}
+</style>
+<nav class="scroll" aria-label="Sections">
+  <a href="#start">Start here</a>
+  <a href="#plan">Study plan</a>
+  <a href="#modules">Modules</a>
+  <a href="#skills-lab">Skills lab</a>
+  <a href="#scenarios">Scenarios</a>
+  <a href="#numbers">Numbers</a>
+  <a href="#glossary">Glossary</a>
+  <a href="#assessed">Assessment</a>
+  <a href="#exam">Mock exam</a>
+</nav>
+
+<style>
+table{width:100%;border-collapse:collapse;margin-top:14px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--mut);font-weight:700}
+td b{color:var(--gt)}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px;margin:18px 0 0;padding:0;list-style:none;counter-reset:h}
+.how li{background:var(--card);border-radius:12px;padding:14px 16px;counter-increment:h}
+.how li::before{content:counter(h);display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--g);color:#fff;font-weight:800;margin-right:8px;font-size:14px}
+</style>
+<section class="band" id="start">
+  <div class="in">
+    <h2>Start here: from EFAW to FREC 3</h2>
+    <p class="lead">FREC 3 assumes you can already do the basics. What changes is that you become a responder who assesses, monitors and treats to a professional standard. This is what's new for you.</p>
+    <table class="stack" id="bridge"></table>
+    <h3>How to use this course</h3>
+    <ol class="how">
+      <li>Read a module. Each opens with what you already know from EFAW.</li>
+      <li>Tick it off, then do its quiz and flashcards.</li>
+      <li>Practise the matching skills out loud in the skills lab.</li>
+      <li>Talk through the scenario drills as if an assessor is watching.</li>
+      <li>Sit full mocks until you score 85% or more.</li>
+    </ol>
+  </div>
+</section>
+
+<style>
+.plan{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:8px 24px}
+.plan li{border-bottom:1px solid var(--line);padding-bottom:8px}
+.plan .chk{font-weight:400}
+.plan .chk b{display:block;color:var(--gt)}
+</style>
+<section class="band alt-bg" id="plan">
+  <div class="in">
+    <h2>Ten-week study plan</h2>
+    <p class="lead">About three to four hours a week. Tick each week off as you go; your progress is saved in this browser.</p>
+    <ul class="plan" id="planl"></ul>
+  </div>
+</section>
+
+<style>
+.mods{display:grid;gap:10px;margin-top:18px}
+.mod{background:var(--card);border-radius:14px}
+.mod>summary{display:flex;gap:14px;align-items:center;padding:14px 16px;cursor:pointer;list-style:none;min-height:64px}
+.mod>summary::-webkit-details-marker{display:none}
+.mod .n{flex:none;width:38px;height:38px;border-radius:50%;background:var(--g);color:#fff;display:grid;place-items:center;font-weight:800}
+.mod .mt{flex:1;font-weight:700;font-size:18px;line-height:1.25}
+.mod .mt small{display:block;font-weight:400;font-size:14px;color:var(--mut);margin-top:2px}
+.mod[open]>summary{border-bottom:1px solid var(--line)}
+.mod .body{padding:4px 18px 4px;max-width:80ch}
+.efaw{background:var(--bg);border-radius:10px;padding:12px 14px;margin:14px 0 4px}
+.efaw b{color:var(--gt)}
+.mod h4{font-size:18px;margin:20px 0 6px;color:var(--gt)}
+.mod ul{margin:0;padding-left:20px}
+.mod li{margin-bottom:8px}
+.mod .trap{margin:16px 0 8px}
+.mod .row{padding:0 18px 18px}
+</style>
+<section class="band" id="modules">
+  <div class="in">
+    <h2>The course in 12 modules</h2>
+    <p class="lead">Same order as the FREC 3 course. Each module takes about 35 to 55 minutes to read properly. Open one, read it, tick it off, then quiz yourself on just that topic.</p>
+    <div class="mods" id="mods"></div>
+  </div>
+</section>
+
+<style>
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:10px;margin-top:18px;align-items:start}
+.card{background:var(--bg);border-radius:14px;border:1px solid var(--line)}
+.card>summary{display:flex;gap:10px;justify-content:space-between;align-items:center;padding:14px 16px;cursor:pointer;font-weight:700;min-height:56px;list-style:none}
+.card>summary::-webkit-details-marker{display:none}
+.card>summary::before{content:"+";flex:none;width:26px;height:26px;border-radius:50%;background:var(--g);color:#fff;display:grid;place-items:center;font-weight:800;order:-1}
+.card[open]>summary::before{content:"–"}
+.card>summary span:first-of-type{flex:1}
+.card ol{margin:0;padding:4px 18px 0 40px}
+.card li{margin-bottom:8px}
+.card .look,.card .set,.card .small{margin:8px 16px}
+.card .look b{color:var(--gt)}
+.card .row{padding:0 16px 14px}
+.ans{margin:8px 16px 16px;background:var(--card);border-radius:10px}
+.ans summary{padding:12px 14px;cursor:pointer;font-weight:700;color:var(--gt);min-height:44px}
+.ans ol{padding:0 14px 0 36px}
+.ans .trap{margin:8px 14px 14px}
+</style>
+<section class="band alt-bg" id="skills-lab">
+  <div class="in">
+    <h2>Skills lab</h2>
+    <p class="lead">The procedures you'll be watched doing. Read the steps, then practise them out loud on a pillow or a willing friend until the order is automatic. Tick each one once you can do it without looking.</p>
+    <div class="cards" id="skills"></div>
+  </div>
+</section>
+
+<section class="band" id="scenarios">
+  <div class="in">
+    <h2>Scenario drills</h2>
+    <p class="lead">Practical assessments are scenarios. Read the set-up, say out loud exactly what you'd do using &lt;C&gt;ABCDE, then open the model answer and compare.</p>
+    <div class="cards" id="scen"></div>
+  </div>
+</section>
+
+<style>
+.nums{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:10px;margin-top:18px}
+.nums div{background:var(--bg);border-radius:12px;padding:14px 16px}
+.nums b{display:block;font-size:20px;font-weight:800;color:var(--gt);line-height:1.2;margin-bottom:4px}
+.nums span{font-size:14px;color:var(--mut)}
+</style>
+<section class="band alt-bg" id="numbers">
+  <div class="in">
+    <h2>Numbers to know cold</h2>
+    <p class="lead">These come up in the multiple-choice papers and the practicals. Read this sheet every day in the last two weeks.</p>
+    <div class="nums" id="nums"></div>
+  </div>
+</section>
+
+<style>
+.gsearch{width:100%;max-width:420px;min-height:48px;font-size:16px;padding:10px 14px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);margin-top:14px}
+dl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:0 28px;margin:14px 0 0}
+dl div{border-bottom:1px solid var(--line);padding:10px 0}
+dt{font-weight:800;color:var(--gt)}
+dd{margin:2px 0 0}
+</style>
+<section class="band" id="glossary">
+  <div class="in">
+    <h2>Glossary</h2>
+    <p class="lead">The medical language you'll hear on the course and see in the exam papers.</p>
+    <label for="gq" class="small" style="display:block;margin-top:14px">Search terms</label>
+    <input id="gq" class="gsearch" type="search" placeholder="For example: hypoxia" autocomplete="off">
+    <p class="small" id="gn"></p>
+    <dl id="gl"></dl>
+  </div>
+</section>
+
+<style>
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:8px 40px;margin-top:14px}
+.two ul{margin:0;padding-left:20px}
+.two li{margin-bottom:10px}
+</style>
+<section class="band alt-bg" id="assessed">
+  <div class="in">
+    <h2>How FREC 3 is assessed</h2>
+    <div class="two">
+      <ul>
+        <li><b>Theory:</b> three multiple-choice papers and one invigilated exam (anatomy and physiology), done during the course.</li>
+        <li><b>Practicals:</b> six practical assessments and skills tests: BLS and AED; airway and ventilation management; assessing and treating illness (asthma, anaphylaxis); assessing and treating trauma (head, spinal and limb injuries, manual in-line stabilisation, helmet removal).</li>
+        <li>The standard course usually runs over about five days; shorter fast-track versions exist for people with a similar qualification. Formats vary between centres, so check yours.</li>
+      </ul>
+      <ul>
+        <li>FREC 3 also exempts you from needing a separate First Aid at Work qualification.</li>
+        <li>In practicals, talk through &lt;C&gt;ABCDE out loud, fix each problem before moving on, reassess after every intervention and finish with a clear ATMIST or SBAR handover.</li>
+        <li>Assessors look for safety (scene, PPE), a systematic approach, correct technique, communication with the patient and a clear handover. Calm and methodical beats fast and messy.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+#qbox{max-width:780px;margin-top:16px}
+.qtop{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:14px;color:var(--mut);font-weight:600}
+.track{height:8px;background:var(--line);border-radius:4px;margin:8px 0 16px;overflow:hidden}
+.track i{display:block;height:100%;background:#0b5c44}
+.mtag{font-size:14px;color:var(--gt);font-weight:700;margin:0}
+.qq{font-size:clamp(20px,2.6vw,26px);font-weight:700;line-height:1.25;margin:6px 0 16px}
+.opts{display:grid;gap:10px}
+.opt{text-align:left;min-height:52px;padding:12px 16px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font-size:16px;line-height:1.35}
+.opt:hover:not(:disabled){border-color:#0b5c44}
+.opt.ok{background:#0b5c44;border-color:#0b5c44;color:#fff}
+.opt.bad{background:var(--r);border-color:var(--r);color:#fff}
+.opt:disabled{cursor:default}
+.opt:disabled:not(.ok):not(.bad){opacity:.55}
+.fb{margin:16px 0;padding:14px 16px;border-radius:12px;background:var(--card)}
+.fb.good b{color:var(--gt)}.fb.nope b{color:var(--rt)}
+.flash{background:var(--card);border-radius:14px;padding:18px;margin-bottom:14px;min-height:160px}
+.fa{font-size:20px;font-weight:800;color:var(--gt);margin:0 0 8px}
+.res .big{font-size:clamp(56px,10vw,96px);font-weight:900;line-height:1;margin:0;color:var(--gt)}
+.res p{margin:6px 0}
+.bars{display:grid;gap:8px;margin-bottom:12px}
+.bar{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) auto;gap:10px;align-items:center;font-size:14px}
+.bt{height:10px;background:var(--line);border-radius:5px;overflow:hidden}
+.bt i{display:block;height:100%}
+.bt .hi{background:#0b5c44}.bt .mid{background:#c9a400}.bt .lo{background:var(--r)}
+.rev{background:var(--card);border-radius:10px;margin-bottom:8px}
+.rev summary{padding:12px 14px;cursor:pointer;font-weight:600}
+.rev p{margin:0 14px 10px}
+.ok-t{color:var(--gt);font-weight:700}.bad-t{color:var(--rt);font-weight:700}
+#qbox .row{padding-top:12px}
+</style>
+<section class="band" id="exam">
+  <div class="in">
+    <h2>Mock exam and flashcards</h2>
+    <div id="qbox">
+      <p class="lead">Questions come one at a time with instant feedback and the reasoning. Questions and answer order are shuffled every attempt, so no two mocks are the same.</p>
+      <div class="acts" style="margin-top:16px">
+        <button class="btn" id="full">Full mock · 40 questions</button>
+        <button class="btn alt" id="quick">Quick 10</button>
+        <button class="btn ghost" id="flash">Flashcards · 20</button>
+        <button class="btn ghost" id="weak">Practise my weak spots</button>
+      </div>
+      <p class="small">The full mock draws evenly from all twelve modules. Any question you get wrong goes into your weak spots until you get it right. Aim for 85% or more: that's a practice target, not Qualsafe's pass mark.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+footer{font-size:14px;color:var(--mut);background:var(--card);padding-bottom:calc(clamp(28px,4vw,56px) + env(safe-area-inset-bottom,0px))}
+footer ul{margin:8px 0 0;padding-left:20px;columns:2 320px;column-gap:32px}
+footer li{margin-bottom:6px;break-inside:avoid}
+</style>
+<footer class="band" id="sources">
+  <div class="in">
+    <p id="off" style="font-weight:700;color:var(--gt);margin:0 0 14px"></p>
+    <h3 style="margin-top:0;color:var(--ink)">Sources</h3>
+    <ul>
+      <li><a href="https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/adult-basic-life-support-guidelines">Resuscitation Council UK, Adult basic life support guidelines 2025</a></li>
+      <li><a href="https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/paediatric-basic-life-support-guidelines">Resuscitation Council UK, Paediatric basic life support guidelines 2025</a></li>
+      <li><a href="https://www.resus.org.uk/node/36662">Resuscitation Council UK, First aid guidelines 2025</a></li>
+      <li><a href="https://brit-thoracic.org.uk/document-library/guidelines/emergency-oxygen/web-appendix-5-summary-for-ambulance-and-prehospital-settings">British Thoracic Society, Emergency oxygen in prehospital settings</a></li>
+      <li><a href="https://www.england.nhs.uk/long-read/ten-second-triage-tool/">NHS England, Ten Second Triage tool</a></li>
+      <li><a href="https://www.nhs.uk/conditions/burns-and-scalds/">NHS, Burns and scalds</a></li>
+      <li><a href="https://www.nhs.uk/conditions/asthma/asthma-attack">NHS, Asthma attack</a></li>
+      <li><a href="https://asthmaandlung.org.uk/conditions/asthma/asthma-attacks">Asthma + Lung UK, Asthma attacks</a></li>
+      <li><a href="https://sepsistrust.org/wp-content/uploads/2024/08/PH-16-2025-AMBU-16-001.pdf">UK Sepsis Trust, Prehospital sepsis screening tool</a></li>
+      <li><a href="https://fphc.rcsed.ac.uk/the-faculty/about-us/news/2025/december/new-consensus-statement-on-the-pre-hospital-management-of-suspected-crush-injury">Faculty of Pre-Hospital Care, Crush injury consensus 2025</a></li>
+      <li><a href="https://www.boconline.co.uk/en/images/BOC-Oxygen-Cylinders-Equiment-Guide_tcm410-682242.pdf">BOC, Oxygen cylinder guide</a></li>
+      <li><a href="https://www.protrainings.uk/courses/first-responder-fros/first-response-emergency-care">ProTrainings, FREC 3 course and assessment outline</a></li>
+    </ul>
+  </div>
+</footer>
+
+<script>
+if("serviceWorker" in navigator){addEventListener("load",()=>{navigator.serviceWorker.register("sw.js").then(()=>navigator.serviceWorker.ready).then(()=>{const o=document.getElementById("off");if(o)o.textContent="Saved on this phone: the course works offline."}).catch(()=>{})})}
+</script>
+<script src="course.js"></script>
+<script src="bank.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const modName=id=>(M.find(m=>m.id===id)||{t:""}).t;
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const go=sel=>{const el=$(sel);if(el)el.scrollIntoView({behavior:reduce?"auto":"smooth",block:"start"})};
+const startHTML=$("#qbox").innerHTML;
+
+let S={st:[],best:null,sk:[],pw:[],wr:[]};
+try{const v=JSON.parse(localStorage.getItem("frec3prep")||"{}");for(const k of ["st","sk","pw","wr"])if(Array.isArray(v[k]))S[k]=v[k];if(typeof v.best==="number")S.best=v.best}catch(e){}
+S.wr=S.wr.filter(i=>Number.isInteger(i)&&i>=0&&i<Q.length);
+const save=()=>{try{localStorage.setItem("frec3prep",JSON.stringify(S))}catch(e){}};
+
+let T=null;
+
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function idsFor(id){return Q.map((q,i)=>q.m===id?i:-1).filter(i=>i>=0)}
+function pick(n){const by=M.map(m=>shuffle(idsFor(m.id)));const out=[];let r=0;while(out.length<n&&by.some(b=>b.length)){const b=by[r%by.length];if(b.length)out.push(b.pop());r++}return shuffle(out)}
+function score(){return T&&T.kind==="quiz"?T.ans.filter(a=>a===0).length:0}
+const li=a=>a.map(x=>`<li>${esc(x)}</li>`).join("");
+
+function renderStatic(){
+  $("#bridge").innerHTML=`<thead><tr><th>Topic</th><th>EFAW gave you</th><th>FREC 3 adds</th></tr></thead><tbody>${BR.map(r=>`<tr><td><b>${esc(r[0])}</b></td><td>${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join("")}</tbody>`;
+  $("#planl").innerHTML=P.map(([w,t],i)=>`<li><label class="chk"><input type="checkbox" id="pw-${i}" data-p="${i}"${S.pw.includes(i)?" checked":""}><span><b>${esc(w)}</b>${esc(t)}</span></label></li>`).join("");
+  $("#mods").innerHTML=M.map((m,i)=>{const on=S.st.includes(m.id);return `<details class="mod" id="mod-${m.id}"><summary><span class="n">${i+1}</span><span class="mt">${esc(m.t)}<small>About ${m.min} minutes · ${idsFor(m.id).length} practice questions</small></span><span class="tick" data-l="Studied" data-done="${on}"></span></summary><div class="body"><p class="efaw"><b>Building on EFAW:</b> ${esc(m.efaw)}</p>${m.s.map(([h,ps])=>`<h4>${esc(h)}</h4><ul>${li(ps)}</ul>`).join("")}<p class="trap"><b>Exam trap:</b> ${esc(m.w)}</p></div><div class="row"><label class="chk" style="padding-top:0;align-items:center"><input type="checkbox" id="st-${m.id}" data-m="${m.id}"${on?" checked":""}> Mark as studied</label><button class="btn ghost" data-quiz="${m.id}">Quiz</button><button class="btn ghost" data-flash="${m.id}">Flashcards</button></div></details>`}).join("");
+  $("#skills").innerHTML=SK.map(k=>{const on=S.sk.includes(k.id);return `<details class="card" id="${k.id}"><summary><span>${esc(k.t)}</span><span class="tick" data-l="Practised" data-done="${on}"></span></summary><ol>${li(k.st)}</ol><p class="look"><b>Assessors look for:</b> ${esc(k.a)}</p><div class="row"><label class="chk" style="align-items:center"><input type="checkbox" id="sk-${k.id}" data-k="${k.id}"${on?" checked":""}> I can do this without looking</label></div></details>`}).join("");
+  $("#scen").innerHTML=SC.map((c,i)=>`<details class="card" id="${c.id}"><summary><span>${i+1}. ${esc(c.t)}</span></summary><p class="set">${esc(c.set)}</p><p class="small">Say out loud what you'd do, step by step, before you open the answer.</p><details class="ans"><summary>Show model answer</summary><ol>${li(c.ans)}</ol><p class="trap"><b>Key lesson:</b> ${esc(c.k)}</p></details></details>`).join("");
+  $("#nums").innerHTML=N.map(([v,l])=>`<div><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join("");
+}
+
+function renderGloss(){
+  const q=($("#gq").value||"").trim().toLowerCase();
+  const r=G.filter(([a,b])=>!q||a.toLowerCase().includes(q)||b.toLowerCase().includes(q));
+  $("#gl").innerHTML=r.map(([a,b])=>`<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join("");
+  $("#gn").textContent=r.length?`${r.length} of ${G.length} terms`:"No terms match. Try a shorter word.";
+}
+
+function updWeak(){const w=$("#weak");if(w){w.textContent=`Practise my weak spots (${S.wr.length})`;w.disabled=!S.wr.length}}
+function prog(){
+  $("#pn").textContent=`${S.st.length} of ${M.length}`;
+  $("#pbar").style.width=(S.st.length/M.length*100)+"%";
+  $("#kn").textContent=`${S.sk.length} of ${SK.length}`;
+  $("#best").textContent=S.best==null?"Not taken yet":S.best+"%";
+  updWeak();
+}
+
+function start(ids,label,full){T={kind:"quiz",label,full:!!full,items:shuffle(ids).map(i=>({i,ord:shuffle([0,1,2,3])})),k:0,ans:[],fin:false};drawQ();go("#exam")}
+function flash(ids,label){T={kind:"flash",label,items:shuffle(ids),k:0,show:false,res:{}};drawQ();go("#exam")}
+
+function drawQ(){
+  const box=$("#qbox");
+  if(!T){box.innerHTML=startHTML;updWeak();return}
+  if(T.kind==="flash"){drawF();return}
+  if(T.fin){drawRes();return}
+  const it=T.items[T.k],q=Q[it.i],a=T.ans[T.k],done=a!=null;
+  box.innerHTML=`<div class="qtop"><span>${esc(T.label)} · question ${T.k+1} of ${T.items.length}</span><span>${score()} correct so far</span></div>
+<div class="track"><i style="width:${T.k/T.items.length*100}%"></i></div>
+<p class="mtag">${esc(modName(q.m))}</p>
+<h3 class="qq">${esc(q.q)}</h3>
+<div class="opts">${it.ord.map(o=>{let c="";if(done){if(o===0)c=" ok";else if(o===a)c=" bad"}return `<button class="opt${c}" data-o="${o}"${done?" disabled":""}>${esc(q.o[o])}</button>`}).join("")}</div>
+${done?`<div class="fb ${a===0?"good":"nope"}" role="status"><b>${a===0?"Correct.":"Not quite."}</b> ${esc(q.e)}</div><button class="btn" id="next">${T.k+1<T.items.length?"Next question":"See results"}</button>`:""}
+<div class="row"><button class="link" id="quit">End test</button></div>`;
+}
+
+function drawF(){
+  const box=$("#qbox"),known=Object.values(T.res).filter(Boolean).length;
+  if(T.k>=T.items.length){
+    const keys=Object.keys(T.res),miss=keys.filter(i=>!T.res[i]).map(Number);
+    box.innerHTML=`<div class="res"><p class="big">${known}/${keys.length}</p><p><b>Known first time</b> · ${esc(T.label)}</p></div>
+${miss.length?`<h3>Cards to revisit</h3>${miss.map(i=>`<details class="rev"><summary>${esc(Q[i].q)}</summary><p><span class="ok-t">Answer:</span> ${esc(Q[i].o[0])}</p><p>${esc(Q[i].e)}</p></details>`).join("")}`:"<p>You knew every card first time.</p>"}
+<div class="row"><button class="btn" id="flashN">New set of 20</button><button class="link" id="quit">Close</button></div>`;
+    return;
+  }
+  const i=T.items[T.k],q=Q[i];
+  box.innerHTML=`<div class="qtop"><span>${esc(T.label)} · card ${T.k+1} of ${T.items.length}</span><span>${known} known</span></div>
+<div class="track"><i style="width:${T.k/T.items.length*100}%"></i></div>
+<p class="mtag">${esc(modName(q.m))}</p>
+<div class="flash"><h3 class="qq">${esc(q.q)}</h3>${T.show?`<p class="fa">${esc(q.o[0])}</p><p style="margin:0">${esc(q.e)}</p>`:`<p class="small">Answer it in your head first.</p>`}</div>
+${T.show?`<div class="acts"><button class="btn alt" id="knew">I knew it</button><button class="btn" id="again">Not yet: show again later</button></div>`:`<button class="btn" id="reveal">Show answer</button>`}
+<div class="row"><button class="link" id="quit">End</button></div>`;
+}
+
+function drawRes(){
+  const n=T.items.length,c=score(),pct=Math.round(c/n*100);
+  const rows=T.items.map((it,k)=>({it,k}));
+  const per=M.map(m=>{const r=rows.filter(x=>Q[x.it.i].m===m.id);return{m,t:r.length,c:r.filter(x=>T.ans[x.k]===0).length}}).filter(x=>x.t);
+  const wrong=rows.filter(x=>T.ans[x.k]!==0);
+  const verdict=pct>=85?"Strong: you're on track.":pct>=70?"Getting there. Go back over the weaker modules below.":"Work through the modules below again, then retry.";
+  $("#qbox").innerHTML=`<div class="res"><p class="big">${pct}%</p><p><b>${c} of ${n} correct</b> · ${esc(T.label)}</p><p>${verdict}</p></div>
+<h3>By module</h3>
+<div class="bars">${per.map(x=>{const f=x.c/x.t;return `<div class="bar"><span>${esc(x.m.t)}</span><div class="bt"><i class="${f>=.85?"hi":f>=.7?"mid":"lo"}" style="width:${f*100}%"></i></div><b>${x.c}/${x.t}</b></div>`}).join("")}</div>
+${wrong.length?`<h3>Review your mistakes</h3>${wrong.map(x=>{const q=Q[x.it.i],a=T.ans[x.k];return `<details class="rev"><summary>${esc(q.q)}</summary><p><span class="bad-t">You said:</span> ${esc(a==null?"No answer":q.o[a])}</p><p><span class="ok-t">Answer:</span> ${esc(q.o[0])}</p><p>${esc(q.e)}</p></details>`}).join("")}`:"<p>No mistakes. Nice work.</p>"}
+<div class="row">${wrong.length?`<button class="btn" id="retry">Retry these mistakes (${wrong.length})</button>`:""}<button class="btn alt" id="full2">New full mock</button><button class="link" id="quit">Close</button></div>`;
+}
+
+document.addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b)return;
+  const id=b.id;
+  if(b.dataset.quiz){start(idsFor(b.dataset.quiz),"Module quiz: "+modName(b.dataset.quiz));return}
+  if(b.dataset.flash){flash(idsFor(b.dataset.flash),"Flashcards: "+modName(b.dataset.flash));return}
+  if(id==="full"||id==="full0"||id==="full2"){start(pick(40),"Full mock",true);return}
+  if(id==="quick"){start(pick(10),"Quick 10");return}
+  if(id==="flash"||id==="flashN"){flash(pick(20),"Flashcards");return}
+  if(id==="weak"&&S.wr.length){start(S.wr.slice(),"Weak spots");return}
+  if(!T)return;
+  if(T.kind==="quiz"){
+    if(b.classList.contains("opt")&&!T.fin&&T.ans[T.k]==null){
+      const o=+b.dataset.o,qi=T.items[T.k].i;T.ans[T.k]=o;
+      S.wr=S.wr.filter(x=>x!==qi);if(o!==0)S.wr.push(qi);save();
+      drawQ();const nx=$("#next");if(nx)nx.focus({preventScroll:true});return}
+    if(id==="next"){
+      if(T.k+1<T.items.length)T.k++;
+      else{T.fin=true;if(T.full){const p=Math.round(score()/T.items.length*100);if(S.best==null||p>S.best){S.best=p;save()}}prog()}
+      drawQ();go("#qbox");return}
+    if(id==="retry"){start(T.items.filter((it,k)=>T.ans[k]!==0).map(it=>it.i),"Your mistakes");return}
+  }else{
+    const i=T.items[T.k];
+    if(id==="reveal"){T.show=true;drawQ();return}
+    if(id==="knew"){if(!(i in T.res))T.res[i]=true;T.k++;T.show=false;drawQ();return}
+    if(id==="again"){if(!(i in T.res))T.res[i]=false;T.items.push(i);T.k++;T.show=false;drawQ();return}
+  }
+  if(id==="quit"){T=null;drawQ();return}
+});
+
+document.addEventListener("change",e=>{
+  const c=e.target,d=c.dataset||{};let arr,key,sel;
+  if(d.m){arr="st";key=d.m;sel=`#mod-${key} .tick`}
+  else if(d.k){arr="sk";key=d.k;sel=`#${key} .tick`}
+  else if(d.p!=null){arr="pw";key=+d.p}
+  else return;
+  S[arr]=S[arr].filter(x=>x!==key);if(c.checked)S[arr].push(key);
+  save();prog();
+  if(sel){const t=document.querySelector(sel);if(t)t.dataset.done=String(c.checked)}
+});
+
+$("#gq").addEventListener("input",renderGloss);
+
+function openHash(){
+  const h=decodeURIComponent(location.hash.slice(1));
+  if(!/^[a-z0-9-]+$/.test(h))return;
+  const el=document.getElementById(h);
+  if(el&&el.tagName==="DETAILS"){el.open=true;el.scrollIntoView({block:"start"})}
+}
+addEventListener("hashchange",openHash);
+
+addEventListener("claude:export",e=>{
+  e.detail.setRows("#exam",Q.map(q=>({Module:modName(q.m),Question:q.q,Answer:q.o[0],Explanation:q.e})));
+  e.detail.setRows("#glossary",G.map(([a,b])=>({Term:a,Meaning:b})));
+});
+
+function init(d){
+  d=d||{};
+  T=d.T&&Array.isArray(d.T.items)&&d.T.kind?d.T:null;
+  if(typeof d.gq==="string")$("#gq").value=d.gq;
+  renderStatic();renderGloss();prog();drawQ();openHash();
+}
+const hot=window.claude&&window.claude.hot;
+if(hot&&hot.snapshot)hot.snapshot(()=>({T,gq:$("#gq").value}));
+if(hot&&hot.ready)hot.ready(init);else init((hot&&hot.data)||{});
+}
+</script>
+</body>
+</html>
