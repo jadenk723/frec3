@@ -1,4 +1,37 @@
-/* FREC 3 prep course: lesson content. Plain data, rendered by index.html. */
+/* FREC 3 prep course: lesson content. Registered with the app in bank3.js. */
+
+var META={
+title:"FREC 3 prep course",short:"FREC 3",key:"frec3prep",
+sub:"A full course that builds from Emergency First Aid at Work to FREC 3 standard: twelve modules, a skills lab, scenario drills and a 174-question mock exam, updated to the Resuscitation Council UK 2025 guidelines.",
+startH:"Start here: from EFAW to FREC 3",
+startLead:"FREC 3 assumes you can already do the basics. What changes is that you become a responder who assesses, monitors and treats to a professional standard. This is what's new for you.",
+cols:["Topic","EFAW gave you","FREC 3 adds"],
+planH:"Ten-week study plan",
+planLead:"About three to four hours a week. Tick each week off as you go; your progress is saved on this device.",
+modLead:"Same order as the FREC 3 course. Each module takes about 35 to 55 minutes to read properly. Open one, read it, tick it off, then quiz yourself on just that topic.",
+assess:[
+["Theory","Three multiple-choice papers and one invigilated exam (anatomy and physiology), done during the course."],
+["Practicals","Six practical assessments and skills tests: BLS and AED; airway and ventilation management; assessing and treating illness (asthma, anaphylaxis); assessing and treating trauma (head, spinal and limb injuries, manual in-line stabilisation, helmet removal)."],
+["Length","The standard course usually runs over about five days; shorter fast-track versions exist for people with a similar qualification. Formats vary between centres, so check yours."],
+["Bonus","FREC 3 also exempts you from needing a separate First Aid at Work qualification."],
+["Approach","In practicals, talk through <C>ABCDE out loud, fix each problem before moving on, reassess after every intervention and finish with a clear ATMIST or SBAR handover."],
+["Assessors","They look for safety (scene, PPE), a systematic approach, correct technique, communication with the patient and a clear handover. Calm and methodical beats fast and messy."]
+],
+src:[
+["Resuscitation Council UK, Adult basic life support guidelines 2025","https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/adult-basic-life-support-guidelines"],
+["Resuscitation Council UK, Paediatric basic life support guidelines 2025","https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/paediatric-basic-life-support-guidelines"],
+["Resuscitation Council UK, First aid guidelines 2025","https://www.resus.org.uk/node/36662"],
+["British Thoracic Society, Emergency oxygen in prehospital settings","https://brit-thoracic.org.uk/document-library/guidelines/emergency-oxygen/web-appendix-5-summary-for-ambulance-and-prehospital-settings"],
+["NHS England, Ten Second Triage tool","https://www.england.nhs.uk/long-read/ten-second-triage-tool/"],
+["NHS, Burns and scalds","https://www.nhs.uk/conditions/burns-and-scalds/"],
+["NHS, Asthma attack","https://www.nhs.uk/conditions/asthma/asthma-attack"],
+["Asthma + Lung UK, Asthma attacks","https://asthmaandlung.org.uk/conditions/asthma/asthma-attacks"],
+["UK Sepsis Trust, Prehospital sepsis screening tool","https://sepsistrust.org/wp-content/uploads/2024/08/PH-16-2025-AMBU-16-001.pdf"],
+["Faculty of Pre-Hospital Care, Crush injury consensus 2025","https://fphc.rcsed.ac.uk/the-faculty/about-us/news/2025/december/new-consensus-statement-on-the-pre-hospital-management-of-suspected-crush-injury"],
+["BOC, Oxygen cylinder guide","https://www.boconline.co.uk/en/images/BOC-Oxygen-Cylinders-Equiment-Guide_tcm410-682242.pdf"],
+["ProTrainings, FREC 3 course and assessment outline","https://www.protrainings.uk/courses/first-responder-fros/first-response-emergency-care"]
+]};
+
 
 var BR=[
 ["Mindset","First aider: keep them alive until help comes","First responder: assess systematically, treat within scope, monitor, hand over"],

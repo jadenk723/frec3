@@ -175,3 +175,4 @@ var Q=[
 {m:"ap",q:"Where is the heart's natural pacemaker?",o:["Right atrium","Left ventricle","Aorta","Right ventricle"],e:"The sinoatrial node in the right atrium starts each heartbeat."},
 {m:"ap",q:"Which skin layer contains nerves, blood vessels and sweat glands?",o:["Dermis","Epidermis","Subcutaneous fat","Muscle"],e:"The epidermis is the thin outer layer."}
 ];
+(window.COURSES=window.COURSES||{}).frec3={META,BR,P,N,M,SK,SC,G,Q};

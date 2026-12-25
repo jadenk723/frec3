@@ -3,13 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>FREC 3 prep course</title>
+<title>FREC prep course</title>
+<meta name="claude:search" content="A self-study course app for the FREC 3, FREC 4 and FREC 5 first response emergency care qualifications, switchable between levels. Each level has detailed modules, a study plan, a skills lab of practical procedures, scenario drills, a glossary, a numbers sheet, flashcards and a shuffled multiple-choice mock exam; FREC 4 adds an ECG rhythm trainer, and a CPD log tracks study hours. Green and hi-vis yellow ambulance-style design.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#0b5c44">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="FREC 3">
+<meta name="apple-mobile-web-app-title" content="FREC">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="icon-192.png">
@@ -26,7 +27,7 @@ h1,h2,h3{line-height:1.05;margin:0 0 .4em}
 h2{font-size:clamp(28px,4vw,40px);font-weight:800}
 h3{font-size:20px;font-weight:700;margin-top:1.2em}
 a{color:var(--gt)}
-button{font:inherit}
+button,input,select,textarea{font:inherit}
 .band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 .alt-bg{background:var(--card)}
 .in{max-width:1240px;margin:0 auto}
@@ -35,7 +36,7 @@ button{font:inherit}
 .btn.ghost{background:transparent;color:var(--gt);border:2px solid currentColor;min-height:44px;padding:8px 14px}
 .btn:disabled{opacity:.45;cursor:default}
 .link{background:none;border:0;color:var(--mut);text-decoration:underline;min-height:44px;padding:0 8px;cursor:pointer}
-button:focus-visible,summary:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--r);outline-offset:2px}
+button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--r);outline-offset:2px}
 .scroll{overflow-x:auto}.scroll a{flex:none}
 .lead{color:var(--mut);max-width:65ch;margin:0}
 .small{font-size:14px;color:var(--mut)}
@@ -44,6 +45,7 @@ button:focus-visible,summary:focus-visible,input:focus-visible,a:focus-visible{o
 .chk input{flex:none;width:22px;height:22px;margin:0;accent-color:#0b5c44}
 .tick[data-done=true]::after{content:attr(data-l);background:var(--y);color:#0b2a20;font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;white-space:nowrap}
 .trap b{color:var(--rt)}
+[hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 @media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;white-space:normal;color:var(--mut);font-size:13px}.stack td:empty{display:none}}
 </style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
@@ -51,7 +53,10 @@ button:focus-visible,summary:focus-visible,input:focus-visible,a:focus-visible{o
 <body>
 
 <style>
-.hero{background:var(--gd);color:#fff;padding-top:calc(clamp(28px,4vw,56px) + env(safe-area-inset-top,0px))}
+.hero{background:var(--gd);color:#fff;padding-top:calc(clamp(20px,3vw,40px) + env(safe-area-inset-top,0px))}
+.sw{display:inline-flex;gap:4px;background:#00000033;border-radius:12px;padding:4px;margin-bottom:20px}
+.sw button{min-height:44px;min-width:76px;padding:6px 14px;border:0;border-radius:9px;background:transparent;color:#fff;font-weight:800;cursor:pointer}
+.sw button[aria-pressed=true]{background:var(--y);color:#0b2a20}
 .hero .in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center}
 @media(max-width:760px){.hero .in{grid-template-columns:minmax(0,1fr)}}
 .hero h1{font-size:clamp(36px,5.5vw,52px);font-weight:900}
@@ -72,10 +77,17 @@ button:focus-visible,summary:focus-visible,input:focus-visible,a:focus-visible{o
 .hero .ghostw{display:inline-flex;align-items:center;text-decoration:none;border:2px solid #ffffff99}
 </style>
 <header class="hero band">
+  <div class="in" style="display:block">
+    <div class="sw" role="group" aria-label="Choose a course">
+      <button data-c="frec3" aria-pressed="true">FREC 3</button>
+      <button data-c="frec4" aria-pressed="false">FREC 4</button>
+      <button data-c="frec5" aria-pressed="false">FREC 5</button>
+    </div>
+  </div>
   <div class="in">
     <div>
-      <h1>FREC 3 prep course</h1>
-      <p class="sub">A full course that builds from Emergency First Aid at Work to FREC 3 standard: twelve modules, a skills lab, scenario drills and a 174-question mock exam, updated to the Resuscitation Council UK 2025 guidelines.</p>
+      <h1 id="h1">FREC 3 prep course</h1>
+      <p class="sub" id="sub"></p>
       <div class="stats">
         <div class="stat"><b id="pn">0 of 12</b><span>Modules studied</span><div class="pb"><i id="pbar"></i></div></div>
         <div class="stat"><b id="kn">0 of 20</b><span>Skills practised</span></div>
@@ -108,10 +120,12 @@ nav a{padding:10px 14px;border-radius:999px;background:var(--card);color:var(--i
   <a href="#start">Start here</a>
   <a href="#plan">Study plan</a>
   <a href="#modules">Modules</a>
+  <a href="#ecg-trainer" id="nav-ecg">ECG trainer</a>
   <a href="#skills-lab">Skills lab</a>
   <a href="#scenarios">Scenarios</a>
   <a href="#numbers">Numbers</a>
   <a href="#glossary">Glossary</a>
+  <a href="#cpd">CPD log</a>
   <a href="#assessed">Assessment</a>
   <a href="#exam">Mock exam</a>
 </nav>
@@ -124,16 +138,21 @@ td b{color:var(--gt)}
 .how{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px;margin:18px 0 0;padding:0;list-style:none;counter-reset:h}
 .how li{background:var(--card);border-radius:12px;padding:14px 16px;counter-increment:h}
 .how li::before{content:counter(h);display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--g);color:#fff;font-weight:800;margin-right:8px;font-size:14px}
+.prev{background:var(--y);color:#0b2a20;border-radius:12px;padding:12px 16px;font-weight:600;margin:0 0 18px;max-width:80ch}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chips span{background:var(--card);border:1px dashed var(--line);border-radius:999px;padding:6px 12px;font-size:14px}
 </style>
 <section class="band" id="start">
   <div class="in">
-    <h2>Start here: from EFAW to FREC 3</h2>
-    <p class="lead">FREC 3 assumes you can already do the basics. What changes is that you become a responder who assesses, monitors and treats to a professional standard. This is what's new for you.</p>
+    <p class="prev" id="prev" hidden>This course is being built in stages. It starts with an overview, how to prepare, and the first clinical modules; the roadmap shows what's coming next.</p>
+    <h2 id="startH">Start here</h2>
+    <p class="lead" id="startLead"></p>
     <table class="stack" id="bridge"></table>
+    <div id="roadw" hidden><h3>Coming next</h3><div class="chips" id="road"></div></div>
     <h3>How to use this course</h3>
     <ol class="how">
-      <li>Read a module. Each opens with what you already know from EFAW.</li>
-      <li>Tick it off, then do its quiz and flashcards.</li>
+      <li>Read a module. Each opens with what you already know from the level below.</li>
+      <li>Tick it off, log your study time, then do its quiz and flashcards.</li>
       <li>Practise the matching skills out loud in the skills lab.</li>
       <li>Talk through the scenario drills as if an assessor is watching.</li>
       <li>Sit full mocks until you score 85% or more.</li>
@@ -149,8 +168,8 @@ td b{color:var(--gt)}
 </style>
 <section class="band alt-bg" id="plan">
   <div class="in">
-    <h2>Ten-week study plan</h2>
-    <p class="lead">About three to four hours a week. Tick each week off as you go; your progress is saved in this browser.</p>
+    <h2 id="planH">Study plan</h2>
+    <p class="lead" id="planLead"></p>
     <ul class="plan" id="planl"></ul>
   </div>
 </section>
@@ -175,9 +194,32 @@ td b{color:var(--gt)}
 </style>
 <section class="band" id="modules">
   <div class="in">
-    <h2>The course in 12 modules</h2>
-    <p class="lead">Same order as the FREC 3 course. Each module takes about 35 to 55 minutes to read properly. Open one, read it, tick it off, then quiz yourself on just that topic.</p>
+    <h2 id="modH">The course</h2>
+    <p class="lead" id="modLead"></p>
     <div class="mods" id="mods"></div>
+  </div>
+</section>
+
+<style>
+.ecgsvg{display:block;width:100%;height:auto;border-radius:8px;border:1px solid #e7b9b9}
+.strip{overflow-x:auto;margin:14px 0}
+.strip .ecgsvg{min-width:560px}
+.gal{display:grid;gap:18px;margin-top:14px}
+.gal figure{margin:0}
+.gal figcaption{margin-top:6px}
+.gal figcaption b{color:var(--gt)}
+#ecgbox{max-width:900px}
+</style>
+<section class="band alt-bg" id="ecg-trainer" hidden>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+    <pattern id="ecgGridS" width="1" height="1" patternUnits="userSpaceOnUse"><rect width="1" height="1" fill="#fff4f3"/><path d="M1 0V1H0" fill="none" stroke="#f3c4c0" stroke-width="0.08"/></pattern>
+    <pattern id="ecgGrid" width="5" height="5" patternUnits="userSpaceOnUse"><rect width="5" height="5" fill="url(#ecgGridS)"/><path d="M5 0V5H0" fill="none" stroke="#e58c86" stroke-width="0.2"/></pattern>
+  </defs></svg>
+  <div class="in">
+    <h2>ECG rhythm trainer</h2>
+    <p class="lead">A new 6-second strip every time, drawn at standard speed (25 mm/s; one large square is 0.2 s). Use the five-step method: activity, rate, regularity, P waves and PR, QRS width. Scroll the strip sideways on a phone. These are teaching strips: simplified shapes with real timings.</p>
+    <div id="ecgbox"></div>
+    <details id="ecggal" class="card" style="margin-top:18px"><summary><span>Rhythm gallery: every rhythm with its key features</span></summary><div class="gal" id="galbox" style="padding:0 16px 16px"></div></details>
   </div>
 </section>
 
@@ -199,44 +241,44 @@ td b{color:var(--gt)}
 .ans ol{padding:0 14px 0 36px}
 .ans .trap{margin:8px 14px 14px}
 </style>
-<section class="band alt-bg" id="skills-lab">
+<section class="band" id="skills-lab">
   <div class="in">
     <h2>Skills lab</h2>
-    <p class="lead">The procedures you'll be watched doing. Read the steps, then practise them out loud on a pillow or a willing friend until the order is automatic. Tick each one once you can do it without looking.</p>
+    <p class="lead">The procedures you'll be watched doing. Read the steps, then practise them out loud until the order is automatic. Tick each one once you can do it without looking.</p>
     <div class="cards" id="skills"></div>
   </div>
 </section>
 
-<section class="band" id="scenarios">
+<section class="band alt-bg" id="scenarios">
   <div class="in">
     <h2>Scenario drills</h2>
-    <p class="lead">Practical assessments are scenarios. Read the set-up, say out loud exactly what you'd do using &lt;C&gt;ABCDE, then open the model answer and compare.</p>
+    <p class="lead">Practical assessments are scenarios. Read the set-up, say out loud exactly what you'd do, then open the model answer and compare.</p>
     <div class="cards" id="scen"></div>
   </div>
 </section>
 
 <style>
 .nums{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:10px;margin-top:18px}
-.nums div{background:var(--bg);border-radius:12px;padding:14px 16px}
+.nums div{background:var(--card);border-radius:12px;padding:14px 16px}
 .nums b{display:block;font-size:20px;font-weight:800;color:var(--gt);line-height:1.2;margin-bottom:4px}
 .nums span{font-size:14px;color:var(--mut)}
 </style>
-<section class="band alt-bg" id="numbers">
+<section class="band" id="numbers">
   <div class="in">
     <h2>Numbers to know cold</h2>
-    <p class="lead">These come up in the multiple-choice papers and the practicals. Read this sheet every day in the last two weeks.</p>
+    <p class="lead">These come up in the written papers and the practicals. Read this sheet every day in the last two weeks.</p>
     <div class="nums" id="nums"></div>
   </div>
 </section>
 
 <style>
-.gsearch{width:100%;max-width:420px;min-height:48px;font-size:16px;padding:10px 14px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);margin-top:14px}
+.gsearch{width:100%;max-width:420px;min-height:48px;font-size:16px;padding:10px 14px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);margin-top:6px}
 dl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:0 28px;margin:14px 0 0}
 dl div{border-bottom:1px solid var(--line);padding:10px 0}
 dt{font-weight:800;color:var(--gt)}
 dd{margin:2px 0 0}
 </style>
-<section class="band" id="glossary">
+<section class="band alt-bg" id="glossary">
   <div class="in">
     <h2>Glossary</h2>
     <p class="lead">The medical language you'll hear on the course and see in the exam papers.</p>
@@ -248,25 +290,50 @@ dd{margin:2px 0 0}
 </section>
 
 <style>
+.cpdtop{display:flex;align-items:center;gap:18px;margin:18px 0}
+.cpdtop .big{font-size:clamp(48px,8vw,72px);font-weight:900;color:var(--gt);line-height:1}
+.pb2{height:10px;background:var(--line);border-radius:5px;margin-top:6px;width:220px;max-width:100%;overflow:hidden}
+.pb2 i{display:block;height:100%;width:0;background:#0b5c44}
+.cpdf{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px;max-width:860px;background:var(--card);border-radius:14px;padding:16px}
+.cpdf label{display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:600}
+.cpdf .wide{grid-column:1/-1}
+.cpdf input,.cpdf select,.cpdf textarea{font-size:16px;min-height:46px;padding:8px 12px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+.cpdf textarea{min-height:84px;resize:vertical}
+.cpdf .btn{justify-self:start}
+.cpdl{display:grid;gap:8px;margin-top:14px;max-width:860px}
+.cpdl article{border-bottom:1px solid var(--line);padding:10px 0}
+.cpdl .meta{font-size:14px;color:var(--mut)}
+.cpdl p{margin:4px 0}
+#cpdtxt{width:100%;max-width:860px;min-height:160px;margin-top:10px;font-size:14px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);padding:10px}
+</style>
+<section class="band" id="cpd">
+  <div class="in">
+    <h2>CPD log</h2>
+    <p class="lead">Some FREC 4 centres ask for evidence of 118 hours of study or contextualised practice before the course. Log your study here with a short reflection, then copy it into your portfolio. Check with your centre what they accept. The log is shared across all three courses and stays on this device.</p>
+    <div class="cpdtop"><div class="big" id="cpdh">0</div><div><b>hours logged</b> of 118<div class="pb2"><i id="cpdbar"></i></div></div></div>
+    <form id="cpdf" class="cpdf">
+      <label>Date<input type="date" id="cd"></label>
+      <label>Hours<input type="number" id="ch" min="0.25" max="24" step="0.25" value="1"></label>
+      <label>Type<select id="ct"><option>Study</option><option>Contextualised practice</option></select></label>
+      <label class="wide">What did you do?<input id="ca" placeholder="For example: FREC 4 module 3, ECG recognition" autocomplete="off"></label>
+      <label class="wide">Reflection: what did you learn, and how will it change your practice?<textarea id="cr"></textarea></label>
+      <button class="btn" type="submit">Add to log</button>
+    </form>
+    <div class="row" style="margin-top:12px"><button class="btn ghost" id="cpdcopy">Copy log</button><button class="link" id="cpdundo" hidden>Undo delete</button><span id="cpdmsg" class="small" role="status"></span></div>
+    <textarea id="cpdtxt" readonly hidden aria-label="CPD log text to copy"></textarea>
+    <div class="cpdl" id="cpdl"></div>
+  </div>
+</section>
+
+<style>
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:8px 40px;margin-top:14px}
 .two ul{margin:0;padding-left:20px}
 .two li{margin-bottom:10px}
 </style>
 <section class="band alt-bg" id="assessed">
   <div class="in">
-    <h2>How FREC 3 is assessed</h2>
-    <div class="two">
-      <ul>
-        <li><b>Theory:</b> three multiple-choice papers and one invigilated exam (anatomy and physiology), done during the course.</li>
-        <li><b>Practicals:</b> six practical assessments and skills tests: BLS and AED; airway and ventilation management; assessing and treating illness (asthma, anaphylaxis); assessing and treating trauma (head, spinal and limb injuries, manual in-line stabilisation, helmet removal).</li>
-        <li>The standard course usually runs over about five days; shorter fast-track versions exist for people with a similar qualification. Formats vary between centres, so check yours.</li>
-      </ul>
-      <ul>
-        <li>FREC 3 also exempts you from needing a separate First Aid at Work qualification.</li>
-        <li>In practicals, talk through &lt;C&gt;ABCDE out loud, fix each problem before moving on, reassess after every intervention and finish with a clear ATMIST or SBAR handover.</li>
-        <li>Assessors look for safety (scene, PPE), a systematic approach, correct technique, communication with the patient and a clear handover. Calm and methodical beats fast and messy.</li>
-      </ul>
-    </div>
+    <h2 id="assH">How it's assessed</h2>
+    <div class="two" id="assess"></div>
   </div>
 </section>
 
@@ -284,7 +351,9 @@ dd{margin:2px 0 0}
 .opt.bad{background:var(--r);border-color:var(--r);color:#fff}
 .opt:disabled{cursor:default}
 .opt:disabled:not(.ok):not(.bad){opacity:.55}
+#ecgbox .opt{background:var(--bg)}
 .fb{margin:16px 0;padding:14px 16px;border-radius:12px;background:var(--card)}
+#ecgbox .fb{background:var(--bg)}
 .fb.good b{color:var(--gt)}.fb.nope b{color:var(--rt)}
 .flash{background:var(--card);border-radius:14px;padding:18px;margin-bottom:14px;min-height:160px}
 .fa{font-size:20px;font-weight:800;color:var(--gt);margin:0 0 8px}
@@ -312,7 +381,7 @@ dd{margin:2px 0 0}
         <button class="btn ghost" id="flash">Flashcards · 20</button>
         <button class="btn ghost" id="weak">Practise my weak spots</button>
       </div>
-      <p class="small">The full mock draws evenly from all twelve modules. Any question you get wrong goes into your weak spots until you get it right. Aim for 85% or more: that's a practice target, not Qualsafe's pass mark.</p>
+      <p class="small">The full mock draws evenly from every module. Any question you get wrong goes into your weak spots until you get it right. Aim for 85% or more: that's a practice target, not an official pass mark.</p>
     </div>
   </div>
 </section>
@@ -326,57 +395,64 @@ footer li{margin-bottom:6px;break-inside:avoid}
   <div class="in">
     <p id="off" style="font-weight:700;color:var(--gt);margin:0 0 14px"></p>
     <h3 style="margin-top:0;color:var(--ink)">Sources</h3>
-    <ul>
-      <li><a href="https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/adult-basic-life-support-guidelines">Resuscitation Council UK, Adult basic life support guidelines 2025</a></li>
-      <li><a href="https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/paediatric-basic-life-support-guidelines">Resuscitation Council UK, Paediatric basic life support guidelines 2025</a></li>
-      <li><a href="https://www.resus.org.uk/node/36662">Resuscitation Council UK, First aid guidelines 2025</a></li>
-      <li><a href="https://brit-thoracic.org.uk/document-library/guidelines/emergency-oxygen/web-appendix-5-summary-for-ambulance-and-prehospital-settings">British Thoracic Society, Emergency oxygen in prehospital settings</a></li>
-      <li><a href="https://www.england.nhs.uk/long-read/ten-second-triage-tool/">NHS England, Ten Second Triage tool</a></li>
-      <li><a href="https://www.nhs.uk/conditions/burns-and-scalds/">NHS, Burns and scalds</a></li>
-      <li><a href="https://www.nhs.uk/conditions/asthma/asthma-attack">NHS, Asthma attack</a></li>
-      <li><a href="https://asthmaandlung.org.uk/conditions/asthma/asthma-attacks">Asthma + Lung UK, Asthma attacks</a></li>
-      <li><a href="https://sepsistrust.org/wp-content/uploads/2024/08/PH-16-2025-AMBU-16-001.pdf">UK Sepsis Trust, Prehospital sepsis screening tool</a></li>
-      <li><a href="https://fphc.rcsed.ac.uk/the-faculty/about-us/news/2025/december/new-consensus-statement-on-the-pre-hospital-management-of-suspected-crush-injury">Faculty of Pre-Hospital Care, Crush injury consensus 2025</a></li>
-      <li><a href="https://www.boconline.co.uk/en/images/BOC-Oxygen-Cylinders-Equiment-Guide_tcm410-682242.pdf">BOC, Oxygen cylinder guide</a></li>
-      <li><a href="https://www.protrainings.uk/courses/first-responder-fros/first-response-emergency-care">ProTrainings, FREC 3 course and assessment outline</a></li>
-    </ul>
+    <ul id="srcl"></ul>
   </div>
 </footer>
 
 <script>
-if("serviceWorker" in navigator){addEventListener("load",()=>{navigator.serviceWorker.register("sw.js").then(()=>navigator.serviceWorker.ready).then(()=>{const o=document.getElementById("off");if(o)o.textContent="Saved on this phone: the course works offline."}).catch(()=>{})})}
+try{if("serviceWorker" in navigator&&((location.protocol==="https:"&&/github\.io$/.test(location.hostname))||location.hostname==="localhost")){addEventListener("load",()=>{navigator.serviceWorker.register("sw.js").then(()=>navigator.serviceWorker.ready).then(()=>{const o=document.getElementById("off");if(o)o.textContent="Saved on this phone: the course works offline."}).catch(()=>{})})}}catch(e){}
 </script>
-<script src="course.js"></script>
-<script src="bank.js"></script>
+<script src="course3.js"></script>
+<script src="bank3.js"></script>
+<script src="course4.js"></script>
+<script src="bank4.js"></script>
+<script src="course5.js"></script>
+<script src="bank5.js"></script>
+<script src="ecg.js"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const modName=id=>(M.find(m=>m.id===id)||{t:""}).t;
 const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
 const go=sel=>{const el=$(sel);if(el)el.scrollIntoView({behavior:reduce?"auto":"smooth",block:"start"})};
 const startHTML=$("#qbox").innerHTML;
+const store={get(k,d){try{const v=JSON.parse(localStorage.getItem(k)||"null");return v==null?d:v}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const li=a=>a.map(x=>`<li>${esc(x)}</li>`).join("");
+const today=()=>{const d=new Date(),p=n=>String(n).padStart(2,"0");return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}`};
 
-let S={st:[],best:null,sk:[],pw:[],wr:[]};
-try{const v=JSON.parse(localStorage.getItem("frec3prep")||"{}");for(const k of ["st","sk","pw","wr"])if(Array.isArray(v[k]))S[k]=v[k];if(typeof v.best==="number")S.best=v.best}catch(e){}
-S.wr=S.wr.filter(i=>Number.isInteger(i)&&i>=0&&i<Q.length);
-const save=()=>{try{localStorage.setItem("frec3prep",JSON.stringify(S))}catch(e){}};
+let cur,M,Q,SK,SC,G,N,BR,P,META,S,T=null,E=null,galDone=false;
+const modName=id=>(M.find(m=>m.id===id)||{t:""}).t;
 
-let T=null;
+function readS(key){const v=store.get(key,{});const s={st:[],best:null,sk:[],pw:[],wr:[]};for(const k of ["st","sk","pw","wr"])if(Array.isArray(v[k]))s[k]=v[k];if(typeof v.best==="number")s.best=v.best;s.wr=s.wr.filter(i=>Number.isInteger(i)&&i>=0&&i<Q.length);return s}
+const save=()=>store.set(META.key,S);
+function load(id){cur=window.COURSES&&COURSES[id]?id:"frec3";({M,Q,SK,SC,G,N,BR,P,META}=COURSES[cur]);S=readS(META.key);T=null;E=null;galDone=false;store.set("frecCourse",cur)}
 
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function idsFor(id){return Q.map((q,i)=>q.m===id?i:-1).filter(i=>i>=0)}
-function pick(n){const by=M.map(m=>shuffle(idsFor(m.id)));const out=[];let r=0;while(out.length<n&&by.some(b=>b.length)){const b=by[r%by.length];if(b.length)out.push(b.pop());r++}return shuffle(out)}
+function pick(n){n=Math.min(n,Q.length);const by=M.map(m=>shuffle(idsFor(m.id)));const out=[];let r=0;while(out.length<n&&by.some(b=>b.length)){const b=by[r%by.length];if(b.length)out.push(b.pop());r++}return shuffle(out)}
 function score(){return T&&T.kind==="quiz"?T.ans.filter(a=>a===0).length:0}
-const li=a=>a.map(x=>`<li>${esc(x)}</li>`).join("");
 
-function renderStatic(){
-  $("#bridge").innerHTML=`<thead><tr><th>Topic</th><th>EFAW gave you</th><th>FREC 3 adds</th></tr></thead><tbody>${BR.map(r=>`<tr><td><b>${esc(r[0])}</b></td><td>${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join("")}</tbody>`;
+function renderCourse(){
+  document.title=META.title;
+  document.querySelectorAll(".sw button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.c===cur)));
+  $("#h1").textContent=META.title;$("#sub").textContent=META.sub;
+  $("#prev").hidden=!META.preview;
+  $("#startH").textContent=META.startH;$("#startLead").textContent=META.startLead;
+  $("#bridge").innerHTML=`<thead><tr>${META.cols.map(c=>`<th>${esc(c)}</th>`).join("")}</tr></thead><tbody>${BR.map(r=>`<tr><td><b>${esc(r[0])}</b></td><td>${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join("")}</tbody>`;
+  $("#roadw").hidden=!META.road;$("#road").innerHTML=(META.road||[]).map(x=>`<span>${esc(x)}</span>`).join("");
+  $("#planH").textContent=META.planH;$("#planLead").textContent=META.planLead;
   $("#planl").innerHTML=P.map(([w,t],i)=>`<li><label class="chk"><input type="checkbox" id="pw-${i}" data-p="${i}"${S.pw.includes(i)?" checked":""}><span><b>${esc(w)}</b>${esc(t)}</span></label></li>`).join("");
-  $("#mods").innerHTML=M.map((m,i)=>{const on=S.st.includes(m.id);return `<details class="mod" id="mod-${m.id}"><summary><span class="n">${i+1}</span><span class="mt">${esc(m.t)}<small>About ${m.min} minutes · ${idsFor(m.id).length} practice questions</small></span><span class="tick" data-l="Studied" data-done="${on}"></span></summary><div class="body"><p class="efaw"><b>Building on EFAW:</b> ${esc(m.efaw)}</p>${m.s.map(([h,ps])=>`<h4>${esc(h)}</h4><ul>${li(ps)}</ul>`).join("")}<p class="trap"><b>Exam trap:</b> ${esc(m.w)}</p></div><div class="row"><label class="chk" style="padding-top:0;align-items:center"><input type="checkbox" id="st-${m.id}" data-m="${m.id}"${on?" checked":""}> Mark as studied</label><button class="btn ghost" data-quiz="${m.id}">Quiz</button><button class="btn ghost" data-flash="${m.id}">Flashcards</button></div></details>`}).join("");
+  $("#modH").textContent=`The course in ${M.length} modules`;$("#modLead").textContent=META.modLead;
+  $("#mods").innerHTML=M.map((m,i)=>{const on=S.st.includes(m.id);return `<details class="mod" id="mod-${m.id}"><summary><span class="n">${i+1}</span><span class="mt">${esc(m.t)}<small>About ${m.min} minutes · ${idsFor(m.id).length} practice questions</small></span><span class="tick" data-l="Studied" data-done="${on}"></span></summary><div class="body"><p class="efaw"><b>Building on what you know:</b> ${esc(m.efaw)}</p>${m.s.map(([h,ps])=>`<h4>${esc(h)}</h4><ul>${li(ps)}</ul>`).join("")}<p class="trap"><b>Exam trap:</b> ${esc(m.w)}</p></div><div class="row"><label class="chk" style="padding-top:0;align-items:center"><input type="checkbox" id="st-${m.id}" data-m="${m.id}"${on?" checked":""}> Mark as studied</label><button class="btn ghost" data-quiz="${m.id}">Quiz</button><button class="btn ghost" data-flash="${m.id}">Flashcards</button><button class="btn ghost" data-log="${m.id}">Log study time</button></div></details>`}).join("");
+  $("#ecg-trainer").hidden=!META.ecg;$("#nav-ecg").hidden=!META.ecg;$("#ecggal").open=false;$("#galbox").innerHTML="";
   $("#skills").innerHTML=SK.map(k=>{const on=S.sk.includes(k.id);return `<details class="card" id="${k.id}"><summary><span>${esc(k.t)}</span><span class="tick" data-l="Practised" data-done="${on}"></span></summary><ol>${li(k.st)}</ol><p class="look"><b>Assessors look for:</b> ${esc(k.a)}</p><div class="row"><label class="chk" style="align-items:center"><input type="checkbox" id="sk-${k.id}" data-k="${k.id}"${on?" checked":""}> I can do this without looking</label></div></details>`}).join("");
   $("#scen").innerHTML=SC.map((c,i)=>`<details class="card" id="${c.id}"><summary><span>${i+1}. ${esc(c.t)}</span></summary><p class="set">${esc(c.set)}</p><p class="small">Say out loud what you'd do, step by step, before you open the answer.</p><details class="ans"><summary>Show model answer</summary><ol>${li(c.ans)}</ol><p class="trap"><b>Key lesson:</b> ${esc(c.k)}</p></details></details>`).join("");
   $("#nums").innerHTML=N.map(([v,l])=>`<div><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join("");
+  $("#assH").textContent=`How ${META.short} is assessed`;
+  const h=Math.ceil(META.assess.length/2),col=a=>`<ul>${a.map(([b,t])=>`<li><b>${esc(b)}:</b> ${esc(t)}</li>`).join("")}</ul>`;
+  $("#assess").innerHTML=col(META.assess.slice(0,h))+col(META.assess.slice(h));
+  $("#srcl").innerHTML=META.src.map(([t,u])=>`<li><a href="${esc(u)}">${esc(t)}</a></li>`).join("");
+  renderGloss();prog();drawQ();drawE();
 }
 
 function renderGloss(){
@@ -386,7 +462,7 @@ function renderGloss(){
   $("#gn").textContent=r.length?`${r.length} of ${G.length} terms`:"No terms match. Try a shorter word.";
 }
 
-function updWeak(){const w=$("#weak");if(w){w.textContent=`Practise my weak spots (${S.wr.length})`;w.disabled=!S.wr.length}}
+function updWeak(){const w=$("#weak");if(w){w.textContent=`Practise my weak spots (${S.wr.length})`;w.disabled=!S.wr.length}const f=$("#full");if(f)f.textContent=`Full mock · ${Math.min(40,Q.length)} questions`}
 function prog(){
   $("#pn").textContent=`${S.st.length} of ${M.length}`;
   $("#pbar").style.width=(S.st.length/M.length*100)+"%";
@@ -444,11 +520,70 @@ ${wrong.length?`<h3>Review your mistakes</h3>${wrong.map(x=>{const q=Q[x.it.i],a
 <div class="row">${wrong.length?`<button class="btn" id="retry">Retry these mistakes (${wrong.length})</button>`:""}<button class="btn alt" id="full2">New full mock</button><button class="link" id="quit">Close</button></div>`;
 }
 
+/* ECG trainer */
+function newStrip(){
+  const R=ECG.R,r=R[Math.floor(Math.random()*R.length)],g=ECG.gen(r.id);
+  const opts=shuffle([r.id,...shuffle(R.filter(x=>x.id!==r.id)).slice(0,3).map(x=>x.id)]);
+  E={id:r.id,opts,ans:null,v:g.v,rate:g.rate,n:E?E.n:0,c:E?E.c:0};
+}
+function drawE(){
+  if(!META.ecg)return;
+  if(!E||!E.v)newStrip();
+  const R=ECG.R,nm=id=>R.find(x=>x.id===id),r=nm(E.id),done=E.ans!=null;
+  $("#ecgbox").innerHTML=`<div class="qtop"><span>Rhythm trainer</span><span>${E.c} of ${E.n} correct this session</span></div>
+<div class="strip">${ECG.svg(E.v)}</div>
+<h3 class="qq" style="font-size:20px">What rhythm is this?</h3>
+<div class="opts">${E.opts.map(id=>{let c="";if(done){if(id===E.id)c=" ok";else if(id===E.ans)c=" bad"}return `<button class="opt${c}" data-e="${id}"${done?" disabled":""}>${esc(nm(id).name)}</button>`}).join("")}</div>
+${done?`<div class="fb ${E.ans===E.id?"good":"nope"}" role="status"><b>${E.ans===E.id?"Correct.":"Not quite: it's "+esc(r.name)+"."}</b> ${esc(r.why)}${E.rate?` Rate here: about ${E.rate} a minute.`:""}</div>`:""}
+<div class="row"><button class="btn" id="enext">${done?"Next strip":"Skip to a new strip"}</button></div>`;
+}
+function drawGal(){
+  if(galDone)return;galDone=true;
+  $("#galbox").innerHTML=ECG.R.map(r=>{const g=ECG.gen(r.id);return `<figure><div class="strip" style="margin:0">${ECG.svg(g.v,r.name)}</div><figcaption><b>${esc(r.name)}.</b> ${esc(r.why)}</figcaption></figure>`}).join("");
+}
+
+/* CPD log */
+let C=store.get("frecCPD",{e:[]});if(!Array.isArray(C.e))C={e:[]};
+let lastDel=null;
+function cpdSave(){store.set("frecCPD",C)}
+function cpdTotal(){return C.e.reduce((s,x)=>s+(+x.h||0),0)}
+function drawCPD(){
+  const t=Math.round(cpdTotal()*100)/100;
+  $("#cpdh").textContent=t;$("#cpdbar").style.width=Math.min(100,t/118*100)+"%";
+  const rows=C.e.map((x,i)=>({x,i})).sort((a,b)=>(b.x.d||"").localeCompare(a.x.d||"")||b.i-a.i);
+  $("#cpdl").innerHTML=rows.length?rows.map(({x,i})=>`<article><div class="meta">${esc(x.d)} · ${esc(x.h)} h · ${esc(x.t)}</div><p><b>${esc(x.a)}</b></p>${x.r?`<p>${esc(x.r)}</p>`:""}<button class="link" data-del="${i}" style="padding:0">Delete</button></article>`).join(""):`<p class="small">Nothing logged yet. Use "Log study time" on any module, or add an entry above.</p>`;
+  $("#cpdundo").hidden=!lastDel;
+}
+function cpdText(){
+  const lines=C.e.slice().sort((a,b)=>(a.d||"").localeCompare(b.d||"")).map(x=>`${x.d} | ${x.t} | ${x.h} h | ${x.a}${x.r?`\n   Reflection: ${x.r}`:""}`);
+  return `CPD log: ${Math.round(cpdTotal()*100)/100} hours\n\n${lines.join("\n")}`;
+}
+function cpdForm(){return{cd:$("#cd").value,ch:$("#ch").value,ct:$("#ct").value,ca:$("#ca").value,cr:$("#cr").value}}
+function setForm(f){for(const k of ["cd","ch","ct","ca","cr"])if(f&&typeof f[k]==="string")$("#"+k).value=f[k]}
+
+document.addEventListener("submit",e=>{
+  if(e.target.id!=="cpdf")return;e.preventDefault();
+  const f=cpdForm(),h=Math.round(parseFloat(f.ch)*4)/4;
+  if(!f.ca.trim()){$("#cpdmsg").textContent="Add what you did first.";$("#ca").focus();return}
+  if(!(h>0&&h<=24)){$("#cpdmsg").textContent="Hours must be between 0.25 and 24.";$("#ch").focus();return}
+  C.e.push({d:f.cd||today(),h,t:f.ct,a:f.ca.trim(),r:f.cr.trim(),at:Date.now()});cpdSave();lastDel=null;
+  $("#ca").value="";$("#cr").value="";$("#ch").value="1";$("#cd").value=today();
+  $("#cpdmsg").textContent=`Added ${h} h.`;drawCPD();
+});
+
+document.querySelectorAll(".sw button").forEach(b=>b.addEventListener("click",()=>{if(b.dataset.c===cur)return;load(b.dataset.c);renderCourse();scrollTo({top:0,behavior:"auto"})}));
+
 document.addEventListener("click",e=>{
   const b=e.target.closest("button");if(!b)return;
   const id=b.id;
   if(b.dataset.quiz){start(idsFor(b.dataset.quiz),"Module quiz: "+modName(b.dataset.quiz));return}
   if(b.dataset.flash){flash(idsFor(b.dataset.flash),"Flashcards: "+modName(b.dataset.flash));return}
+  if(b.dataset.log){const m=M.find(x=>x.id===b.dataset.log);if(m){$("#ca").value=`${META.short} prep course: ${m.t}`;$("#ch").value=String(Math.max(0.25,Math.round(m.min/15)/4));$("#cd").value=today();go("#cpd");setTimeout(()=>$("#cr").focus({preventScroll:true}),reduce?0:400);$("#cpdmsg").textContent="Add a sentence of reflection, then tap Add to log."}return}
+  if(b.dataset.del!=null){const i=+b.dataset.del;lastDel={x:C.e[i],i};C.e.splice(i,1);cpdSave();$("#cpdmsg").textContent="Entry deleted.";drawCPD();return}
+  if(id==="cpdundo"&&lastDel){C.e.splice(Math.min(lastDel.i,C.e.length),0,lastDel.x);lastDel=null;cpdSave();$("#cpdmsg").textContent="Restored.";drawCPD();return}
+  if(id==="cpdcopy"){const txt=cpdText(),ta=$("#cpdtxt");const fallback=()=>{ta.hidden=false;ta.value=txt;ta.focus();ta.select();$("#cpdmsg").textContent="Couldn't copy automatically: the log is selected below, copy it from there."};try{navigator.clipboard.writeText(txt).then(()=>{$("#cpdmsg").textContent="Log copied. Paste it into your portfolio.";ta.hidden=true},fallback)}catch(err){fallback()}return}
+  if(b.dataset.e&&E&&E.ans==null){E.ans=b.dataset.e;E.n++;if(E.ans===E.id)E.c++;drawE();return}
+  if(id==="enext"){newStrip();drawE();return}
   if(id==="full"||id==="full0"||id==="full2"){start(pick(40),"Full mock",true);return}
   if(id==="quick"){start(pick(10),"Quick 10");return}
   if(id==="flash"||id==="flashN"){flash(pick(20),"Flashcards");return}
@@ -485,28 +620,33 @@ document.addEventListener("change",e=>{
 });
 
 $("#gq").addEventListener("input",renderGloss);
+$("#ecggal").addEventListener("toggle",e=>{if(e.target.open)drawGal()});
 
 function openHash(){
   const h=decodeURIComponent(location.hash.slice(1));
   if(!/^[a-z0-9-]+$/.test(h))return;
+  if(!document.getElementById(h)&&h.startsWith("mod-")){const c=Object.keys(COURSES).find(k=>COURSES[k].M.some(m=>"mod-"+m.id===h));if(c&&c!==cur){load(c);renderCourse()}}
   const el=document.getElementById(h);
   if(el&&el.tagName==="DETAILS"){el.open=true;el.scrollIntoView({block:"start"})}
 }
 addEventListener("hashchange",openHash);
 
 addEventListener("claude:export",e=>{
-  e.detail.setRows("#exam",Q.map(q=>({Module:modName(q.m),Question:q.q,Answer:q.o[0],Explanation:q.e})));
+  e.detail.setRows("#exam",Q.map(q=>({Course:META.short,Module:modName(q.m),Question:q.q,Answer:q.o[0],Explanation:q.e})));
   e.detail.setRows("#glossary",G.map(([a,b])=>({Term:a,Meaning:b})));
+  e.detail.setRows("#cpdl",C.e.map(x=>({Date:x.d,Type:x.t,Hours:x.h,Activity:x.a,Reflection:x.r})));
 });
 
 function init(d){
   d=d||{};
-  T=d.T&&Array.isArray(d.T.items)&&d.T.kind?d.T:null;
+  load(d.cur||store.get("frecCourse","frec3"));
+  if(d.T&&Array.isArray(d.T.items)&&d.T.kind&&d.T.items.every(it=>(typeof it==="number"?it:it.i)<Q.length))T=d.T;
   if(typeof d.gq==="string")$("#gq").value=d.gq;
-  renderStatic();renderGloss();prog();drawQ();openHash();
+  $("#cd").value=today();setForm(d.cf);
+  renderCourse();drawCPD();openHash();
 }
 const hot=window.claude&&window.claude.hot;
-if(hot&&hot.snapshot)hot.snapshot(()=>({T,gq:$("#gq").value}));
+if(hot&&hot.snapshot)hot.snapshot(()=>({cur,T,gq:$("#gq").value,cf:cpdForm()}));
 if(hot&&hot.ready)hot.ready(init);else init((hot&&hot.data)||{});
 }
 </script>

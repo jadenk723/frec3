@@ -1,8 +1,8 @@
-/* Offline support for the FREC 3 prep course.
+/* Offline support for the FREC prep course (FREC 3, 4 and 5).
    Opens instantly from the phone's storage, then quietly fetches any newer files for next time. */
-const V = "frec3-v1";
-const SHELL = ["./", "index.html", "course.js", "bank.js", "manifest.webmanifest",
-  "icon-192.png", "icon-512.png", "icon-maskable-512.png", "apple-touch-icon.png"];
+const V = "frec-v2";
+const SHELL = ["./", "index.html", "course3.js", "bank3.js", "course4.js", "bank4.js", "course5.js", "bank5.js", "ecg.js",
+  "manifest.webmanifest", "icon-192.png", "icon-512.png", "icon-maskable-512.png", "apple-touch-icon.png"];
 
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(V).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));

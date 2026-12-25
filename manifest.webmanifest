@@ -1,15 +1,28 @@
 {
-  "name": "FREC 3 prep course",
-  "short_name": "FREC 3",
-  "description": "Self-study course and mock exam for First Response Emergency Care Level 3.",
+  "name": "FREC prep course",
+  "short_name": "FREC",
+  "description": "Self-study courses and mock exams for FREC 3, FREC 4 and FREC 5.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "background_color": "#0b5c44",
   "theme_color": "#0b5c44",
   "icons": [
-    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png"},
-    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"},
-    {"src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
   ]
 }
