@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>FREC prep course</title>
-<meta name="claude:search" content="A self-study course app for the FREC 3, FREC 4 and FREC 5 first response emergency care qualifications, switchable between levels. Each level has detailed modules, a study plan, a skills lab of practical procedures, scenario drills, a glossary, a numbers sheet, flashcards and a shuffled multiple-choice mock exam; FREC 4 adds an ECG rhythm trainer, and a CPD log tracks study hours. Green and hi-vis yellow ambulance-style design.">
+<meta name="claude:search" content="A phone-style study app for the FREC 3, FREC 4 and FREC 5 first response emergency care qualifications. A home dashboard of picture tiles leads to short paged lessons with diagrams and Next and Back buttons, step-by-step skills and scenario drills, flip cards, a glossary, a CPD hours log, an ECG rhythm trainer and shuffled mock exams. Green and hi-vis yellow ambulance-style design with a bottom tab bar.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#0b5c44">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -18,389 +18,320 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1512);--ink:light-dark(#0f1a17,#e7efe9);--mut:light-dark(#47564f,#a7b7af);--card:light-dark(#f1f6f2,#13221d);--line:light-dark(#d5dfd9,#25392f);--g:#0b5c44;--gd:light-dark(#0b5c44,#0f3a2d);--gt:light-dark(#0b5c44,#7fd3ad);--y:#e4ee1e;--r:#d42a1f;--rt:light-dark(#c0241a,#ff7a6e)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1512);--ink:light-dark(#0f1a17,#e7efe9);--mut:light-dark(#4a5952,#a7b7af);--card:light-dark(#f0f5f1,#14231e);--line:light-dark(#d5dfd9,#26392f);--g:#0b5c44;--gd:light-dark(#0b5c44,#0f3a2d);--gt:light-dark(#0b5c44,#7fd3ad);--y:#e4ee1e;--r:#d42a1f;--rt:light-dark(#c0241a,#ff7a6e);--o:#f4a62a;--b:#2a64c5;--tab:64px}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:16px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{line-height:1.05;margin:0 0 .4em}
-h2{font-size:clamp(28px,4vw,40px);font-weight:800}
-h3{font-size:20px;font-weight:700;margin-top:1.2em}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(var(--tab) + env(safe-area-inset-bottom,0px))}
+h1,h2,h3{line-height:1.08;margin:0 0 .4em}
 a{color:var(--gt)}
 button,input,select,textarea{font:inherit}
-.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
-.alt-bg{background:var(--card)}
-.in{max-width:1240px;margin:0 auto}
-.btn{min-height:48px;padding:10px 18px;border:0;border-radius:10px;background:var(--y);color:#0b2a20;font-weight:700;cursor:pointer}
-.btn.alt{background:var(--g);color:#fff}
-.btn.ghost{background:transparent;color:var(--gt);border:2px solid currentColor;min-height:44px;padding:8px 14px}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--r);outline-offset:2px}
+.ico{width:24px;height:24px;flex:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:10px 20px;border:0;border-radius:12px;background:var(--y);color:#0b2a20;font-weight:800;cursor:pointer;text-decoration:none;font-size:16px}
+.btn.g{background:var(--g);color:#fff}
+.btn.ghost{background:transparent;color:var(--gt);border:2px solid currentColor}
 .btn:disabled{opacity:.45;cursor:default}
 .link{background:none;border:0;color:var(--mut);text-decoration:underline;min-height:44px;padding:0 8px;cursor:pointer}
-button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--r);outline-offset:2px}
-.scroll{overflow-x:auto}.scroll a{flex:none}
-.lead{color:var(--mut);max-width:65ch;margin:0}
 .small{font-size:14px;color:var(--mut)}
-.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-.chk{display:flex;align-items:flex-start;gap:10px;min-height:44px;font-weight:600;cursor:pointer;padding-top:10px}
-.chk input{flex:none;width:22px;height:22px;margin:0;accent-color:#0b5c44}
-.tick[data-done=true]::after{content:attr(data-l);background:var(--y);color:#0b2a20;font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;white-space:nowrap}
-.trap b{color:var(--rt)}
+.page{max-width:760px;margin:0 auto;padding:18px max(16px,env(safe-area-inset-left,0px)) 28px}
+.wide{max-width:1100px}
+.pagehead h2{font-size:clamp(28px,4.5vw,40px);font-weight:900;margin-top:6px}
+.lead{color:var(--mut);margin:0 0 16px}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;white-space:normal;color:var(--mut);font-size:13px}.stack td:empty{display:none}}
-</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</style>
 </head>
 <body>
 
 <style>
-.hero{background:var(--gd);color:#fff;padding-top:calc(clamp(20px,3vw,40px) + env(safe-area-inset-top,0px))}
-.sw{display:inline-flex;gap:4px;background:#00000033;border-radius:12px;padding:4px;margin-bottom:20px}
-.sw button{min-height:44px;min-width:76px;padding:6px 14px;border:0;border-radius:9px;background:transparent;color:#fff;font-weight:800;cursor:pointer}
-.sw button[aria-pressed=true]{background:var(--y);color:#0b2a20}
-.hero .in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center}
-@media(max-width:760px){.hero .in{grid-template-columns:minmax(0,1fr)}}
-.hero h1{font-size:clamp(36px,5.5vw,52px);font-weight:900}
-.sub{font-size:17px;max-width:58ch;color:#e3f1ea;margin:0}
-.stats{display:flex;flex-wrap:wrap;gap:18px 32px;margin:22px 0}
-.stat b{display:block;font-size:24px;font-weight:800;color:var(--y);line-height:1.2}
-.stat span{font-size:14px;color:#cfe6db}
-.pb{height:8px;background:#ffffff33;border-radius:4px;margin-top:6px;width:150px;max-width:100%;overflow:hidden}
-.pb i{display:block;height:100%;width:0;background:var(--y);transition:width .3s}
-.acts{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-.note{font-size:13px;color:#cfe6db;margin:16px 0 0;max-width:60ch}
-.abc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.abc div{background:var(--y);color:#0b2a20;border-radius:12px;padding:12px;min-height:clamp(100px,14vw,150px);display:flex;flex-direction:column;justify-content:space-between}
-.abc div:first-child{background:var(--r);color:#fff}
-.abc b{font-size:clamp(42px,7vw,72px);font-weight:900;line-height:1}
-.abc span{font-size:14px;font-weight:700;line-height:1.2}
-.batt{height:40px;background:repeating-conic-gradient(var(--y) 0 25%,#0b5c44 0 50%) 0 0/40px 40px}
-.hero .ghostw{display:inline-flex;align-items:center;text-decoration:none;border:2px solid #ffffff99}
+.appbar{position:sticky;top:0;z-index:20;background:var(--gd);color:#fff;display:flex;align-items:center;gap:8px;padding:calc(6px + env(safe-area-inset-top,0px)) 12px 6px}
+.appbar button{background:none;border:0;color:#fff;min-width:44px;min-height:44px;display:grid;place-items:center;cursor:pointer;border-radius:10px}
+.appbar h1{font-size:18px;font-weight:800;margin:0;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chip{background:var(--y);color:#0b2a20;font-weight:800;font-size:13px;padding:4px 10px;border-radius:999px;white-space:nowrap}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:repeat(4,1fr);background:var(--bg);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
+.tabs a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:var(--tab);color:var(--mut);text-decoration:none;font-size:12px;font-weight:700;position:relative}
+.tabs a[aria-current=page]{color:var(--gt)}
+.tabs a[aria-current=page]::before{content:"";position:absolute;top:0;left:30%;right:30%;height:3px;border-radius:0 0 3px 3px;background:var(--gt)}
 </style>
-<header class="hero band">
-  <div class="in" style="display:block">
-    <div class="sw" role="group" aria-label="Choose a course">
-      <button data-c="frec3" aria-pressed="true">FREC 3</button>
-      <button data-c="frec4" aria-pressed="false">FREC 4</button>
-      <button data-c="frec5" aria-pressed="false">FREC 5</button>
-    </div>
-  </div>
-  <div class="in">
-    <div>
-      <h1 id="h1">FREC 3 prep course</h1>
-      <p class="sub" id="sub"></p>
-      <div class="stats">
-        <div class="stat"><b id="pn">0 of 12</b><span>Modules studied</span><div class="pb"><i id="pbar"></i></div></div>
-        <div class="stat"><b id="kn">0 of 20</b><span>Skills practised</span></div>
-        <div class="stat"><b id="best">Not taken yet</b><span>Best full mock</span></div>
-      </div>
-      <div class="acts">
-        <a href="#start" class="btn" style="display:inline-flex;align-items:center;text-decoration:none">Start here</a>
-        <button class="btn alt ghostw" id="full0">Full mock exam</button>
-      </div>
-      <p class="note">Unofficial study aid for personal revision, not produced by Qualsafe. Your centre's materials and instructors set the protocols and scope you're assessed on.</p>
-    </div>
-    <div class="abc" aria-label="The primary survey, &lt;C&gt;ABCDE">
-      <div><b>&lt;C&gt;</b><span>Catastrophic bleeding</span></div>
-      <div><b>A</b><span>Airway</span></div>
-      <div><b>B</b><span>Breathing</span></div>
-      <div><b>C</b><span>Circulation</span></div>
-      <div><b>D</b><span>Disability</span></div>
-      <div><b>E</b><span>Exposure</span></div>
-    </div>
-  </div>
+<header class="appbar" id="appbar" hidden>
+  <button id="backbtn" aria-label="Back"></button>
+  <h1 id="bartitle">FREC</h1>
+  <span class="chip" id="barchip">FREC 3</span>
 </header>
-<div class="batt" aria-hidden="true"></div>
-
-<style>
-nav.scroll{display:flex;gap:6px;padding:10px max(5vw,16px);border-bottom:1px solid var(--line);background:var(--bg)}
-nav a{padding:10px 14px;border-radius:999px;background:var(--card);color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;white-space:nowrap}
-@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}html{scroll-padding-top:72px}}
-</style>
-<nav class="scroll" aria-label="Sections">
-  <a href="#start">Start here</a>
-  <a href="#plan">Study plan</a>
-  <a href="#modules">Modules</a>
-  <a href="#ecg-trainer" id="nav-ecg">ECG trainer</a>
-  <a href="#skills-lab">Skills lab</a>
-  <a href="#scenarios">Scenarios</a>
-  <a href="#numbers">Numbers</a>
-  <a href="#glossary">Glossary</a>
-  <a href="#cpd">CPD log</a>
-  <a href="#assessed">Assessment</a>
-  <a href="#exam">Mock exam</a>
+<main id="view"></main>
+<div id="qbank" hidden></div>
+<nav class="tabs" id="tabs" aria-label="Main">
+  <a href="#home" data-tab="home"></a>
+  <a href="#modules" data-tab="learn"></a>
+  <a href="#practise" data-tab="practise"></a>
+  <a href="#cpd" data-tab="cpd"></a>
 </nav>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <pattern id="ecgGridS" width="1" height="1" patternUnits="userSpaceOnUse"><rect width="1" height="1" fill="#fff4f3"/><path d="M1 0V1H0" fill="none" stroke="#f3c4c0" stroke-width="0.08"/></pattern>
+  <pattern id="ecgGrid" width="5" height="5" patternUnits="userSpaceOnUse"><rect width="5" height="5" fill="url(#ecgGridS)"/><path d="M5 0V5H0" fill="none" stroke="#e58c86" stroke-width="0.2"/></pattern>
+</defs></svg>
 
 <style>
-table{width:100%;border-collapse:collapse;margin-top:14px}
-th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
-th{font-size:14px;color:var(--mut);font-weight:700}
-td b{color:var(--gt)}
-.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px;margin:18px 0 0;padding:0;list-style:none;counter-reset:h}
-.how li{background:var(--card);border-radius:12px;padding:14px 16px;counter-increment:h}
-.how li::before{content:counter(h);display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--g);color:#fff;font-weight:800;margin-right:8px;font-size:14px}
-.prev{background:var(--y);color:#0b2a20;border-radius:12px;padding:12px 16px;font-weight:600;margin:0 0 18px;max-width:80ch}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-.chips span{background:var(--card);border:1px dashed var(--line);border-radius:999px;padding:6px 12px;font-size:14px}
+/* home */
+.hhero{background:var(--gd);color:#fff;padding:calc(16px + env(safe-area-inset-top,0px)) max(16px,5vw) 22px}
+.hhero .in{max-width:1100px;margin:0 auto}
+.sw{display:inline-flex;gap:4px;background:#00000033;border-radius:12px;padding:4px;margin-bottom:18px}
+.sw button{min-height:44px;min-width:74px;padding:6px 12px;border:0;border-radius:9px;background:transparent;color:#fff;font-weight:800;cursor:pointer}
+.sw button[aria-pressed=true]{background:var(--y);color:#0b2a20}
+.hgrid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:20px;align-items:center}
+@media(max-width:700px){.hgrid{grid-template-columns:minmax(0,1fr)}}
+.hhero h1{font-size:clamp(34px,6vw,52px);font-weight:900}
+.hhero .sub{color:#dcefe6;margin:0 0 16px;max-width:52ch}
+.ringbox{display:flex;align-items:center;gap:16px;background:#00000026;border-radius:16px;padding:14px 16px}
+.ring{width:104px;height:104px;flex:none}
+.ringbox p{margin:0;line-height:1.7;color:#dcefe6;font-size:15px}
+.ringbox b{color:var(--y);font-size:18px}
+.batt{height:28px;background:repeating-conic-gradient(var(--y) 0 25%,#0b5c44 0 50%) 0 0/28px 28px}
+.tilegrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,160px),1fr));gap:10px;margin-top:6px}
+@media(max-width:420px){.tilegrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tile{display:flex;flex-direction:column;justify-content:space-between;gap:14px;min-height:132px;padding:14px;border-radius:16px;background:var(--card);color:var(--ink);text-decoration:none;border:0;text-align:left;cursor:pointer;font-size:inherit}
+.tile:disabled{opacity:.5;cursor:default}
+.tile .ic{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;background:var(--g);color:#fff}
+.tile .ic .ico{width:26px;height:26px}
+.tile b{display:block;font-size:17px;font-weight:800;line-height:1.15}
+.tile span{font-size:13px;color:var(--mut)}
+.tile.g{background:var(--g);color:#fff}.tile.g span{color:#cfe6db}.tile.g .ic{background:var(--y);color:#0b2a20}
+.tile.y{background:var(--y);color:#0b2a20}.tile.y span{color:#3a4a14}.tile.y .ic{background:#0b2a20;color:var(--y)}
+.tile.r{background:var(--r);color:#fff}.tile.r span{color:#ffe1dd}.tile.r .ic{background:#fff;color:var(--r)}
+.prev{background:var(--y);color:#0b2a20;border-radius:12px;padding:12px 16px;font-weight:600;margin:0 0 14px}
+.note{margin-top:18px}
 </style>
-<section class="band" id="start">
-  <div class="in">
-    <p class="prev" id="prev" hidden>This course is being built in stages. It starts with an overview, how to prepare, and the first clinical modules; the roadmap shows what's coming next.</p>
-    <h2 id="startH">Start here</h2>
-    <p class="lead" id="startLead"></p>
-    <table class="stack" id="bridge"></table>
-    <div id="roadw" hidden><h3>Coming next</h3><div class="chips" id="road"></div></div>
-    <h3>How to use this course</h3>
-    <ol class="how">
-      <li>Read a module. Each opens with what you already know from the level below.</li>
-      <li>Tick it off, log your study time, then do its quiz and flashcards.</li>
-      <li>Practise the matching skills out loud in the skills lab.</li>
-      <li>Talk through the scenario drills as if an assessor is watching.</li>
-      <li>Sit full mocks until you score 85% or more.</li>
-    </ol>
-  </div>
-</section>
 
 <style>
-.plan{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:8px 24px}
-.plan li{border-bottom:1px solid var(--line);padding-bottom:8px}
-.plan .chk{font-weight:400}
-.plan .chk b{display:block;color:var(--gt)}
+/* lists of lessons, skills, scenarios */
+.list{display:grid;gap:10px}
+.row1{display:flex;align-items:center;gap:14px;padding:12px 14px;border-radius:16px;background:var(--card);color:var(--ink);text-decoration:none;min-height:76px}
+.row1 .ic{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;background:var(--g);color:#fff;flex:none}
+.row1 .ic .ico{width:28px;height:28px}
+.row1.done .ic{background:var(--y);color:#0b2a20}
+.row1 .tx{flex:1}
+.row1 b{display:block;font-size:17px;line-height:1.2}
+.row1 span{font-size:13px;color:var(--mut)}
+.row1 .go{color:var(--mut)}
+.badge{font-size:12px;font-weight:800;background:var(--y);color:#0b2a20;border-radius:999px;padding:2px 8px;margin-left:4px;vertical-align:middle}
 </style>
-<section class="band alt-bg" id="plan">
-  <div class="in">
-    <h2 id="planH">Study plan</h2>
-    <p class="lead" id="planLead"></p>
-    <ul class="plan" id="planl"></ul>
-  </div>
-</section>
 
 <style>
-.mods{display:grid;gap:10px;margin-top:18px}
-.mod{background:var(--card);border-radius:14px}
-.mod>summary{display:flex;gap:14px;align-items:center;padding:14px 16px;cursor:pointer;list-style:none;min-height:64px}
-.mod>summary::-webkit-details-marker{display:none}
-.mod .n{flex:none;width:38px;height:38px;border-radius:50%;background:var(--g);color:#fff;display:grid;place-items:center;font-weight:800}
-.mod .mt{flex:1;font-weight:700;font-size:18px;line-height:1.25}
-.mod .mt small{display:block;font-weight:400;font-size:14px;color:var(--mut);margin-top:2px}
-.mod[open]>summary{border-bottom:1px solid var(--line)}
-.mod .body{padding:4px 18px 4px;max-width:80ch}
-.efaw{background:var(--bg);border-radius:10px;padding:12px 14px;margin:14px 0 4px}
-.efaw b{color:var(--gt)}
-.mod h4{font-size:18px;margin:20px 0 6px;color:var(--gt)}
-.mod ul{margin:0;padding-left:20px}
-.mod li{margin-bottom:8px}
-.mod .trap{margin:16px 0 8px}
-.mod .row{padding:0 18px 18px}
+/* lesson pages */
+.ltop{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.ltrack{flex:1;height:8px;border-radius:4px;background:var(--line);overflow:hidden}
+.ltrack i{display:block;height:100%;background:var(--g);border-radius:4px;transition:width .25s}
+.ltop span{font-size:13px;font-weight:700;color:var(--mut);white-space:nowrap}
+.paged{display:flex;flex-direction:column;min-height:calc(100vh - 56px - var(--tab));min-height:calc(100dvh - 56px - var(--tab) - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))}
+.paged .lcard{flex:1}
+.kick{font-size:13px;font-weight:800;color:var(--gt);margin:0 0 4px}
+.lcard h2{font-size:clamp(26px,5vw,34px);font-weight:900;margin-bottom:14px}
+.pts{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:10px}
+.pts li{background:var(--card);border-radius:14px;padding:14px 16px;font-size:17px;line-height:1.5}
+.pts li b{display:block;color:var(--gt);font-size:16px;margin-bottom:2px}
+.lhero{border-radius:20px;background:var(--g);color:#fff;display:grid;place-items:center;height:170px;margin-bottom:18px;position:relative;overflow:hidden}
+.lhero .ico{width:86px;height:86px;stroke-width:1.6}
+.lhero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:16px;background:repeating-conic-gradient(var(--y) 0 25%,#0b5c44 0 50%) 0 0/16px 16px}
+.meta{color:var(--mut);font-weight:700;margin:0 0 12px}
+.bridge1{background:var(--card);border-radius:14px;padding:14px 16px;margin:0 0 16px}
+.bridge1 b{color:var(--gt)}
+.map{list-style:none;padding:0;margin:0;display:grid;gap:8px;counter-reset:mp}
+.map li{display:flex;gap:10px;align-items:center;counter-increment:mp;font-weight:600}
+.map li::before{content:counter(mp);flex:none;width:30px;height:30px;border-radius:50%;background:var(--g);color:#fff;display:grid;place-items:center;font-weight:800;font-size:14px}
+.pager{position:sticky;bottom:calc(var(--tab) + env(safe-area-inset-bottom,0px));display:flex;gap:10px;padding:12px 0 10px;background:linear-gradient(to top,var(--bg) 75%,transparent);margin-top:18px;z-index:5}
+.pager .btn{flex:1}
+.pager .btn.ghost{flex:0 0 auto;min-width:96px;background:var(--bg)}
+.trapbox{background:light-dark(#fdeceb,#2a1513);border-radius:16px;padding:16px;margin-bottom:16px;display:flex;gap:12px}
+.trapbox .ico{color:var(--rt);width:30px;height:30px}
+.trapbox b{color:var(--rt);display:block}
+.trapbox p{margin:4px 0 0;font-size:17px}
+.toggle{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;min-height:58px;border-radius:14px;border:2px solid var(--gt);background:transparent;color:var(--gt);font-weight:800;font-size:17px;cursor:pointer;margin-bottom:12px}
+.toggle[aria-pressed=true]{background:var(--g);border-color:var(--g);color:#fff}
+.acts3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px}
+.nextmod{display:flex;align-items:center;gap:12px;margin-top:16px;padding:14px;border-radius:14px;background:var(--y);color:#0b2a20;text-decoration:none;font-weight:800}
+.nextmod .ico{margin-left:auto}
 </style>
-<section class="band" id="modules">
-  <div class="in">
-    <h2 id="modH">The course</h2>
-    <p class="lead" id="modLead"></p>
-    <div class="mods" id="mods"></div>
-  </div>
-</section>
 
 <style>
-.ecgsvg{display:block;width:100%;height:auto;border-radius:8px;border:1px solid #e7b9b9}
-.strip{overflow-x:auto;margin:14px 0}
-.strip .ecgsvg{min-width:560px}
-.gal{display:grid;gap:18px;margin-top:14px}
-.gal figure{margin:0}
-.gal figcaption{margin-top:6px}
-.gal figcaption b{color:var(--gt)}
-#ecgbox{max-width:900px}
+/* diagrams */
+.flow{display:grid;gap:0;margin:6px 0 4px}
+.flow .fs{background:var(--card);border-radius:12px;padding:10px 14px;text-align:center}
+.flow .fs b{display:block;font-size:16px}
+.flow .fs span{font-size:13px;opacity:.85}
+.flow .fa{font-style:normal;text-align:center;color:var(--mut);font-weight:800;line-height:1.4}
+.flow.h{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.flow.h .fs{flex:0 1 auto;padding:8px 12px}
+.flow.h .fs b{font-size:15px}
+.fs.g,.fstats .g,.ftiles .g,.fcols .g>b{background:var(--g);color:#fff}
+.fs.y,.fstats .y,.ftiles .y,.fcols .y>b{background:var(--y);color:#0b2a20}
+.fs.o,.fstats .o,.ftiles .o,.fcols .o>b{background:var(--o);color:#1d1300}
+.fs.r,.fstats .r,.ftiles .r,.fcols .r>b{background:var(--r);color:#fff}
+.fs.k,.fstats .k,.ftiles .k,.fcols .k>b{background:#13221d;color:#fff}
+.fs.b{background:var(--b);color:#fff}
+.fstats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));gap:8px;margin:6px 0}
+.fstats div{background:var(--card);border-radius:14px;padding:12px 14px}
+.fstats b{display:block;font-size:24px;font-weight:900;line-height:1.1;color:var(--gt)}
+.fstats .g b,.fstats .r b,.fstats .k b{color:#fff}.fstats .y b,.fstats .o b{color:#0b2a20}
+.fstats span{font-size:13px;font-weight:600}
+.ftiles{display:grid;gap:8px;margin:6px 0;grid-template-columns:repeat(2,minmax(0,1fr))}
+.ftiles.n3,.ftiles.n6{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(min-width:620px){.ftiles.n4{grid-template-columns:repeat(4,minmax(0,1fr))}.ftiles.n6{grid-template-columns:repeat(6,minmax(0,1fr))}.ftiles.n5{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.ftiles div{background:var(--card);border-radius:14px;padding:12px;min-height:84px;display:flex;flex-direction:column;justify-content:space-between;gap:6px}
+.ftiles b{font-size:22px;font-weight:900;line-height:1}
+.ftiles span{font-size:13px;font-weight:700;line-height:1.2}
+.abc2 div{background:var(--y);color:#0b2a20}
+.abc2 b{font-size:clamp(28px,7vw,40px)}
+.pp{width:20px;height:20px;margin-right:2px}
+.fcols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:8px;margin:6px 0}
+.fcols>div{background:var(--card);border-radius:14px;overflow:hidden}
+.fcols>div>b{display:block;padding:10px 12px;font-size:16px}
+.fcols ul{margin:0;padding:8px 12px 12px 28px;font-size:14px}
+.fcols li{margin-bottom:4px}
+.tree{display:grid;margin:6px 0}
+.tq{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;background:var(--card);border-radius:12px;padding:10px 12px}
+.tq span{font-weight:800}
+.tq em{font-style:normal;font-size:13px;font-weight:700;border-radius:10px;padding:4px 10px;max-width:100%}
+.tq em.g{background:var(--g);color:#fff}.tq em.y{background:var(--y);color:#0b2a20}.tq em.r{background:var(--r);color:#fff}.tq em.k{background:#13221d;color:#fff}
+.tree .fa{font-style:normal;font-size:12px;color:var(--mut);font-weight:800;text-align:center;line-height:1.8}
+.scale{margin:10px 0 6px}
+.scale .bar{position:relative;height:26px;border-radius:13px;background:var(--line);overflow:hidden}
+.scale .bar i{position:absolute;top:0;bottom:0}
+.scale .ticks{position:relative;height:20px;font-size:12px;font-weight:700;color:var(--mut)}
+.scale .ticks span{position:absolute;top:2px;transform:translateX(-50%)}
+.scale .ticks span:first-child{transform:none}.scale .ticks span:last-child{transform:translateX(-100%)}
+.legend{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:4px;font-size:14px}
+.legend li{display:flex;gap:8px;align-items:center}
+.legend i{width:14px;height:14px;border-radius:4px;flex:none}
+.scale i.g,.legend i.g{background:var(--g)}.scale i.y,.legend i.y{background:var(--y)}.scale i.r,.legend i.r{background:var(--r)}.scale i.o,.legend i.o{background:var(--o)}
+.fsvg{display:block;width:100%;max-width:440px;height:auto;margin:8px auto;color:var(--ink)}
+.cap{text-align:center;font-size:13px;color:var(--mut);font-weight:600;margin:4px 0 0}
+.quad{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--g);border-radius:50% 50% 40% 40%/30% 30% 20% 20%;padding:18px 14px;margin:6px auto;max-width:360px}
+.quad div{background:var(--bg);border-radius:10px;padding:10px;min-height:76px}
+.quad b{display:block;color:var(--gt);font-size:14px}
+.quad span{font-size:13px}
+.als .fcols{margin-top:8px}
+.calc{background:var(--card);border-radius:14px;padding:14px 16px}
+.calc .eq{font-size:18px;font-weight:800;margin:0 0 8px}
+.calc .eq span{background:var(--y);color:#0b2a20;border-radius:6px;padding:0 6px}
+.calc p{margin:0}
+.cta{display:flex;align-items:center;gap:12px;background:var(--r);color:#fff;border-radius:14px;padding:14px 16px;text-decoration:none}
+.cta .ico{width:34px;height:34px}
+.cta b{display:block}
+.cta span{font-size:14px}
 </style>
-<section class="band alt-bg" id="ecg-trainer" hidden>
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-    <pattern id="ecgGridS" width="1" height="1" patternUnits="userSpaceOnUse"><rect width="1" height="1" fill="#fff4f3"/><path d="M1 0V1H0" fill="none" stroke="#f3c4c0" stroke-width="0.08"/></pattern>
-    <pattern id="ecgGrid" width="5" height="5" patternUnits="userSpaceOnUse"><rect width="5" height="5" fill="url(#ecgGridS)"/><path d="M5 0V5H0" fill="none" stroke="#e58c86" stroke-width="0.2"/></pattern>
-  </defs></svg>
-  <div class="in">
-    <h2>ECG rhythm trainer</h2>
-    <p class="lead">A new 6-second strip every time, drawn at standard speed (25 mm/s; one large square is 0.2 s). Use the five-step method: activity, rate, regularity, P waves and PR, QRS width. Scroll the strip sideways on a phone. These are teaching strips: simplified shapes with real timings.</p>
-    <div id="ecgbox"></div>
-    <details id="ecggal" class="card" style="margin-top:18px"><summary><span>Rhythm gallery: every rhythm with its key features</span></summary><div class="gal" id="galbox" style="padding:0 16px 16px"></div></details>
-  </div>
-</section>
 
 <style>
-.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:10px;margin-top:18px;align-items:start}
-.card{background:var(--bg);border-radius:14px;border:1px solid var(--line)}
-.card>summary{display:flex;gap:10px;justify-content:space-between;align-items:center;padding:14px 16px;cursor:pointer;font-weight:700;min-height:56px;list-style:none}
-.card>summary::-webkit-details-marker{display:none}
-.card>summary::before{content:"+";flex:none;width:26px;height:26px;border-radius:50%;background:var(--g);color:#fff;display:grid;place-items:center;font-weight:800;order:-1}
-.card[open]>summary::before{content:"–"}
-.card>summary span:first-of-type{flex:1}
-.card ol{margin:0;padding:4px 18px 0 40px}
-.card li{margin-bottom:8px}
-.card .look,.card .set,.card .small{margin:8px 16px}
-.card .look b{color:var(--gt)}
-.card .row{padding:0 16px 14px}
-.ans{margin:8px 16px 16px;background:var(--card);border-radius:10px}
-.ans summary{padding:12px 14px;cursor:pointer;font-weight:700;color:var(--gt);min-height:44px}
-.ans ol{padding:0 14px 0 36px}
-.ans .trap{margin:8px 14px 14px}
-</style>
-<section class="band" id="skills-lab">
-  <div class="in">
-    <h2>Skills lab</h2>
-    <p class="lead">The procedures you'll be watched doing. Read the steps, then practise them out loud until the order is automatic. Tick each one once you can do it without looking.</p>
-    <div class="cards" id="skills"></div>
-  </div>
-</section>
-
-<section class="band alt-bg" id="scenarios">
-  <div class="in">
-    <h2>Scenario drills</h2>
-    <p class="lead">Practical assessments are scenarios. Read the set-up, say out loud exactly what you'd do, then open the model answer and compare.</p>
-    <div class="cards" id="scen"></div>
-  </div>
-</section>
-
-<style>
-.nums{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:10px;margin-top:18px}
-.nums div{background:var(--card);border-radius:12px;padding:14px 16px}
-.nums b{display:block;font-size:20px;font-weight:800;color:var(--gt);line-height:1.2;margin-bottom:4px}
-.nums span{font-size:14px;color:var(--mut)}
-</style>
-<section class="band" id="numbers">
-  <div class="in">
-    <h2>Numbers to know cold</h2>
-    <p class="lead">These come up in the written papers and the practicals. Read this sheet every day in the last two weeks.</p>
-    <div class="nums" id="nums"></div>
-  </div>
-</section>
-
-<style>
-.gsearch{width:100%;max-width:420px;min-height:48px;font-size:16px;padding:10px 14px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);margin-top:6px}
-dl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:0 28px;margin:14px 0 0}
-dl div{border-bottom:1px solid var(--line);padding:10px 0}
-dt{font-weight:800;color:var(--gt)}
-dd{margin:2px 0 0}
-</style>
-<section class="band alt-bg" id="glossary">
-  <div class="in">
-    <h2>Glossary</h2>
-    <p class="lead">The medical language you'll hear on the course and see in the exam papers.</p>
-    <label for="gq" class="small" style="display:block;margin-top:14px">Search terms</label>
-    <input id="gq" class="gsearch" type="search" placeholder="For example: hypoxia" autocomplete="off">
-    <p class="small" id="gn"></p>
-    <dl id="gl"></dl>
-  </div>
-</section>
-
-<style>
-.cpdtop{display:flex;align-items:center;gap:18px;margin:18px 0}
-.cpdtop .big{font-size:clamp(48px,8vw,72px);font-weight:900;color:var(--gt);line-height:1}
-.pb2{height:10px;background:var(--line);border-radius:5px;margin-top:6px;width:220px;max-width:100%;overflow:hidden}
-.pb2 i{display:block;height:100%;width:0;background:#0b5c44}
-.cpdf{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px;max-width:860px;background:var(--card);border-radius:14px;padding:16px}
-.cpdf label{display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:600}
-.cpdf .wide{grid-column:1/-1}
-.cpdf input,.cpdf select,.cpdf textarea{font-size:16px;min-height:46px;padding:8px 12px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
-.cpdf textarea{min-height:84px;resize:vertical}
-.cpdf .btn{justify-self:start}
-.cpdl{display:grid;gap:8px;margin-top:14px;max-width:860px}
-.cpdl article{border-bottom:1px solid var(--line);padding:10px 0}
-.cpdl .meta{font-size:14px;color:var(--mut)}
-.cpdl p{margin:4px 0}
-#cpdtxt{width:100%;max-width:860px;min-height:160px;margin-top:10px;font-size:14px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);padding:10px}
-</style>
-<section class="band" id="cpd">
-  <div class="in">
-    <h2>CPD log</h2>
-    <p class="lead">Some FREC 4 centres ask for evidence of 118 hours of study or contextualised practice before the course. Log your study here with a short reflection, then copy it into your portfolio. Check with your centre what they accept. The log is shared across all three courses and stays on this device.</p>
-    <div class="cpdtop"><div class="big" id="cpdh">0</div><div><b>hours logged</b> of 118<div class="pb2"><i id="cpdbar"></i></div></div></div>
-    <form id="cpdf" class="cpdf">
-      <label>Date<input type="date" id="cd"></label>
-      <label>Hours<input type="number" id="ch" min="0.25" max="24" step="0.25" value="1"></label>
-      <label>Type<select id="ct"><option>Study</option><option>Contextualised practice</option></select></label>
-      <label class="wide">What did you do?<input id="ca" placeholder="For example: FREC 4 module 3, ECG recognition" autocomplete="off"></label>
-      <label class="wide">Reflection: what did you learn, and how will it change your practice?<textarea id="cr"></textarea></label>
-      <button class="btn" type="submit">Add to log</button>
-    </form>
-    <div class="row" style="margin-top:12px"><button class="btn ghost" id="cpdcopy">Copy log</button><button class="link" id="cpdundo" hidden>Undo delete</button><span id="cpdmsg" class="small" role="status"></span></div>
-    <textarea id="cpdtxt" readonly hidden aria-label="CPD log text to copy"></textarea>
-    <div class="cpdl" id="cpdl"></div>
-  </div>
-</section>
-
-<style>
-.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:8px 40px;margin-top:14px}
-.two ul{margin:0;padding-left:20px}
-.two li{margin-bottom:10px}
-</style>
-<section class="band alt-bg" id="assessed">
-  <div class="in">
-    <h2 id="assH">How it's assessed</h2>
-    <div class="two" id="assess"></div>
-  </div>
-</section>
-
-<style>
-#qbox{max-width:780px;margin-top:16px}
-.qtop{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:14px;color:var(--mut);font-weight:600}
+/* steppers, flip cards, practise */
+.stepnum{width:64px;height:64px;border-radius:50%;background:var(--y);color:#0b2a20;display:grid;place-items:center;font-size:30px;font-weight:900;margin:8px 0 14px}
+.steptx{font-size:22px;font-weight:700;line-height:1.35;margin:0}
+.dots{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 0}
+.dots i{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.dots i.on{background:var(--g)}
+.dots i.cur{background:var(--y);outline:2px solid var(--g)}
+.setcard{background:var(--card);border-radius:16px;padding:18px;font-size:18px;line-height:1.5}
+.reveal{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:8px;counter-reset:rv}
+.reveal li{counter-increment:rv;display:flex;gap:12px;background:var(--card);border-radius:12px;padding:12px 14px;opacity:.6}
+.reveal li::before{content:counter(rv);flex:none;width:28px;height:28px;border-radius:50%;background:var(--g);color:#fff;display:grid;place-items:center;font-weight:800;font-size:14px}
+.reveal li.new{opacity:1;background:light-dark(#eef7b0,#2b3410);font-weight:600}
+.reveal.all li{opacity:1;background:var(--card);font-weight:400}
+.keyl{background:var(--y);color:#0b2a20;border-radius:16px;padding:16px;font-size:18px;font-weight:700}
+.flips{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,160px),1fr));gap:10px}
+@media(max-width:420px){.flips{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.flip{min-height:120px;border:0;border-radius:16px;background:var(--card);color:var(--ink);padding:14px;text-align:left;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;gap:8px;font-size:inherit}
+.flip span{font-size:14px;font-weight:700}
+.flip b{font-size:20px;font-weight:900;color:var(--gt);line-height:1.15}
+.flip[aria-pressed=false] b{color:transparent;background:repeating-linear-gradient(45deg,var(--line) 0 6px,transparent 6px 12px);border-radius:6px;min-height:40px}
+.flip[aria-pressed=true]{background:var(--g);color:#fff}.flip[aria-pressed=true] b{color:var(--y)}
+.qtop{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:14px;color:var(--mut);font-weight:700}
 .track{height:8px;background:var(--line);border-radius:4px;margin:8px 0 16px;overflow:hidden}
 .track i{display:block;height:100%;background:#0b5c44}
-.mtag{font-size:14px;color:var(--gt);font-weight:700;margin:0}
-.qq{font-size:clamp(20px,2.6vw,26px);font-weight:700;line-height:1.25;margin:6px 0 16px}
+.mtag{font-size:14px;color:var(--gt);font-weight:800;margin:0}
+.qq{font-size:clamp(21px,4.5vw,26px);font-weight:800;line-height:1.25;margin:6px 0 16px}
 .opts{display:grid;gap:10px}
-.opt{text-align:left;min-height:52px;padding:12px 16px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font-size:16px;line-height:1.35}
-.opt:hover:not(:disabled){border-color:#0b5c44}
+.opt{text-align:left;min-height:56px;padding:12px 16px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font-size:17px;line-height:1.35}
 .opt.ok{background:#0b5c44;border-color:#0b5c44;color:#fff}
 .opt.bad{background:var(--r);border-color:var(--r);color:#fff}
 .opt:disabled{cursor:default}
-.opt:disabled:not(.ok):not(.bad){opacity:.55}
-#ecgbox .opt{background:var(--bg)}
-.fb{margin:16px 0;padding:14px 16px;border-radius:12px;background:var(--card)}
-#ecgbox .fb{background:var(--bg)}
+.opt:disabled:not(.ok):not(.bad){opacity:.5}
+.fb{margin:16px 0;padding:14px 16px;border-radius:14px;background:var(--card);font-size:16px}
 .fb.good b{color:var(--gt)}.fb.nope b{color:var(--rt)}
-.flash{background:var(--card);border-radius:14px;padding:18px;margin-bottom:14px;min-height:160px}
-.fa{font-size:20px;font-weight:800;color:var(--gt);margin:0 0 8px}
-.res .big{font-size:clamp(56px,10vw,96px);font-weight:900;line-height:1;margin:0;color:var(--gt)}
+.flash{background:var(--card);border-radius:16px;padding:18px;margin-bottom:14px;min-height:180px}
+.fa2{font-size:21px;font-weight:900;color:var(--gt);margin:0 0 8px}
+.res{text-align:center;margin:10px 0 18px}
+.res .ring{width:150px;height:150px;margin:0 auto 8px;display:block}
+.res .big{font-size:clamp(64px,16vw,104px);font-weight:900;line-height:1;margin:0;color:var(--gt)}
 .res p{margin:6px 0}
 .bars{display:grid;gap:8px;margin-bottom:12px}
-.bar{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) auto;gap:10px;align-items:center;font-size:14px}
+.bar2{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) auto;gap:10px;align-items:center;font-size:14px}
 .bt{height:10px;background:var(--line);border-radius:5px;overflow:hidden}
 .bt i{display:block;height:100%}
 .bt .hi{background:#0b5c44}.bt .mid{background:#c9a400}.bt .lo{background:var(--r)}
-.rev{background:var(--card);border-radius:10px;margin-bottom:8px}
-.rev summary{padding:12px 14px;cursor:pointer;font-weight:600}
+.rev{background:var(--card);border-radius:12px;margin-bottom:8px}
+.rev summary{padding:12px 14px;cursor:pointer;font-weight:700;min-height:44px}
 .rev p{margin:0 14px 10px}
-.ok-t{color:var(--gt);font-weight:700}.bad-t{color:var(--rt);font-weight:700}
-#qbox .row{padding-top:12px}
+.ok-t{color:var(--gt);font-weight:800}.bad-t{color:var(--rt);font-weight:800}
+.acts{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.ecgsvg{display:block;width:100%;height:auto;border-radius:10px;border:1px solid #e7b9b9}
+.strip{overflow-x:auto;margin:12px 0}
+.strip .ecgsvg{min-width:560px}
+.gal{display:grid;gap:18px;margin-top:12px}
+.gal figure{margin:0}
+.gal figcaption{margin-top:6px;font-size:15px}
+.gal figcaption b{color:var(--gt)}
+details.card{background:var(--card);border-radius:14px;margin-top:16px}
+details.card>summary{padding:14px 16px;cursor:pointer;font-weight:800;min-height:52px}
 </style>
-<section class="band" id="exam">
-  <div class="in">
-    <h2>Mock exam and flashcards</h2>
-    <div id="qbox">
-      <p class="lead">Questions come one at a time with instant feedback and the reasoning. Questions and answer order are shuffled every attempt, so no two mocks are the same.</p>
-      <div class="acts" style="margin-top:16px">
-        <button class="btn" id="full">Full mock · 40 questions</button>
-        <button class="btn alt" id="quick">Quick 10</button>
-        <button class="btn ghost" id="flash">Flashcards · 20</button>
-        <button class="btn ghost" id="weak">Practise my weak spots</button>
-      </div>
-      <p class="small">The full mock draws evenly from every module. Any question you get wrong goes into your weak spots until you get it right. Aim for 85% or more: that's a practice target, not an official pass mark.</p>
-    </div>
-  </div>
-</section>
 
 <style>
-footer{font-size:14px;color:var(--mut);background:var(--card);padding-bottom:calc(clamp(28px,4vw,56px) + env(safe-area-inset-bottom,0px))}
-footer ul{margin:8px 0 0;padding-left:20px;columns:2 320px;column-gap:32px}
-footer li{margin-bottom:6px;break-inside:avoid}
+/* start, plan, glossary, cpd, assess */
+.bcards{display:grid;gap:10px}
+.bcard{background:var(--card);border-radius:16px;padding:12px}
+.bcard>b{display:block;font-size:15px;color:var(--gt);margin-bottom:8px}
+.bcard .pair{display:grid;grid-template-columns:minmax(0,1fr) 24px minmax(0,1fr);align-items:stretch;gap:4px}
+.bcard .was{background:var(--bg);border-radius:10px;padding:8px 10px;font-size:14px;color:var(--mut)}
+.bcard .now{background:var(--g);color:#fff;border-radius:10px;padding:8px 10px;font-size:14px;font-weight:600}
+.bcard i{display:block;font-style:normal;font-size:11px;font-weight:800;opacity:.8;margin-bottom:2px}
+.bcard .arr{display:grid;place-items:center;font-weight:900;color:var(--gt)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{background:var(--card);border:1px dashed var(--line);border-radius:999px;padding:6px 12px;font-size:14px}
+.tl{list-style:none;margin:0 0 0 8px;padding:0 0 0 22px;border-left:3px solid var(--line);display:grid;gap:14px}
+.tl li{position:relative}
+.tl li::before{content:"";position:absolute;left:-33px;top:14px;width:17px;height:17px;border-radius:50%;background:var(--bg);border:3px solid var(--g)}
+.tl li.done::before{background:var(--g)}
+.tl label{display:flex;gap:12px;background:var(--card);border-radius:14px;padding:12px 14px;cursor:pointer;align-items:flex-start}
+.tl input{width:22px;height:22px;flex:none;margin:2px 0 0;accent-color:#0b5c44}
+.tl b{display:block;color:var(--gt)}
+.gsearch{width:100%;min-height:50px;font-size:16px;padding:10px 14px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+dl{display:grid;gap:8px;margin:14px 0 0}
+dl div{background:var(--card);border-radius:12px;padding:10px 14px}
+dt{font-weight:800;color:var(--gt)}
+dd{margin:2px 0 0}
+.cpdtop{display:flex;align-items:center;gap:18px;margin:4px 0 16px}
+.cpdtop .ring{width:120px;height:120px}
+.cpdf{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:12px;background:var(--card);border-radius:16px;padding:16px}
+.cpdf label{display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:700}
+.cpdf .full{grid-column:1/-1}
+.cpdf input,.cpdf select,.cpdf textarea{font-size:16px;min-height:48px;padding:8px 12px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+.cpdf textarea{min-height:90px;resize:vertical}
+.cpdf .btn{justify-self:start}
+.cpdl{display:grid;gap:8px;margin-top:14px}
+.cpdl article{background:var(--card);border-radius:12px;padding:12px 14px}
+.cpdl .meta2{font-size:13px;color:var(--mut);font-weight:700}
+.cpdl p{margin:4px 0}
+#cpdtxt{width:100%;min-height:160px;margin-top:10px;font-size:14px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);padding:10px}
+.acards{display:grid;gap:10px}
+.acard{display:flex;gap:12px;background:var(--card);border-radius:16px;padding:14px}
+.acard .ic{width:42px;height:42px;border-radius:12px;background:var(--g);color:#fff;display:grid;place-items:center;flex:none}
+.acard b{display:block}
+.acard p{margin:2px 0 0;font-size:15px}
+.srcl{padding-left:20px;font-size:14px}
+.srcl li{margin-bottom:6px}
+.sec2{margin-top:24px}
 </style>
-<footer class="band" id="sources">
-  <div class="in">
-    <p id="off" style="font-weight:700;color:var(--gt);margin:0 0 14px"></p>
-    <h3 style="margin-top:0;color:var(--ink)">Sources</h3>
-    <ul id="srcl"></ul>
-  </div>
-</footer>
 
 <script>
-try{if("serviceWorker" in navigator&&((location.protocol==="https:"&&/github\.io$/.test(location.hostname))||location.hostname==="localhost")){addEventListener("load",()=>{navigator.serviceWorker.register("sw.js").then(()=>navigator.serviceWorker.ready).then(()=>{const o=document.getElementById("off");if(o)o.textContent="Saved on this phone: the course works offline."}).catch(()=>{})})}}catch(e){}
+try{if("serviceWorker" in navigator&&((location.protocol==="https:"&&/github\.io$/.test(location.hostname))||location.hostname==="localhost")){addEventListener("load",()=>{navigator.serviceWorker.register("sw.js").then(()=>navigator.serviceWorker.ready).then(()=>{window.__offline=true}).catch(()=>{})})}}catch(e){}
 </script>
 <script src="course3.js"></script>
 <script src="bank3.js"></script>
@@ -409,244 +340,269 @@ try{if("serviceWorker" in navigator&&((location.protocol==="https:"&&/github\.io
 <script src="course5.js"></script>
 <script src="bank5.js"></script>
 <script src="ecg.js"></script>
+<script src="figs.js"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
-const go=sel=>{const el=$(sel);if(el)el.scrollIntoView({behavior:reduce?"auto":"smooth",block:"start"})};
-const startHTML=$("#qbox").innerHTML;
 const store={get(k,d){try{const v=JSON.parse(localStorage.getItem(k)||"null");return v==null?d:v}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
-const li=a=>a.map(x=>`<li>${esc(x)}</li>`).join("");
 const today=()=>{const d=new Date(),p=n=>String(n).padStart(2,"0");return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}`};
+const top0=()=>scrollTo({top:0,behavior:"auto"});
 
-let cur,M,Q,SK,SC,G,N,BR,P,META,S,T=null,E=null,galDone=false;
+let cur,M,Q,SK,SC,G,N,BR,P,META,S,T=null,E=null,V={view:"home",id:"",page:0},pendingLog=null,flipAll=false,flipped=new Set();
 const modName=id=>(M.find(m=>m.id===id)||{t:""}).t;
 
-function readS(key){const v=store.get(key,{});const s={st:[],best:null,sk:[],pw:[],wr:[]};for(const k of ["st","sk","pw","wr"])if(Array.isArray(v[k]))s[k]=v[k];if(typeof v.best==="number")s.best=v.best;s.wr=s.wr.filter(i=>Number.isInteger(i)&&i>=0&&i<Q.length);return s}
+/* ---------- state ---------- */
+function readS(key){const v=store.get(key,{});const s={st:[],best:null,sk:[],pw:[],wr:[],pos:null};for(const k of ["st","sk","pw","wr"])if(Array.isArray(v[k]))s[k]=v[k];if(typeof v.best==="number")s.best=v.best;if(v.pos&&typeof v.pos.m==="string")s.pos=v.pos;s.wr=s.wr.filter(i=>Number.isInteger(i)&&i>=0&&i<Q.length);return s}
 const save=()=>store.set(META.key,S);
-function load(id){cur=window.COURSES&&COURSES[id]?id:"frec3";({M,Q,SK,SC,G,N,BR,P,META}=COURSES[cur]);S=readS(META.key);T=null;E=null;galDone=false;store.set("frecCourse",cur)}
+function load(id){cur=window.COURSES&&COURSES[id]?id:"frec3";({M,Q,SK,SC,G,N,BR,P,META}=COURSES[cur]);S=readS(META.key);T=null;E=null;flipped=new Set();flipAll=false;store.set("frecCourse",cur)}
+let C=store.get("frecCPD",{e:[]});if(!Array.isArray(C.e))C={e:[]};let lastDel=null;
+const cpdSave=()=>store.set("frecCPD",C);
+const cpdTotal=()=>Math.round(C.e.reduce((s,x)=>s+(+x.h||0),0)*100)/100;
 
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function idsFor(id){return Q.map((q,i)=>q.m===id?i:-1).filter(i=>i>=0)}
 function pick(n){n=Math.min(n,Q.length);const by=M.map(m=>shuffle(idsFor(m.id)));const out=[];let r=0;while(out.length<n&&by.some(b=>b.length)){const b=by[r%by.length];if(b.length)out.push(b.pop());r++}return shuffle(out)}
-function score(){return T&&T.kind==="quiz"?T.ans.filter(a=>a===0).length:0}
+const score=()=>T&&T.kind==="quiz"?T.ans.filter(a=>a===0).length:0;
 
-function renderCourse(){
-  document.title=META.title;
-  document.querySelectorAll(".sw button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.c===cur)));
-  $("#h1").textContent=META.title;$("#sub").textContent=META.sub;
-  $("#prev").hidden=!META.preview;
-  $("#startH").textContent=META.startH;$("#startLead").textContent=META.startLead;
-  $("#bridge").innerHTML=`<thead><tr>${META.cols.map(c=>`<th>${esc(c)}</th>`).join("")}</tr></thead><tbody>${BR.map(r=>`<tr><td><b>${esc(r[0])}</b></td><td>${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join("")}</tbody>`;
-  $("#roadw").hidden=!META.road;$("#road").innerHTML=(META.road||[]).map(x=>`<span>${esc(x)}</span>`).join("");
-  $("#planH").textContent=META.planH;$("#planLead").textContent=META.planLead;
-  $("#planl").innerHTML=P.map(([w,t],i)=>`<li><label class="chk"><input type="checkbox" id="pw-${i}" data-p="${i}"${S.pw.includes(i)?" checked":""}><span><b>${esc(w)}</b>${esc(t)}</span></label></li>`).join("");
-  $("#modH").textContent=`The course in ${M.length} modules`;$("#modLead").textContent=META.modLead;
-  $("#mods").innerHTML=M.map((m,i)=>{const on=S.st.includes(m.id);return `<details class="mod" id="mod-${m.id}"><summary><span class="n">${i+1}</span><span class="mt">${esc(m.t)}<small>About ${m.min} minutes · ${idsFor(m.id).length} practice questions</small></span><span class="tick" data-l="Studied" data-done="${on}"></span></summary><div class="body"><p class="efaw"><b>Building on what you know:</b> ${esc(m.efaw)}</p>${m.s.map(([h,ps])=>`<h4>${esc(h)}</h4><ul>${li(ps)}</ul>`).join("")}<p class="trap"><b>Exam trap:</b> ${esc(m.w)}</p></div><div class="row"><label class="chk" style="padding-top:0;align-items:center"><input type="checkbox" id="st-${m.id}" data-m="${m.id}"${on?" checked":""}> Mark as studied</label><button class="btn ghost" data-quiz="${m.id}">Quiz</button><button class="btn ghost" data-flash="${m.id}">Flashcards</button><button class="btn ghost" data-log="${m.id}">Log study time</button></div></details>`}).join("");
-  $("#ecg-trainer").hidden=!META.ecg;$("#nav-ecg").hidden=!META.ecg;$("#ecggal").open=false;$("#galbox").innerHTML="";
-  $("#skills").innerHTML=SK.map(k=>{const on=S.sk.includes(k.id);return `<details class="card" id="${k.id}"><summary><span>${esc(k.t)}</span><span class="tick" data-l="Practised" data-done="${on}"></span></summary><ol>${li(k.st)}</ol><p class="look"><b>Assessors look for:</b> ${esc(k.a)}</p><div class="row"><label class="chk" style="align-items:center"><input type="checkbox" id="sk-${k.id}" data-k="${k.id}"${on?" checked":""}> I can do this without looking</label></div></details>`}).join("");
-  $("#scen").innerHTML=SC.map((c,i)=>`<details class="card" id="${c.id}"><summary><span>${i+1}. ${esc(c.t)}</span></summary><p class="set">${esc(c.set)}</p><p class="small">Say out loud what you'd do, step by step, before you open the answer.</p><details class="ans"><summary>Show model answer</summary><ol>${li(c.ans)}</ol><p class="trap"><b>Key lesson:</b> ${esc(c.k)}</p></details></details>`).join("");
-  $("#nums").innerHTML=N.map(([v,l])=>`<div><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join("");
-  $("#assH").textContent=`How ${META.short} is assessed`;
-  const h=Math.ceil(META.assess.length/2),col=a=>`<ul>${a.map(([b,t])=>`<li><b>${esc(b)}:</b> ${esc(t)}</li>`).join("")}</ul>`;
-  $("#assess").innerHTML=col(META.assess.slice(0,h))+col(META.assess.slice(h));
-  $("#srcl").innerHTML=META.src.map(([t,u])=>`<li><a href="${esc(u)}">${esc(t)}</a></li>`).join("");
-  renderGloss();prog();drawQ();drawE();
+/* ---------- small renderers ---------- */
+function ring(f,label,col){f=Math.max(0,Math.min(1,f||0));const c=2*Math.PI*44,o=c*(1-f);return `<svg viewBox="0 0 104 104" class="ring" role="img" aria-label="${esc(label)}"><circle cx="52" cy="52" r="44" fill="none" stroke="rgba(127,127,127,.3)" stroke-width="12"/><circle cx="52" cy="52" r="44" fill="none" style="stroke:${col||"var(--gt)"}" stroke-width="12" stroke-linecap="round" stroke-dasharray="${c.toFixed(1)}" stroke-dashoffset="${o.toFixed(1)}" transform="rotate(-90 52 52)"/><text x="52" y="60" text-anchor="middle" font-size="24" font-weight="900" fill="currentColor">${Math.round(f*100)}%</text></svg>`}
+function pt(t){const m=/^([^:]{2,70}):\s(.+)$/.exec(t);return m?`<li><b>${esc(m[1])}</b>${esc(m[2])}</li>`:`<li>${esc(t)}</li>`}
+const head=(t,l)=>`<div class="pagehead"><h2>${esc(t)}</h2>${l?`<p class="lead">${esc(l)}</p>`:""}</div>`;
+const dots=(n,i)=>`<div class="dots" aria-hidden="true">${Array.from({length:n},(_,k)=>`<i class="${k<i?"on":k===i?"cur":""}"></i>`).join("")}</div>`;
+const pager=(i,n,lastLabel)=>`<div class="pager"><button class="btn ghost" data-pg="prev"${i===0?" disabled":""}>${ico("back")} Back</button><button class="btn" data-pg="next">${i>=n-1?(lastLabel||"Done"):"Next "+ico("next")}</button></div>`;
+const progress=(i,n,lab)=>`<div class="ltop"><div class="ltrack"><i style="width:${((i+1)/n*100).toFixed(1)}%"></i></div><span>${lab||`${i+1} / ${n}`}</span></div>`;
+
+/* ---------- lesson pages ---------- */
+function chunks(a){const n=Math.ceil(a.length/3),out=[];let k=0;for(let i=0;i<n;i++){const sz=Math.ceil((a.length-k)/(n-i));out.push(a.slice(k,k+sz));k+=sz}return out}
+function pagesFor(m){const p=[{t:"intro"}];m.s.forEach(([h,items],si)=>{const cs=chunks(items);cs.forEach((c,ci)=>p.push({t:"sec",h,si,ci,cn:cs.length,items:c,fig:ci===0?(FIG[m.id+":"+si]||""):""}))});p.push({t:"end"});return p}
+
+function vLesson(){
+  const m=M.find(x=>x.id===V.id);if(!m)return vModules();
+  const pages=pagesFor(m),n=pages.length;V.page=Math.max(0,Math.min(n-1,V.page|0));const pg=pages[V.page];
+  S.pos={m:m.id,p:V.page};save();
+  let body="";
+  if(pg.t==="intro"){body=`<div class="lhero">${ico(MICON[m.id])}</div><p class="kick">Lesson ${M.indexOf(m)+1} of ${M.length}</p><h2>${esc(m.t)}</h2><p class="meta">About ${m.min} minutes · ${n-2} short pages · ${idsFor(m.id).length} practice questions</p><div class="bridge1"><b>Building on what you know.</b> ${esc(m.efaw)}</div><ol class="map">${m.s.map(s=>`<li>${esc(s[0])}</li>`).join("")}</ol>`}
+  else if(pg.t==="sec"){body=`<p class="kick">Part ${pg.si+1} of ${m.s.length}${pg.cn>1?` · page ${pg.ci+1} of ${pg.cn}`:""}</p><h2>${esc(pg.h)}</h2>${pg.fig}<ul class="pts">${pg.items.map(pt).join("")}</ul>`}
+  else{const on=S.st.includes(m.id),i=M.indexOf(m),nx=M[i+1];
+    body=`<p class="kick">Lesson complete</p><h2>${esc(m.t)}</h2><div class="trapbox">${ico("alert")}<div><b>Exam trap</b><p>${esc(m.w)}</p></div></div>
+<button class="toggle" data-m="${m.id}" aria-pressed="${on}">${on?ico("check")+" Studied":"Mark as studied"}</button>
+<div class="acts3"><button class="btn g" data-quiz="${m.id}">Quiz (${idsFor(m.id).length})</button><button class="btn ghost" data-flash="${m.id}">Flashcards</button><button class="btn ghost" data-log="${m.id}">Log study time</button></div>
+${nx?`<a class="nextmod" href="#lesson-${nx.id}">Next lesson: ${esc(nx.t)} ${ico("next")}</a>`:`<a class="nextmod" href="#practise">Last lesson done: try a full mock ${ico("next")}</a>`}`}
+  return `<div class="page paged">${progress(V.page,n)}<article class="lcard" id="swipe">${body}</article>${pager(V.page,n,"All lessons")}</div>`;
 }
 
-function renderGloss(){
-  const q=($("#gq").value||"").trim().toLowerCase();
-  const r=G.filter(([a,b])=>!q||a.toLowerCase().includes(q)||b.toLowerCase().includes(q));
-  $("#gl").innerHTML=r.map(([a,b])=>`<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join("");
-  $("#gn").textContent=r.length?`${r.length} of ${G.length} terms`:"No terms match. Try a shorter word.";
+/* ---------- views ---------- */
+function vHome(){
+  const f=S.st.length/M.length,pm=S.pos&&M.find(x=>x.id===S.pos.m);
+  let resume;
+  if(pm&&!S.st.includes(pm.id))resume={h:`#lesson-${pm.id}`,t:`Continue: ${pm.t}`};
+  else{const nx=M.find(x=>!S.st.includes(x.id));resume=nx?{h:`#lesson-${nx.id}`,t:`${S.st.length?"Next":"Start"}: ${nx.t}`}:{h:"#practise",t:"All lessons studied: take a mock"}}
+  const T1=[["start","flag","Start here",`What's new at ${META.short}`,"y"],["modules","book","Lessons",`${S.st.length} of ${M.length} studied`,"g"]];
+  if(META.ecg)T1.push(["ecg","wave","ECG trainer","14 rhythms on real paper","r"]);
+  T1.push(["practise","check","Mock exam",S.best==null?`${Math.min(40,Q.length)} questions`:`Best ${S.best}%`,""],["flash","cards","Flashcards","20 at a time",""],["skills","hand","Skills lab",`${S.sk.length} of ${SK.length} practised`,""],["scens","play","Scenarios",`${SC.length} drills`,""],["numbers","hash","Numbers",`${N.length} to know`,""],["glossary","book","Glossary",`${G.length} terms`,""],["plan","calendar","Study plan",`${S.pw.length} of ${P.length} done`,""],["cpd","clock","CPD log",`${cpdTotal()} of 118 hours`,""],["assess","award","Assessment","How you're tested",""]);
+  return `<section class="hhero"><div class="in"><div class="sw" role="group" aria-label="Choose a course">${["frec3","frec4","frec5"].map(c=>`<button data-c="${c}" aria-pressed="${c===cur}">${COURSES[c].META.short}</button>`).join("")}</div>
+<div class="hgrid"><div><h1>${esc(META.title)}</h1><p class="sub">${esc(META.sub)}</p><a class="btn" href="${resume.h}">${esc(resume.t)} ${ico("next")}</a></div>
+<div class="ringbox">${ring(f,`${Math.round(f*100)}% of lessons studied`,"#e4ee1e")}<p><b>${S.st.length}/${M.length}</b> lessons<br><b>${S.sk.length}/${SK.length}</b> skills<br>Best mock <b>${S.best==null?"–":S.best+"%"}</b></p></div></div></div></section>
+<div class="batt" aria-hidden="true"></div>
+<div class="page wide">${META.preview?`<p class="prev">${esc(META.short)} is being built in stages: an overview, how to prepare and the first clinical lessons so far.</p>`:""}
+<div class="tilegrid">${T1.map(([v,i,t,s,c])=>{const inner=`<div class="ic">${ico(i)}</div><div><b>${t}</b><span>${esc(s)}</span></div>`;return v==="flash"?`<button class="tile ${c}" data-act="flash">${inner}</button>`:`<a class="tile ${c}" href="#${v}">${inner}</a>`}).join("")}</div>
+<p class="small note">Unofficial study aid for personal revision, not produced by Qualsafe. Your centre's materials and instructors set the protocols and scope you're assessed on.</p></div>`;
 }
-
-function updWeak(){const w=$("#weak");if(w){w.textContent=`Practise my weak spots (${S.wr.length})`;w.disabled=!S.wr.length}const f=$("#full");if(f)f.textContent=`Full mock · ${Math.min(40,Q.length)} questions`}
-function prog(){
-  $("#pn").textContent=`${S.st.length} of ${M.length}`;
-  $("#pbar").style.width=(S.st.length/M.length*100)+"%";
-  $("#kn").textContent=`${S.sk.length} of ${SK.length}`;
-  $("#best").textContent=S.best==null?"Not taken yet":S.best+"%";
-  updWeak();
+function vModules(){return `<div class="page">${head(`${M.length} lessons`,META.modLead)}<div class="list">${M.map((m,i)=>{const on=S.st.includes(m.id),inp=!on&&S.pos&&S.pos.m===m.id;return `<a class="row1${on?" done":""}" href="#lesson-${m.id}"><div class="ic">${ico(on?"check":MICON[m.id])}</div><div class="tx"><b>${i+1}. ${esc(m.t)}</b><span>${on?"Studied · ":inp?"In progress · ":""}About ${m.min} min · ${idsFor(m.id).length} questions</span></div><span class="go">${ico("next")}</span></a>`}).join("")}</div></div>`}
+function vSkills(){return `<div class="page">${head("Skills lab","The procedures you'll be watched doing. Tap one and step through it out loud until the order is automatic.")}<div class="list">${SK.map(k=>{const on=S.sk.includes(k.id);return `<a class="row1${on?" done":""}" href="#skill-${k.id}"><div class="ic">${ico(on?"check":"hand")}</div><div class="tx"><b>${esc(k.t)}</b><span>${on?"Practised · ":""}${k.st.length} steps</span></div><span class="go">${ico("next")}</span></a>`}).join("")}</div></div>`}
+function vSkill(){
+  const k=SK.find(x=>x.id===V.id);if(!k)return vSkills();
+  const n=k.st.length+1;V.page=Math.max(0,Math.min(n-1,V.page|0));let body;
+  if(V.page<k.st.length)body=`<p class="kick">${esc(k.t)}</p><div class="stepnum">${V.page+1}</div><p class="steptx">${esc(k.st[V.page])}</p>${dots(k.st.length,V.page)}`;
+  else{const on=S.sk.includes(k.id);body=`<p class="kick">${esc(k.t)}</p><h2>What assessors look for</h2><div class="keyl">${esc(k.a)}</div><h3 class="sec2">All steps</h3><ol class="reveal all">${k.st.map(s=>`<li>${esc(s)}</li>`).join("")}</ol><button class="toggle" style="margin-top:14px" data-k="${k.id}" aria-pressed="${on}">${on?ico("check")+" I can do this without looking":"Tick when you can do it without looking"}</button>`}
+  return `<div class="page paged">${progress(V.page,n,V.page<k.st.length?`Step ${V.page+1} of ${k.st.length}`:"Summary")}<article class="lcard" id="swipe">${body}</article>${pager(V.page,n,"All skills")}</div>`;
 }
+function vScens(){return `<div class="page">${head("Scenario drills","Practicals are scenarios. Read the set-up, say out loud what you'd do, then step through the model answer.")}<div class="list">${SC.map((c,i)=>`<a class="row1" href="#scen-${c.id}"><div class="ic">${ico("play")}</div><div class="tx"><b>${i+1}. ${esc(c.t)}</b><span>${c.ans.length} steps</span></div><span class="go">${ico("next")}</span></a>`).join("")}</div></div>`}
+function vScen(){
+  const c=SC.find(x=>x.id===V.id);if(!c)return vScens();
+  const n=c.ans.length+2;V.page=Math.max(0,Math.min(n-1,V.page|0));let body;
+  if(V.page===0)body=`<p class="kick">Scenario</p><h2>${esc(c.t)}</h2><div class="setcard">${esc(c.set)}</div><p class="small" style="margin-top:14px">Say out loud what you'd do, step by step. Then tap Next to reveal the model answer one step at a time.</p>`;
+  else if(V.page<=c.ans.length)body=`<p class="kick">Model answer · step ${V.page} of ${c.ans.length}</p><h2>${esc(c.t)}</h2><ol class="reveal">${c.ans.slice(0,V.page).map((s,i)=>`<li class="${i===V.page-1?"new":""}">${esc(s)}</li>`).join("")}</ol>`;
+  else body=`<p class="kick">Key lesson</p><h2>${esc(c.t)}</h2><div class="keyl">${esc(c.k)}</div>`;
+  return `<div class="page paged">${progress(V.page,n)}<article class="lcard" id="swipe">${body}</article>${pager(V.page,n,"All scenarios")}</div>`;
+}
+function vNumbers(){return `<div class="page">${head("Numbers to know","Test yourself: read the label, say the number, then tap the card to check.")}<div class="acts" style="margin-bottom:12px"><button class="btn ghost" id="flipall">${flipAll?"Hide all":"Show all"}</button></div><div class="flips">${N.map(([v,l],i)=>{const on=flipAll||flipped.has(i);return `<button class="flip" data-flip="${i}" aria-pressed="${on}"><span>${esc(l)}</span><b>${on?esc(v):"&nbsp;"}</b></button>`}).join("")}</div></div>`}
+function vGlossary(){return `<div class="page">${head("Glossary","The medical language you'll hear on the course and see in the papers.")}<label for="gq" class="small">Search terms</label><input id="gq" class="gsearch" type="search" placeholder="For example: hypoxia" autocomplete="off" value="${esc(V.gq||"")}"><p class="small" id="gn"></p><dl id="gl"></dl></div>`}
+function vPlan(){return `<div class="page">${head(META.planH,META.planLead)}<ol class="tl">${P.map(([w,t],i)=>{const on=S.pw.includes(i);return `<li class="${on?"done":""}"><label><input type="checkbox" id="pw-${i}" data-p="${i}"${on?" checked":""}><span><b>${esc(w)}</b>${esc(t)}</span></label></li>`}).join("")}</ol></div>`}
+function vStart(){
+  const how=[["Read a lesson","short pages, one idea at a time"],["Tick it off","and log your study time"],["Quiz yourself","and do flashcards"],["Practise skills","out loud, step by step"],["Run scenarios","as if an assessor is watching"],["Full mocks","until you score 85% or more","g"]];
+  return `<div class="page">${head(META.startH,META.startLead)}<div class="bcards">${BR.map(r=>`<div class="bcard"><b>${esc(r[0])}</b><div class="pair"><div class="was"><i>${esc(META.cols[1])}</i>${esc(r[1])}</div><div class="arr">→</div><div class="now"><i>${esc(META.cols[2])}</i>${esc(r[2])}</div></div></div>`).join("")}</div>
+${META.road?`<h3 class="sec2">Coming next</h3><div class="chips">${META.road.map(x=>`<span>${esc(x)}</span>`).join("")}</div>`:""}
+<h3 class="sec2">How to use this app</h3><div class="flow">${how.map(x=>`<div class="fs ${x[2]||""}"><b>${x[0]}</b><span>${x[1]}</span></div>`).join('<i class="fa">↓</i>')}</div></div>`;
+}
+function vAssess(){const ic=["award","check","clock","flag","hand","alert"];return `<div class="page">${head(`How ${META.short} is assessed`)}<div class="acards">${META.assess.map(([b,t],i)=>`<div class="acard"><div class="ic">${ico(ic[i%ic.length])}</div><div><b>${esc(b)}</b><p>${esc(t)}</p></div></div>`).join("")}</div><h3 class="sec2">Sources</h3><ul class="srcl">${META.src.map(([t,u])=>`<li><a href="${esc(u)}">${esc(t)}</a></li>`).join("")}</ul>${window.__offline?'<p class="small"><b>Saved on this phone:</b> the app works offline.</p>':""}</div>`}
+function vCPD(){const t=cpdTotal();return `<div class="page">${head("CPD log","Some FREC 4 centres ask for 118 hours of study or contextualised practice. Log study here with a short reflection, then copy it into your portfolio. Check what your centre accepts.")}
+<div class="cpdtop">${ring(t/118,`${t} of 118 hours`)}<div><b style="font-size:28px">${t}</b> hours logged<br><span class="small">of 118 · shared across all courses</span></div></div>
+<form id="cpdf" class="cpdf"><label>Date<input type="date" id="cd"></label><label>Hours<input type="number" id="ch" min="0.25" max="24" step="0.25" value="1"></label><label>Type<select id="ct"><option>Study</option><option>Contextualised practice</option></select></label><label class="full">What did you do?<input id="ca" placeholder="For example: FREC 4 lesson 3, ECG recognition" autocomplete="off"></label><label class="full">Reflection: what did you learn, and how will it change your practice?<textarea id="cr"></textarea></label><button class="btn" type="submit">Add to log</button></form>
+<div class="acts" style="margin-top:12px"><button class="btn ghost" id="cpdcopy">Copy log</button><button class="link" id="cpdundo"${lastDel?"":" hidden"}>Undo delete</button><span id="cpdmsg" class="small" role="status"></span></div><textarea id="cpdtxt" readonly hidden aria-label="CPD log text to copy"></textarea><div class="cpdl" id="cpdl"></div></div>`}
+function vPractise(){
+  if(T)return `<div class="page"><div id="qbox"></div></div>`;
+  const ts=[["full","check","Full mock",`${Math.min(40,Q.length)} questions from every lesson`,"g"],["quick","play","Quick 10","A fast warm-up","y"],["flash","cards","Flashcards","20 cards, answer in your head",""],["weak","alert","Weak spots",S.wr.length?`${S.wr.length} questions you got wrong`:"None yet",S.wr.length?"r":""]];
+  return `<div class="page">${head("Practise",`Best full mock: ${S.best==null?"not taken yet":S.best+"%"}. Aim for 85% or more. That's a practice target, not an official pass mark.`)}<div class="tilegrid">${ts.map(([a,i,t,s,c])=>`<button class="tile ${c}" data-act="${a}"${a==="weak"&&!S.wr.length?" disabled":""}><div class="ic">${ico(i)}</div><div><b>${t}</b><span>${esc(s)}</span></div></button>`).join("")}${META.ecg?`<a class="tile r" href="#ecg"><div class="ic">${ico("wave")}</div><div><b>ECG trainer</b><span>Rhythm recognition</span></div></a>`:""}</div><p class="small note">Each lesson also has its own quiz on its last page.</p></div>`;
+}
+function vECG(){return `<div class="page">${head("ECG rhythm trainer","A new 6-second strip every time at 25 mm/s (one large square = 0.2 s). Use the five steps: activity, rate, regularity, P waves and PR, QRS width.")}<div id="ecgbox"></div><details class="card" id="ecggal"><summary>Rhythm gallery: every rhythm and its key features</summary><div class="gal" id="galbox" style="padding:0 16px 16px"></div></details></div>`}
 
-function start(ids,label,full){T={kind:"quiz",label,full:!!full,items:shuffle(ids).map(i=>({i,ord:shuffle([0,1,2,3])})),k:0,ans:[],fin:false};drawQ();go("#exam")}
-function flash(ids,label){T={kind:"flash",label,items:shuffle(ids),k:0,show:false,res:{}};drawQ();go("#exam")}
+const VIEWS={home:[vHome,""],start:[vStart,"Start here"],plan:[vPlan,"Study plan"],modules:[vModules,"Lessons"],lesson:[vLesson,""],skills:[vSkills,"Skills lab"],skill:[vSkill,""],scens:[vScens,"Scenarios"],scen:[vScen,""],numbers:[vNumbers,"Numbers"],glossary:[vGlossary,"Glossary"],cpd:[vCPD,"CPD log"],assess:[vAssess,"Assessment"],practise:[vPractise,"Practise"],ecg:[vECG,"ECG trainer"]};
+const PARENT={lesson:"modules",skill:"skills",scen:"scens",ecg:"practise"};
+const TAB={home:"home",start:"home",plan:"home",numbers:"home",glossary:"home",assess:"home",skills:"home",skill:"home",scens:"home",scen:"home",modules:"learn",lesson:"learn",practise:"practise",ecg:"practise",cpd:"cpd"};
 
+/* ---------- render + router ---------- */
+let galDone=false;
+function render(){
+  if(V.view==="ecg"&&!META.ecg)V.view="home";
+  const [fn,title]=VIEWS[V.view]||VIEWS.home;
+  $("#view").innerHTML=fn();
+  const t=V.view==="lesson"?modName(V.id):V.view==="skill"?(SK.find(x=>x.id===V.id)||{}).t:V.view==="scen"?(SC.find(x=>x.id===V.id)||{}).t:V.view==="practise"&&T?T.label:title;
+  $("#appbar").hidden=V.view==="home";$("#bartitle").textContent=t||"FREC";$("#barchip").textContent=META.short;
+  document.title=V.view==="home"?META.title:`${t} · ${META.short}`;
+  document.querySelectorAll("#tabs a").forEach(a=>{if(a.dataset.tab===TAB[V.view])a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+  if(V.view==="glossary")renderGloss();
+  if(V.view==="practise"&&T)drawQ();
+  if(V.view==="ecg"){galDone=false;drawE();const gal=$("#ecggal");gal.addEventListener("toggle",()=>{if(gal.open&&!galDone){galDone=true;$("#galbox").innerHTML=ECG.R.map(r=>{const g=ECG.gen(r.id);return `<figure><div class="strip" style="margin:0">${ECG.svg(g.v,r.name)}</div><figcaption><b>${esc(r.name)}.</b> ${esc(r.why)}</figcaption></figure>`}).join("")}})}
+  if(V.view==="cpd"){$("#cd").value=today();if(pendingLog){$("#ca").value=pendingLog.a;$("#ch").value=pendingLog.h;pendingLog=null;$("#cpdmsg").textContent="Add a sentence of reflection, then tap Add to log.";setTimeout(()=>{const r=$("#cr");if(r)r.focus({preventScroll:true})},50)}if(V.cf){setForm(V.cf);V.cf=null}drawCPD()}
+}
+function courseFor(view,id){if(!id)return null;const key=view==="lesson"?"M":view==="skill"?"SK":view==="scen"?"SC":null;if(!key)return null;return Object.keys(COURSES).find(k=>COURSES[k][key].some(x=>x.id===id))||null}
+function parse(){let h="";try{h=decodeURIComponent(location.hash.slice(1))}catch(e){}if(!/^[a-z0-9-]*$/.test(h))h="";if(h.startsWith("mod-"))h="lesson-"+h.slice(4);const i=h.indexOf("-");let view=i<0?h:h.slice(0,i),id=i<0?"":h.slice(i+1);if(!VIEWS[view]){view="home";id=""}return{view,id}}
+let resumeOnce=null;
+function route(){const r=parse();const c=courseFor(r.view,r.id);if(c&&c!==cur)load(c);let page=0;if(r.view==="lesson"&&S.pos&&S.pos.m===r.id&&(!S.st.includes(r.id)||(resumeOnce===r.id)))page=S.pos.p|0;resumeOnce=null;V={view:r.view,id:r.id,page,gq:V.gq};render();top0()}
+function go(view,id){const h=view+(id?"-"+id:"");if(location.hash.slice(1)===h)route();else location.hash=h}
+addEventListener("hashchange",route);
+function pageCount(){const v=V.view;if(v==="lesson"){const m=M.find(x=>x.id===V.id);return m?pagesFor(m).length:0}if(v==="skill"){const k=SK.find(x=>x.id===V.id);return k?k.st.length+1:0}if(v==="scen"){const c=SC.find(x=>x.id===V.id);return c?c.ans.length+2:0}return 0}
+function turn(d){const n=pageCount();if(!n)return;const np=V.page+d;if(np<0)return;if(np>=n){go(PARENT[V.view]);return}V.page=np;render();top0()}
+
+/* ---------- glossary ---------- */
+function renderGloss(){const inp=$("#gq");if(!inp)return;const q=(inp.value||"").trim().toLowerCase();V.gq=inp.value;const r=G.filter(([a,b])=>!q||a.toLowerCase().includes(q)||b.toLowerCase().includes(q));$("#gl").innerHTML=r.map(([a,b])=>`<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join("");$("#gn").textContent=r.length?`${r.length} of ${G.length} terms`:"No terms match. Try a shorter word."}
+
+/* ---------- quiz and flashcards ---------- */
+function start(ids,label,full){if(!ids.length)return;T={kind:"quiz",label,full:!!full,items:shuffle(ids).map(i=>({i,ord:shuffle([0,1,2,3])})),k:0,ans:[],fin:false};go("practise")}
+function flash(ids,label){if(!ids.length)return;T={kind:"flash",label,items:shuffle(ids),k:0,show:false,res:{}};go("practise")}
 function drawQ(){
-  const box=$("#qbox");
-  if(!T){box.innerHTML=startHTML;updWeak();return}
-  if(T.kind==="flash"){drawF();return}
-  if(T.fin){drawRes();return}
+  const box=$("#qbox");if(!box)return;
+  if(T.kind==="flash")return drawF(box);
+  if(T.fin)return drawRes(box);
   const it=T.items[T.k],q=Q[it.i],a=T.ans[T.k],done=a!=null;
-  box.innerHTML=`<div class="qtop"><span>${esc(T.label)} · question ${T.k+1} of ${T.items.length}</span><span>${score()} correct so far</span></div>
-<div class="track"><i style="width:${T.k/T.items.length*100}%"></i></div>
-<p class="mtag">${esc(modName(q.m))}</p>
-<h3 class="qq">${esc(q.q)}</h3>
+  box.innerHTML=`<div class="qtop"><span>Question ${T.k+1} of ${T.items.length}</span><span>${score()} correct</span></div><div class="track"><i style="width:${(T.k/T.items.length*100).toFixed(1)}%"></i></div><p class="mtag">${esc(modName(q.m))}</p><h3 class="qq">${esc(q.q)}</h3>
 <div class="opts">${it.ord.map(o=>{let c="";if(done){if(o===0)c=" ok";else if(o===a)c=" bad"}return `<button class="opt${c}" data-o="${o}"${done?" disabled":""}>${esc(q.o[o])}</button>`}).join("")}</div>
-${done?`<div class="fb ${a===0?"good":"nope"}" role="status"><b>${a===0?"Correct.":"Not quite."}</b> ${esc(q.e)}</div><button class="btn" id="next">${T.k+1<T.items.length?"Next question":"See results"}</button>`:""}
-<div class="row"><button class="link" id="quit">End test</button></div>`;
+${done?`<div class="fb ${a===0?"good":"nope"}" role="status"><b>${a===0?"Correct.":"Not quite."}</b> ${esc(q.e)}</div><div class="pager" style="padding-top:4px"><button class="btn" id="next">${T.k+1<T.items.length?"Next question "+ico("next"):"See results"}</button></div>`:""}
+<div class="acts"><button class="link" id="quit">End test</button></div>`;
 }
-
-function drawF(){
-  const box=$("#qbox"),known=Object.values(T.res).filter(Boolean).length;
-  if(T.k>=T.items.length){
-    const keys=Object.keys(T.res),miss=keys.filter(i=>!T.res[i]).map(Number);
-    box.innerHTML=`<div class="res"><p class="big">${known}/${keys.length}</p><p><b>Known first time</b> · ${esc(T.label)}</p></div>
-${miss.length?`<h3>Cards to revisit</h3>${miss.map(i=>`<details class="rev"><summary>${esc(Q[i].q)}</summary><p><span class="ok-t">Answer:</span> ${esc(Q[i].o[0])}</p><p>${esc(Q[i].e)}</p></details>`).join("")}`:"<p>You knew every card first time.</p>"}
-<div class="row"><button class="btn" id="flashN">New set of 20</button><button class="link" id="quit">Close</button></div>`;
-    return;
-  }
+function drawF(box){
+  const known=Object.values(T.res).filter(Boolean).length;
+  if(T.k>=T.items.length){const keys=Object.keys(T.res),miss=keys.filter(i=>!T.res[i]).map(Number);
+    box.innerHTML=`<div class="res"><p class="big">${known}/${keys.length}</p><p><b>Known first time</b> · ${esc(T.label)}</p></div>${miss.length?`<h3>Cards to revisit</h3>${miss.map(i=>`<details class="rev"><summary>${esc(Q[i].q)}</summary><p><span class="ok-t">Answer:</span> ${esc(Q[i].o[0])}</p><p>${esc(Q[i].e)}</p></details>`).join("")}`:"<p>You knew every card first time.</p>"}<div class="acts" style="margin-top:12px"><button class="btn" id="flashN">New set of 20</button><button class="link" id="quit">Close</button></div>`;return}
   const i=T.items[T.k],q=Q[i];
-  box.innerHTML=`<div class="qtop"><span>${esc(T.label)} · card ${T.k+1} of ${T.items.length}</span><span>${known} known</span></div>
-<div class="track"><i style="width:${T.k/T.items.length*100}%"></i></div>
-<p class="mtag">${esc(modName(q.m))}</p>
-<div class="flash"><h3 class="qq">${esc(q.q)}</h3>${T.show?`<p class="fa">${esc(q.o[0])}</p><p style="margin:0">${esc(q.e)}</p>`:`<p class="small">Answer it in your head first.</p>`}</div>
-${T.show?`<div class="acts"><button class="btn alt" id="knew">I knew it</button><button class="btn" id="again">Not yet: show again later</button></div>`:`<button class="btn" id="reveal">Show answer</button>`}
-<div class="row"><button class="link" id="quit">End</button></div>`;
+  box.innerHTML=`<div class="qtop"><span>Card ${T.k+1} of ${T.items.length}</span><span>${known} known</span></div><div class="track"><i style="width:${(T.k/T.items.length*100).toFixed(1)}%"></i></div><p class="mtag">${esc(modName(q.m))}</p>
+<div class="flash"><h3 class="qq">${esc(q.q)}</h3>${T.show?`<p class="fa2">${esc(q.o[0])}</p><p style="margin:0">${esc(q.e)}</p>`:`<p class="small">Answer it in your head first.</p>`}</div>
+<div class="pager" style="padding-top:4px">${T.show?`<button class="btn g" id="knew">I knew it</button><button class="btn" id="again">Not yet</button>`:`<button class="btn" id="reveal">Show answer</button>`}</div><div class="acts"><button class="link" id="quit">End</button></div>`;
 }
-
-function drawRes(){
-  const n=T.items.length,c=score(),pct=Math.round(c/n*100);
-  const rows=T.items.map((it,k)=>({it,k}));
+function drawRes(box){
+  const n=T.items.length,c=score(),pct=Math.round(c/n*100),rows=T.items.map((it,k)=>({it,k}));
   const per=M.map(m=>{const r=rows.filter(x=>Q[x.it.i].m===m.id);return{m,t:r.length,c:r.filter(x=>T.ans[x.k]===0).length}}).filter(x=>x.t);
   const wrong=rows.filter(x=>T.ans[x.k]!==0);
-  const verdict=pct>=85?"Strong: you're on track.":pct>=70?"Getting there. Go back over the weaker modules below.":"Work through the modules below again, then retry.";
-  $("#qbox").innerHTML=`<div class="res"><p class="big">${pct}%</p><p><b>${c} of ${n} correct</b> · ${esc(T.label)}</p><p>${verdict}</p></div>
-<h3>By module</h3>
-<div class="bars">${per.map(x=>{const f=x.c/x.t;return `<div class="bar"><span>${esc(x.m.t)}</span><div class="bt"><i class="${f>=.85?"hi":f>=.7?"mid":"lo"}" style="width:${f*100}%"></i></div><b>${x.c}/${x.t}</b></div>`}).join("")}</div>
+  box.innerHTML=`<div class="res">${ring(c/n,`${pct}% correct`)}<p><b>${c} of ${n} correct</b> · ${esc(T.label)}</p><p>${pct>=85?"Strong: you're on track.":pct>=70?"Getting there. Go back over the weaker lessons below.":"Work through the lessons below again, then retry."}</p></div>
+<h3>By lesson</h3><div class="bars">${per.map(x=>{const f=x.c/x.t;return `<div class="bar2"><span>${esc(x.m.t)}</span><div class="bt"><i class="${f>=.85?"hi":f>=.7?"mid":"lo"}" style="width:${f*100}%"></i></div><b>${x.c}/${x.t}</b></div>`}).join("")}</div>
 ${wrong.length?`<h3>Review your mistakes</h3>${wrong.map(x=>{const q=Q[x.it.i],a=T.ans[x.k];return `<details class="rev"><summary>${esc(q.q)}</summary><p><span class="bad-t">You said:</span> ${esc(a==null?"No answer":q.o[a])}</p><p><span class="ok-t">Answer:</span> ${esc(q.o[0])}</p><p>${esc(q.e)}</p></details>`}).join("")}`:"<p>No mistakes. Nice work.</p>"}
-<div class="row">${wrong.length?`<button class="btn" id="retry">Retry these mistakes (${wrong.length})</button>`:""}<button class="btn alt" id="full2">New full mock</button><button class="link" id="quit">Close</button></div>`;
+<div class="acts" style="margin-top:12px">${wrong.length?`<button class="btn" id="retry">Retry mistakes (${wrong.length})</button>`:""}<button class="btn g" id="full2">New full mock</button><button class="link" id="quit">Close</button></div>`;
 }
 
-/* ECG trainer */
-function newStrip(){
-  const R=ECG.R,r=R[Math.floor(Math.random()*R.length)],g=ECG.gen(r.id);
-  const opts=shuffle([r.id,...shuffle(R.filter(x=>x.id!==r.id)).slice(0,3).map(x=>x.id)]);
-  E={id:r.id,opts,ans:null,v:g.v,rate:g.rate,n:E?E.n:0,c:E?E.c:0};
-}
+/* ---------- ECG ---------- */
+function newStrip(){const R=ECG.R,r=R[Math.floor(Math.random()*R.length)],g=ECG.gen(r.id);E={id:r.id,opts:shuffle([r.id,...shuffle(R.filter(x=>x.id!==r.id)).slice(0,3).map(x=>x.id)]),ans:null,v:g.v,rate:g.rate,n:E?E.n:0,c:E?E.c:0}}
 function drawE(){
-  if(!META.ecg)return;
+  const box=$("#ecgbox");if(!box)return;
   if(!E||!E.v)newStrip();
-  const R=ECG.R,nm=id=>R.find(x=>x.id===id),r=nm(E.id),done=E.ans!=null;
-  $("#ecgbox").innerHTML=`<div class="qtop"><span>Rhythm trainer</span><span>${E.c} of ${E.n} correct this session</span></div>
-<div class="strip">${ECG.svg(E.v)}</div>
-<h3 class="qq" style="font-size:20px">What rhythm is this?</h3>
+  const nm=id=>ECG.R.find(x=>x.id===id),r=nm(E.id),done=E.ans!=null;
+  box.innerHTML=`<div class="qtop"><span>What rhythm is this?</span><span>${E.c} of ${E.n} correct</span></div><div class="strip">${ECG.svg(E.v)}</div>
 <div class="opts">${E.opts.map(id=>{let c="";if(done){if(id===E.id)c=" ok";else if(id===E.ans)c=" bad"}return `<button class="opt${c}" data-e="${id}"${done?" disabled":""}>${esc(nm(id).name)}</button>`}).join("")}</div>
 ${done?`<div class="fb ${E.ans===E.id?"good":"nope"}" role="status"><b>${E.ans===E.id?"Correct.":"Not quite: it's "+esc(r.name)+"."}</b> ${esc(r.why)}${E.rate?` Rate here: about ${E.rate} a minute.`:""}</div>`:""}
-<div class="row"><button class="btn" id="enext">${done?"Next strip":"Skip to a new strip"}</button></div>`;
-}
-function drawGal(){
-  if(galDone)return;galDone=true;
-  $("#galbox").innerHTML=ECG.R.map(r=>{const g=ECG.gen(r.id);return `<figure><div class="strip" style="margin:0">${ECG.svg(g.v,r.name)}</div><figcaption><b>${esc(r.name)}.</b> ${esc(r.why)}</figcaption></figure>`}).join("");
+<div class="pager" style="padding-top:8px"><button class="btn" id="enext">${done?"Next strip":"Skip to a new strip"} ${ico("next")}</button></div>`;
 }
 
-/* CPD log */
-let C=store.get("frecCPD",{e:[]});if(!Array.isArray(C.e))C={e:[]};
-let lastDel=null;
-function cpdSave(){store.set("frecCPD",C)}
-function cpdTotal(){return C.e.reduce((s,x)=>s+(+x.h||0),0)}
+/* ---------- CPD ---------- */
 function drawCPD(){
-  const t=Math.round(cpdTotal()*100)/100;
-  $("#cpdh").textContent=t;$("#cpdbar").style.width=Math.min(100,t/118*100)+"%";
+  const box=$("#cpdl");if(!box)return;
   const rows=C.e.map((x,i)=>({x,i})).sort((a,b)=>(b.x.d||"").localeCompare(a.x.d||"")||b.i-a.i);
-  $("#cpdl").innerHTML=rows.length?rows.map(({x,i})=>`<article><div class="meta">${esc(x.d)} · ${esc(x.h)} h · ${esc(x.t)}</div><p><b>${esc(x.a)}</b></p>${x.r?`<p>${esc(x.r)}</p>`:""}<button class="link" data-del="${i}" style="padding:0">Delete</button></article>`).join(""):`<p class="small">Nothing logged yet. Use "Log study time" on any module, or add an entry above.</p>`;
-  $("#cpdundo").hidden=!lastDel;
+  box.innerHTML=rows.length?rows.map(({x,i})=>`<article><div class="meta2">${esc(x.d)} · ${esc(x.h)} h · ${esc(x.t)}</div><p><b>${esc(x.a)}</b></p>${x.r?`<p>${esc(x.r)}</p>`:""}<button class="link" data-del="${i}" style="padding:0">Delete</button></article>`).join(""):`<p class="small">Nothing logged yet. Use "Log study time" at the end of any lesson, or add an entry above.</p>`;
+  const u=$("#cpdundo");if(u)u.hidden=!lastDel;
 }
-function cpdText(){
-  const lines=C.e.slice().sort((a,b)=>(a.d||"").localeCompare(b.d||"")).map(x=>`${x.d} | ${x.t} | ${x.h} h | ${x.a}${x.r?`\n   Reflection: ${x.r}`:""}`);
-  return `CPD log: ${Math.round(cpdTotal()*100)/100} hours\n\n${lines.join("\n")}`;
-}
-function cpdForm(){return{cd:$("#cd").value,ch:$("#ch").value,ct:$("#ct").value,ca:$("#ca").value,cr:$("#cr").value}}
-function setForm(f){for(const k of ["cd","ch","ct","ca","cr"])if(f&&typeof f[k]==="string")$("#"+k).value=f[k]}
-
+function cpdText(){const lines=C.e.slice().sort((a,b)=>(a.d||"").localeCompare(b.d||"")).map(x=>`${x.d} | ${x.t} | ${x.h} h | ${x.a}${x.r?`\n   Reflection: ${x.r}`:""}`);return `CPD log: ${cpdTotal()} hours\n\n${lines.join("\n")}`}
+const cpdForm=()=>$("#cpdf")?{cd:$("#cd").value,ch:$("#ch").value,ct:$("#ct").value,ca:$("#ca").value,cr:$("#cr").value}:null;
+function setForm(f){if(!f||!$("#cpdf"))return;for(const k of ["cd","ch","ct","ca","cr"])if(typeof f[k]==="string")$("#"+k).value=f[k]}
 document.addEventListener("submit",e=>{
   if(e.target.id!=="cpdf")return;e.preventDefault();
   const f=cpdForm(),h=Math.round(parseFloat(f.ch)*4)/4;
   if(!f.ca.trim()){$("#cpdmsg").textContent="Add what you did first.";$("#ca").focus();return}
   if(!(h>0&&h<=24)){$("#cpdmsg").textContent="Hours must be between 0.25 and 24.";$("#ch").focus();return}
   C.e.push({d:f.cd||today(),h,t:f.ct,a:f.ca.trim(),r:f.cr.trim(),at:Date.now()});cpdSave();lastDel=null;
-  $("#ca").value="";$("#cr").value="";$("#ch").value="1";$("#cd").value=today();
-  $("#cpdmsg").textContent=`Added ${h} h.`;drawCPD();
+  render();$("#cpdmsg").textContent=`Added ${h} h.`;
 });
 
-document.querySelectorAll(".sw button").forEach(b=>b.addEventListener("click",()=>{if(b.dataset.c===cur)return;load(b.dataset.c);renderCourse();scrollTo({top:0,behavior:"auto"})}));
-
+/* ---------- events ---------- */
 document.addEventListener("click",e=>{
   const b=e.target.closest("button");if(!b)return;
-  const id=b.id;
-  if(b.dataset.quiz){start(idsFor(b.dataset.quiz),"Module quiz: "+modName(b.dataset.quiz));return}
-  if(b.dataset.flash){flash(idsFor(b.dataset.flash),"Flashcards: "+modName(b.dataset.flash));return}
-  if(b.dataset.log){const m=M.find(x=>x.id===b.dataset.log);if(m){$("#ca").value=`${META.short} prep course: ${m.t}`;$("#ch").value=String(Math.max(0.25,Math.round(m.min/15)/4));$("#cd").value=today();go("#cpd");setTimeout(()=>$("#cr").focus({preventScroll:true}),reduce?0:400);$("#cpdmsg").textContent="Add a sentence of reflection, then tap Add to log."}return}
-  if(b.dataset.del!=null){const i=+b.dataset.del;lastDel={x:C.e[i],i};C.e.splice(i,1);cpdSave();$("#cpdmsg").textContent="Entry deleted.";drawCPD();return}
-  if(id==="cpdundo"&&lastDel){C.e.splice(Math.min(lastDel.i,C.e.length),0,lastDel.x);lastDel=null;cpdSave();$("#cpdmsg").textContent="Restored.";drawCPD();return}
-  if(id==="cpdcopy"){const txt=cpdText(),ta=$("#cpdtxt");const fallback=()=>{ta.hidden=false;ta.value=txt;ta.focus();ta.select();$("#cpdmsg").textContent="Couldn't copy automatically: the log is selected below, copy it from there."};try{navigator.clipboard.writeText(txt).then(()=>{$("#cpdmsg").textContent="Log copied. Paste it into your portfolio.";ta.hidden=true},fallback)}catch(err){fallback()}return}
-  if(b.dataset.e&&E&&E.ans==null){E.ans=b.dataset.e;E.n++;if(E.ans===E.id)E.c++;drawE();return}
+  const id=b.id,d=b.dataset;
+  if(d.c){if(d.c!==cur){load(d.c);render();top0()}return}
+  if(d.pg){turn(d.pg==="next"?1:-1);return}
+  if(id==="backbtn"){if(V.view==="practise"&&T&&T.from){resumeOnce=T.from;go("lesson",T.from)}else go(PARENT[V.view]||"home");return}
+  if(d.quiz){start(idsFor(d.quiz),"Lesson quiz: "+modName(d.quiz));if(T)T.from=d.quiz;return}
+  if(d.flash){flash(idsFor(d.flash),"Flashcards: "+modName(d.flash));if(T)T.from=d.flash;return}
+  if(d.log){const m=M.find(x=>x.id===d.log);if(m){pendingLog={a:`${META.short} prep course: ${m.t}`,h:String(Math.max(0.25,Math.round(m.min/15)/4))};go("cpd")}return}
+  if(d.m){S.st=S.st.filter(x=>x!==d.m);if(b.getAttribute("aria-pressed")!=="true")S.st.push(d.m);save();render();return}
+  if(d.k){S.sk=S.sk.filter(x=>x!==d.k);if(b.getAttribute("aria-pressed")!=="true")S.sk.push(d.k);save();render();return}
+  if(d.flip!=null){const i=+d.flip,on=b.getAttribute("aria-pressed")!=="true";on?flipped.add(i):flipped.delete(i);b.setAttribute("aria-pressed",on);b.querySelector("b").innerHTML=on?esc(N[i][0]):"&nbsp;";return}
+  if(id==="flipall"){flipAll=!flipAll;flipped=new Set();render();return}
+  if(d.act){const a=d.act;if(a==="full")start(pick(40),"Full mock",true);else if(a==="quick")start(pick(10),"Quick 10");else if(a==="flash")flash(pick(20),"Flashcards");else if(a==="weak"&&S.wr.length)start(S.wr.slice(),"Weak spots");return}
+  if(d.del!=null){const i=+d.del;lastDel={x:C.e[i],i};C.e.splice(i,1);cpdSave();render();$("#cpdmsg").textContent="Entry deleted.";return}
+  if(id==="cpdundo"&&lastDel){C.e.splice(Math.min(lastDel.i,C.e.length),0,lastDel.x);lastDel=null;cpdSave();render();$("#cpdmsg").textContent="Restored.";return}
+  if(id==="cpdcopy"){const txt=cpdText(),ta=$("#cpdtxt");const fb=()=>{ta.hidden=false;ta.value=txt;ta.focus();ta.select();$("#cpdmsg").textContent="Couldn't copy automatically: the log is selected below, copy it from there."};try{navigator.clipboard.writeText(txt).then(()=>{$("#cpdmsg").textContent="Log copied. Paste it into your portfolio.";ta.hidden=true},fb)}catch(err){fb()}return}
+  if(d.e){if(E&&E.ans==null){E.ans=d.e;E.n++;if(E.ans===E.id)E.c++;drawE()}return}
   if(id==="enext"){newStrip();drawE();return}
-  if(id==="full"||id==="full0"||id==="full2"){start(pick(40),"Full mock",true);return}
-  if(id==="quick"){start(pick(10),"Quick 10");return}
-  if(id==="flash"||id==="flashN"){flash(pick(20),"Flashcards");return}
-  if(id==="weak"&&S.wr.length){start(S.wr.slice(),"Weak spots");return}
+  if(id==="full2"){start(pick(40),"Full mock",true);return}
+  if(id==="flashN"){flash(pick(20),"Flashcards");return}
   if(!T)return;
+  if(id==="quit"){T=null;render();top0();return}
   if(T.kind==="quiz"){
-    if(b.classList.contains("opt")&&!T.fin&&T.ans[T.k]==null){
-      const o=+b.dataset.o,qi=T.items[T.k].i;T.ans[T.k]=o;
-      S.wr=S.wr.filter(x=>x!==qi);if(o!==0)S.wr.push(qi);save();
-      drawQ();const nx=$("#next");if(nx)nx.focus({preventScroll:true});return}
-    if(id==="next"){
-      if(T.k+1<T.items.length)T.k++;
-      else{T.fin=true;if(T.full){const p=Math.round(score()/T.items.length*100);if(S.best==null||p>S.best){S.best=p;save()}}prog()}
-      drawQ();go("#qbox");return}
+    if(d.o!=null&&!T.fin&&T.ans[T.k]==null){const o=+d.o,qi=T.items[T.k].i;T.ans[T.k]=o;S.wr=S.wr.filter(x=>x!==qi);if(o!==0)S.wr.push(qi);save();drawQ();const nx=$("#next");if(nx)nx.focus({preventScroll:true});return}
+    if(id==="next"){if(T.k+1<T.items.length)T.k++;else{T.fin=true;if(T.full){const p=Math.round(score()/T.items.length*100);if(S.best==null||p>S.best){S.best=p;save()}}}drawQ();top0();return}
     if(id==="retry"){start(T.items.filter((it,k)=>T.ans[k]!==0).map(it=>it.i),"Your mistakes");return}
   }else{
     const i=T.items[T.k];
     if(id==="reveal"){T.show=true;drawQ();return}
-    if(id==="knew"){if(!(i in T.res))T.res[i]=true;T.k++;T.show=false;drawQ();return}
-    if(id==="again"){if(!(i in T.res))T.res[i]=false;T.items.push(i);T.k++;T.show=false;drawQ();return}
+    if(id==="knew"){if(!(i in T.res))T.res[i]=true;T.k++;T.show=false;drawQ();top0();return}
+    if(id==="again"){if(!(i in T.res))T.res[i]=false;T.items.push(i);T.k++;T.show=false;drawQ();top0();return}
   }
-  if(id==="quit"){T=null;drawQ();return}
 });
-
-document.addEventListener("change",e=>{
-  const c=e.target,d=c.dataset||{};let arr,key,sel;
-  if(d.m){arr="st";key=d.m;sel=`#mod-${key} .tick`}
-  else if(d.k){arr="sk";key=d.k;sel=`#${key} .tick`}
-  else if(d.p!=null){arr="pw";key=+d.p}
-  else return;
-  S[arr]=S[arr].filter(x=>x!==key);if(c.checked)S[arr].push(key);
-  save();prog();
-  if(sel){const t=document.querySelector(sel);if(t)t.dataset.done=String(c.checked)}
-});
-
-$("#gq").addEventListener("input",renderGloss);
-$("#ecggal").addEventListener("toggle",e=>{if(e.target.open)drawGal()});
-
-function openHash(){
-  const h=decodeURIComponent(location.hash.slice(1));
-  if(!/^[a-z0-9-]+$/.test(h))return;
-  if(!document.getElementById(h)&&h.startsWith("mod-")){const c=Object.keys(COURSES).find(k=>COURSES[k].M.some(m=>"mod-"+m.id===h));if(c&&c!==cur){load(c);renderCourse()}}
-  const el=document.getElementById(h);
-  if(el&&el.tagName==="DETAILS"){el.open=true;el.scrollIntoView({block:"start"})}
-}
-addEventListener("hashchange",openHash);
+document.addEventListener("change",e=>{const c=e.target;if(c.dataset&&c.dataset.p!=null){const k=+c.dataset.p;S.pw=S.pw.filter(x=>x!==k);if(c.checked)S.pw.push(k);save();c.closest("li").classList.toggle("done",c.checked)}});
+document.addEventListener("input",e=>{if(e.target.id==="gq")renderGloss()});
+document.addEventListener("keydown",e=>{if(/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;if(e.key==="ArrowRight")turn(1);if(e.key==="ArrowLeft")turn(-1)});
+let tx=null,ty=null;
+document.addEventListener("touchstart",e=>{tx=null;if(!e.target.closest("#swipe")||e.target.closest(".strip"))return;tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
+document.addEventListener("touchend",e=>{if(tx==null)return;const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;tx=null;if(Math.abs(dx)>70&&Math.abs(dy)<50)turn(dx<0?1:-1)},{passive:true});
 
 addEventListener("claude:export",e=>{
-  e.detail.setRows("#exam",Q.map(q=>({Course:META.short,Module:modName(q.m),Question:q.q,Answer:q.o[0],Explanation:q.e})));
-  e.detail.setRows("#glossary",G.map(([a,b])=>({Term:a,Meaning:b})));
-  e.detail.setRows("#cpdl",C.e.map(x=>({Date:x.d,Type:x.t,Hours:x.h,Activity:x.a,Reflection:x.r})));
+  e.detail.setRows("#view",M.flatMap(m=>m.s.flatMap(([h,ps])=>ps.map(p=>({Course:META.short,Lesson:m.t,Section:h,Point:p})))));
+  e.detail.setRows("#qbank",Q.map(q=>({Course:META.short,Lesson:modName(q.m),Question:q.q,Answer:q.o[0],Explanation:q.e})));
 });
 
+/* ---------- boot ---------- */
+document.querySelectorAll("#tabs a").forEach(a=>{const m={home:["home","Home"],learn:["book","Lessons"],practise:["check","Practise"],cpd:["clock","CPD log"]}[a.dataset.tab];a.innerHTML=ico(m[0])+m[1]});
+$("#backbtn").innerHTML=ico("back");
 function init(d){
   d=d||{};
   load(d.cur||store.get("frecCourse","frec3"));
   if(d.T&&Array.isArray(d.T.items)&&d.T.kind&&d.T.items.every(it=>(typeof it==="number"?it:it.i)<Q.length))T=d.T;
-  if(typeof d.gq==="string")$("#gq").value=d.gq;
-  $("#cd").value=today();setForm(d.cf);
-  renderCourse();drawCPD();openHash();
+  route();
+  if(typeof d.page==="number"&&pageCount()){V.page=d.page;render()}
+  if(d.gq&&V.view==="glossary"){$("#gq").value=d.gq;renderGloss()}
+  if(d.cf&&V.view==="cpd")setForm(d.cf);
 }
 const hot=window.claude&&window.claude.hot;
-if(hot&&hot.snapshot)hot.snapshot(()=>({cur,T,gq:$("#gq").value,cf:cpdForm()}));
+if(hot&&hot.snapshot)hot.snapshot(()=>({cur,T,page:V.page,gq:V.gq||"",cf:cpdForm()}));
 if(hot&&hot.ready)hot.ready(init);else init((hot&&hot.data)||{});
 }
 </script>
