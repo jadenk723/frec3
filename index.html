@@ -354,8 +354,26 @@ dd{margin:2px 0 0}
 .hist em{font-style:normal;font-weight:900;border-radius:8px;padding:2px 8px;color:#fff}
 .hist em.hi{background:#0b5c44}.hist em.mid{background:#a88900}.hist em.lo{background:var(--r)}
 </style>
+<style>
+/* step pictures and picture-guide links */
+.stepfig{background:#f6f8f5;border-radius:18px;padding:8px;margin:4px 0 14px}
+.stepfig .isvg{max-height:46vh}
+.steprow{display:flex;gap:14px;align-items:flex-start}
+.steprow .stepnum{margin:0;flex:none;width:52px;height:52px;font-size:24px}
+.steprow .steptx{font-size:20px}
+.thumbs{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:10px}
+.thumbs li{background:#f6f8f5;border-radius:14px;padding:6px;position:relative;color:#16241f}
+.thumbs p{margin:4px 4px 2px;font-size:13px;line-height:1.3}
+.thumbs .tn{position:absolute;top:6px;left:6px;width:24px;height:24px;border-radius:50%;background:var(--y);color:#0b2a20;font-weight:900;font-size:13px;display:grid;place-items:center}
+.skl{display:grid;gap:4px;margin-top:12px;padding:10px;border-radius:16px;background:var(--g);color:#fff;text-decoration:none}
+.skl .th{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.skl .th span{background:#f6f8f5;border-radius:10px;padding:3px;display:block}
+.skl b{display:flex;align-items:center;gap:6px;font-size:17px;margin-top:4px}
+.skl small{color:#cfe6db;font-size:13px}
+em.pic{font-style:normal;font-weight:800;color:var(--gt)}
+</style>
 <script>
-try{if("serviceWorker" in navigator&&((location.protocol==="https:"&&/github\.io$/.test(location.hostname))||location.hostname==="localhost")){addEventListener("load",()=>{navigator.serviceWorker.register("sw.js").then(()=>navigator.serviceWorker.ready).then(()=>{window.__offline=true}).catch(()=>{})})}}catch(e){}
+try{if("serviceWorker" in navigator&&((location.protocol==="https:"&&/github\.io$/.test(location.hostname))||location.hostname==="localhost")){addEventListener("load",()=>{const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener("controllerchange",()=>{if(had&&!window.__reloaded){window.__reloaded=true;location.reload()}});navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{try{r.update()}catch(e){}return navigator.serviceWorker.ready}).then(()=>{window.__offline=true}).catch(()=>{})})}}catch(e){}
 </script>
 <script src="course3.js"></script>
 <script src="bank3.js"></script>
@@ -369,6 +387,7 @@ try{if("serviceWorker" in navigator&&((location.protocol==="https:"&&/github\.io
 <script src="ecg.js"></script>
 <script src="figs.js"></script>
 <script src="figs2.js"></script>
+<script src="figs3.js"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -476,11 +495,13 @@ const head=(t,l)=>`<div class="pagehead"><h2>${esc(t)}</h2>${l?`<p class="lead">
 const dots=(n,i)=>`<div class="dots" aria-hidden="true">${Array.from({length:n},(_,k)=>`<i class="${k<i?"on":k===i?"cur":""}"></i>`).join("")}</div>`;
 const pager=(i,n,lastLabel)=>`<div class="pager"><button class="btn ghost" data-pg="prev"${i===0?" disabled":""}>${ico("back")} Back</button><button class="btn" data-pg="next">${i>=n-1?(lastLabel||"Done"):"Next "+ico("next")}</button></div>`;
 const progress=(i,n,lab)=>`<div class="ltop"><div class="ltrack"><i style="width:${((i+1)/n*100).toFixed(1)}%"></i></div><span>${lab||`${i+1} / ${n}`}</span></div>`;
-const IM=window.IMG||{};
+const IM=window.IMG||{},PIC=window.STEPIMG||{},SKL=window.SKLINK||{},FX=window.FIGX||{};
+const VER="5 · 28 Dec 2026";
+function skCard(id){const k=SK.find(x=>x.id===id),p=PIC[id];if(!k||!p)return "";return `<a class="skl" href="#skill-${id}"><span class="th">${p.slice(0,3).map(x=>`<span>${x}</span>`).join("")}</span><b>See it step by step ${ico("next")}</b><small>${esc(k.t)} · ${p.length} picture steps</small></a>`}
 
 /* ---------- lesson pages ---------- */
 function chunks(a){const n=Math.ceil(a.length/3),out=[];let k=0;for(let i=0;i<n;i++){const sz=Math.ceil((a.length-k)/(n-i));out.push(a.slice(k,k+sz));k+=sz}return out}
-function pagesFor(m){const p=[{t:"intro"}];m.s.forEach(([h,items],si)=>{const key=m.id+":"+si,f=FIG[key]||"",im=IM[key]||"",cs=chunks(items);const imAt=f&&cs.length>1?1:0;cs.forEach((c,ci)=>p.push({t:"sec",h,si,ci,cn:cs.length,items:c,fig:(ci===0?f:"")+(ci===imAt?im:"")}))});p.push({t:"end"});return p}
+function pagesFor(m){const p=[{t:"intro"}];m.s.forEach(([h,items],si)=>{const key=m.id+":"+si,f=FX[key]||FIG[key]||"",im=IM[key]||"",cs=chunks(items),links=(SKL[key]||[]).map(skCard).join("");const imAt=f&&cs.length>1?1:0;cs.forEach((c,ci)=>p.push({t:"sec",h,si,ci,cn:cs.length,items:c,fig:(ci===0?f:"")+(ci===imAt?im:""),after:ci===cs.length-1?links:""}))});p.push({t:"end"});return p}
 const QUIZN=15;
 function vLesson(){
   const m=M.find(x=>x.id===V.id);if(!m)return vModules();
@@ -488,7 +509,7 @@ function vLesson(){
   S.pos={m:m.id,p:V.page};store.set(META.key,S);
   let body="";const nq=idsFor(m.id).length;
   if(pg.t==="intro"){body=`<div class="lhero">${ico(MICON[m.id])}</div><p class="kick">Lesson ${M.indexOf(m)+1} of ${M.length}</p><h2>${esc(m.t)}</h2><p class="meta">About ${m.min} minutes · ${n-2} short pages · ${nq} practice questions</p><div class="bridge1"><b>Building on what you know.</b> ${esc(m.efaw)}</div><ol class="map">${m.s.map(s=>`<li>${esc(s[0])}</li>`).join("")}</ol>`}
-  else if(pg.t==="sec"){body=`<p class="kick">Part ${pg.si+1} of ${m.s.length}${pg.cn>1?` · page ${pg.ci+1} of ${pg.cn}`:""}</p><h2>${esc(pg.h)}</h2>${pg.fig}<ul class="pts">${pg.items.map(pt).join("")}</ul>`}
+  else if(pg.t==="sec"){body=`<p class="kick">Part ${pg.si+1} of ${m.s.length}${pg.cn>1?` · page ${pg.ci+1} of ${pg.cn}`:""}</p><h2>${esc(pg.h)}</h2>${pg.fig}<ul class="pts">${pg.items.map(pt).join("")}</ul>${pg.after}`}
   else{const on=S.st.includes(m.id),i=M.indexOf(m),nx=M[i+1],lq=S.lq[m.id];
     body=`<p class="kick">Lesson complete</p><h2>${esc(m.t)}</h2><div class="trapbox">${ico("alert")}<div><b>Exam trap</b><p>${esc(m.w)}</p></div></div>
 <button class="toggle" data-m="${m.id}" aria-pressed="${on}">${on?ico("check")+" Studied: tap to untick":"Mark as studied"}</button>
@@ -506,14 +527,14 @@ function vHome(){
   else{const nx=M.find(x=>!S.st.includes(x.id));resume=nx?{h:`#lesson-${nx.id}`,t:`${S.st.length?"Next":"Start"}: ${nx.t}`}:{h:"#practise",t:"All lessons studied: take a mock"}}
   const T1=[["start","flag","Start here",`What's new at ${META.short}`,"y"],["modules","book","Lessons",`${S.st.length} of ${M.length} studied`,"g"]];
   if(META.ecg)T1.push(["ecg","wave","ECG trainer","14 rhythms on real paper","r"]);
-  T1.push(["practise","check","Mock exam",S.best==null?`${Q.length} questions in the pool`:`Best ${S.best}%`,""],["progress","award","My progress",`${Math.round(f*100)}% · ${streak()} day streak`,""],["flash","cards","Flashcards","20 at a time",""],["skills","hand","Skills lab",`${S.sk.length} of ${SK.length} practised`,""],["scens","play","Scenarios",`${S.sc.length} of ${SC.length} done`,""],["numbers","hash","Numbers",`${N.length} to know`,""],["glossary","book","Glossary",`${G.length} terms`,""],["plan","calendar","Study plan",`${S.pw.length} of ${P.length} done`,""],["cpd","clock","CPD log",`${cpdTotal()} of 118 hours`,""],["assess","flag","Assessment","How you're tested",""]);
+  T1.push(["practise","check","Mock exam",S.best==null?`${Q.length} questions in the pool`:`Best ${S.best}%`,""],["progress","award","My progress",`${Math.round(f*100)}% · ${streak()} day streak`,""],["flash","cards","Flashcards","20 at a time",""],["skills","hand","Skills lab",`Step-by-step pictures · ${S.sk.length}/${SK.length} done`,""],["scens","play","Scenarios",`${S.sc.length} of ${SC.length} done`,""],["numbers","hash","Numbers",`${N.length} to know`,""],["glossary","book","Glossary",`${G.length} terms`,""],["plan","calendar","Study plan",`${S.pw.length} of ${P.length} done`,""],["cpd","clock","CPD log",`${cpdTotal()} of 118 hours`,""],["assess","flag","Assessment","How you're tested",""]);
   return `<section class="hhero"><div class="in"><div class="sw" role="group" aria-label="Choose a course">${["frec3","frec4","frec5"].map(c=>`<button data-c="${c}" aria-pressed="${c===cur}">${COURSES[c].META.short}</button>`).join("")}</div>
 <div class="hgrid"><div><h1>${esc(META.title)}</h1><p class="sub">${esc(META.sub)}</p><a class="btn" href="${resume.h}">${esc(resume.t)} ${ico("next")}</a></div>
 <a class="ringbox" href="#progress">${ring(f,`${Math.round(f*100)}% through the course`,"#e4ee1e")}<p><b>${S.st.length}/${M.length}</b> lessons<br><b>${seenCount()}/${Q.length}</b> questions seen<br>Best mock <b>${S.best==null?"–":S.best+"%"}</b></p><span class="go">${ico("next")}</span></a></div></div></section>
 <div class="batt" aria-hidden="true"></div>
 <div class="page wide">${!storageOK?`<p class="warn">${ico("alert")} This view can't save your progress. Open the app from your Home Screen icon, or in Safari or Chrome rather than a private window.</p>`:""}${META.preview?`<p class="prev">${esc(META.short)} is being built in stages: an overview, how to prepare and the first clinical lessons so far.</p>`:""}
 <div class="tilegrid">${T1.map(([v,i,t,s,c])=>{const inner=`<div class="ic">${ico(i)}</div><div><b>${t}</b><span>${esc(s)}</span></div>`;return v==="flash"?`<button class="tile ${c}" data-act="flash">${inner}</button>`:`<a class="tile ${c}" href="#${v}">${inner}</a>`}).join("")}</div>
-<p class="small note">${esc(saveLine())}. Unofficial study aid for personal revision, not produced by Qualsafe. Your centre's materials and instructors set the protocols and scope you're assessed on.</p></div>`;
+<p class="small note">${esc(saveLine())}. Version ${VER}. Unofficial study aid for personal revision, not produced by Qualsafe. Your centre's materials and instructors set the protocols and scope you're assessed on.</p></div>`;
 }
 function vProgress(){
   const f=overall(),acc=accuracy(),sc=seenCount(),stk=streak();
@@ -530,12 +551,13 @@ function vProgress(){
 <div id="bkbox" hidden><textarea id="bktxt" class="gsearch" style="min-height:110px;margin-top:10px" placeholder="Paste a backup code here" aria-label="Backup code"></textarea><div class="acts" style="margin-top:8px"><button class="btn" id="bkgo">Restore and merge</button></div></div></div>`;
 }
 function vModules(){return `<div class="page">${head(`${M.length} lessons`,META.modLead)}<div class="list">${M.map((m,i)=>{const on=S.st.includes(m.id),inp=!on&&S.pos&&S.pos.m===m.id,lq=S.lq[m.id];return `<a class="row1${on?" done":""}" href="#lesson-${m.id}"><div class="ic">${ico(on?"check":MICON[m.id])}</div><div class="tx"><b>${i+1}. ${esc(m.t)}</b><span>${on?"Studied · ":inp?"In progress · ":""}About ${m.min} min · ${idsFor(m.id).length} questions${lq!=null?` · quiz best ${lq}%`:""}</span></div><span class="go">${ico("next")}</span></a>`}).join("")}</div></div>`}
-function vSkills(){return `<div class="page">${head("Skills lab","The procedures you'll be watched doing. Step through one out loud until the order is automatic. Reaching the end ticks it off.")}<div class="list">${SK.map(k=>{const on=S.sk.includes(k.id);return `<a class="row1${on?" done":""}" href="#skill-${k.id}"><div class="ic">${ico(on?"check":"hand")}</div><div class="tx"><b>${esc(k.t)}</b><span>${on?"Practised · ":""}${k.st.length} steps</span></div><span class="go">${ico("next")}</span></a>`}).join("")}</div></div>`}
+function vSkills(){return `<div class="page">${head("Skills lab","The procedures you'll be watched doing. Step through one out loud until the order is automatic. Reaching the end ticks it off.")}<div class="list">${SK.map(k=>{const on=S.sk.includes(k.id);return `<a class="row1${on?" done":""}" href="#skill-${k.id}"><div class="ic">${ico(on?"check":"hand")}</div><div class="tx"><b>${esc(k.t)}</b><span>${on?"Practised · ":""}${k.st.length} steps${PIC[k.id]?' · <em class="pic">With pictures</em>':""}</span></div><span class="go">${ico("next")}</span></a>`}).join("")}</div></div>`}
 function vSkill(){
   const k=SK.find(x=>x.id===V.id);if(!k)return vSkills();
   const n=k.st.length+1;V.page=Math.max(0,Math.min(n-1,V.page|0));let body;
-  if(V.page<k.st.length)body=`<p class="kick">${esc(k.t)}</p><div class="stepnum">${V.page+1}</div><p class="steptx">${esc(k.st[V.page])}</p>${dots(k.st.length,V.page)}`;
-  else{const on=S.sk.includes(k.id);body=`<p class="kick">${esc(k.t)}</p><h2>What assessors look for</h2><div class="keyl">${esc(k.a)}</div><h3 class="sec2">All steps</h3><ol class="reveal all">${k.st.map(s=>`<li>${esc(s)}</li>`).join("")}</ol><button class="toggle" style="margin-top:14px" data-k="${k.id}" aria-pressed="${on}">${on?ico("check")+" Practised: tap to untick":"Mark as practised"}</button>`}
+  const pics=PIC[k.id];
+  if(V.page<k.st.length)body=pics?`<p class="kick">${esc(k.t)}</p><div class="stepfig">${pics[V.page]||""}</div><div class="steprow"><div class="stepnum">${V.page+1}</div><p class="steptx">${esc(k.st[V.page])}</p></div>${dots(k.st.length,V.page)}`:`<p class="kick">${esc(k.t)}</p><div class="stepnum">${V.page+1}</div><p class="steptx">${esc(k.st[V.page])}</p>${dots(k.st.length,V.page)}`;
+  else{const on=S.sk.includes(k.id);body=`<p class="kick">${esc(k.t)}</p><h2>What assessors look for</h2><div class="keyl">${esc(k.a)}</div><h3 class="sec2">All steps</h3>${pics?`<ol class="thumbs">${k.st.map((s,i)=>`<li><span class="tn">${i+1}</span>${pics[i]||""}<p>${esc(s)}</p></li>`).join("")}</ol>`:`<ol class="reveal all">${k.st.map(s=>`<li>${esc(s)}</li>`).join("")}</ol>`}<button class="toggle" style="margin-top:14px" data-k="${k.id}" aria-pressed="${on}">${on?ico("check")+" Practised: tap to untick":"Mark as practised"}</button>`}
   return `<div class="page paged">${progress(V.page,n,V.page<k.st.length?`Step ${V.page+1} of ${k.st.length}`:"Summary")}<article class="lcard" id="swipe">${body}</article>${pager(V.page,n,"All skills")}</div>`;
 }
 function vScens(){return `<div class="page">${head("Scenario drills","Practicals are scenarios. Read the set-up, say out loud what you'd do, then step through the model answer.")}<div class="list">${SC.map((c,i)=>{const on=S.sc.includes(c.id);return `<a class="row1${on?" done":""}" href="#scen-${c.id}"><div class="ic">${ico(on?"check":"play")}</div><div class="tx"><b>${i+1}. ${esc(c.t)}</b><span>${on?"Done · ":""}${c.ans.length} steps</span></div><span class="go">${ico("next")}</span></a>`}).join("")}</div></div>`}
@@ -737,6 +759,7 @@ function init(d){
 const hot=window.claude&&window.claude.hot;
 if(hot&&hot.snapshot)hot.snapshot(()=>({cur,T,page:V.page,gq:V.gq||"",cf:cpdForm()}));
 if(hot&&hot.ready)hot.ready(init);else init((hot&&hot.data)||{});
-}</script>
+}
+</script>
 </body>
 </html>
