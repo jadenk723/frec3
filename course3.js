@@ -2,7 +2,7 @@
 
 var META={
 title:"FREC 3 prep course",short:"FREC 3",key:"frec3prep",
-sub:"A full course that builds from Emergency First Aid at Work to FREC 3 standard: twelve modules, a skills lab, scenario drills and a 174-question mock exam, updated to the Resuscitation Council UK 2025 guidelines.",
+sub:"A full course that builds from Emergency First Aid at Work to FREC 3 standard: twelve modules, a skills lab, scenario drills and over 600 practice questions, updated to the Resuscitation Council UK 2025 guidelines.",
 startH:"Start here: from EFAW to FREC 3",
 startLead:"FREC 3 assumes you can already do the basics. What changes is that you become a responder who assesses, monitors and treats to a professional standard. This is what's new for you.",
 cols:["Topic","EFAW gave you","FREC 3 adds"],

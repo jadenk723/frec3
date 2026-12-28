@@ -61,6 +61,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 </header>
 <main id="view"></main>
 <div id="qbank" hidden></div>
+<div id="toast" role="status" hidden></div>
 <nav class="tabs" id="tabs" aria-label="Main">
   <a href="#home" data-tab="home"></a>
   <a href="#modules" data-tab="learn"></a>
@@ -330,40 +331,143 @@ dd{margin:2px 0 0}
 .sec2{margin-top:24px}
 </style>
 
+<style>
+/* illustrations, progress, toast */
+.ill{margin:6px 0 4px;background:#f6f8f5;border-radius:16px;padding:10px 10px 8px}
+.isvg{display:block;width:100%;height:auto;max-height:62vh}
+.ill figcaption{font-size:14px;line-height:1.4;color:#3d4b45;margin:6px 2px 0}
+.ringbox{text-decoration:none;color:inherit}
+.ringbox .go{margin-left:auto;color:#dcefe6}
+.warn{display:flex;gap:10px;align-items:flex-start;background:light-dark(#fdeceb,#2a1513);color:var(--ink);border-radius:12px;padding:12px 14px;font-weight:600;margin:0 0 14px}
+.warn .ico{color:var(--rt)}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(var(--tab) + env(safe-area-inset-bottom,0px) + 84px);z-index:40;background:#13221d;color:#fff;font-weight:700;padding:12px 18px;border-radius:999px;box-shadow:0 6px 20px #0004;max-width:90vw;text-align:center}
+.plist{display:grid;gap:8px}
+.prow{display:grid;grid-template-columns:34px minmax(0,1fr) 80px;gap:10px;align-items:center;background:var(--card);border-radius:12px;padding:10px 12px;color:var(--ink);text-decoration:none}
+.prow .pt{width:30px;height:30px;border-radius:50%;background:var(--line);display:grid;place-items:center;font-weight:800;font-size:13px}
+.prow .pt .ico{width:18px;height:18px}
+.prow .pt.on{background:var(--g);color:#fff}
+.prow .pn{font-weight:700;font-size:15px;line-height:1.25}
+.prow small{display:block;font-weight:500;font-size:12px;color:var(--mut);margin-top:2px}
+.hist{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.hist li{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--card);border-radius:10px;padding:8px 12px;font-size:14px}
+.hist li span{color:var(--mut);font-size:13px}
+.hist em{font-style:normal;font-weight:900;border-radius:8px;padding:2px 8px;color:#fff}
+.hist em.hi{background:#0b5c44}.hist em.mid{background:#a88900}.hist em.lo{background:var(--r)}
+</style>
 <script>
 try{if("serviceWorker" in navigator&&((location.protocol==="https:"&&/github\.io$/.test(location.hostname))||location.hostname==="localhost")){addEventListener("load",()=>{navigator.serviceWorker.register("sw.js").then(()=>navigator.serviceWorker.ready).then(()=>{window.__offline=true}).catch(()=>{})})}}catch(e){}
 </script>
 <script src="course3.js"></script>
 <script src="bank3.js"></script>
+<script src="bank3x.js"></script>
 <script src="course4.js"></script>
 <script src="bank4.js"></script>
+<script src="bank4x.js"></script>
 <script src="course5.js"></script>
 <script src="bank5.js"></script>
+<script src="bank5x.js"></script>
 <script src="ecg.js"></script>
 <script src="figs.js"></script>
+<script src="figs2.js"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const store={get(k,d){try{const v=JSON.parse(localStorage.getItem(k)||"null");return v==null?d:v}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let storageOK=true;try{localStorage.setItem("frecTest","1");localStorage.removeItem("frecTest")}catch(e){storageOK=false}
+const store={get(k,d){try{const v=JSON.parse(localStorage.getItem(k)||"null");return v==null?d:v}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){storageOK=false}}};
+try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{})}catch(e){}
 const today=()=>{const d=new Date(),p=n=>String(n).padStart(2,"0");return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}`};
 const top0=()=>scrollTo({top:0,behavior:"auto"});
+const KEYS=["frec3prep","frec4prep","frec5prep"];
 
-let cur,M,Q,SK,SC,G,N,BR,P,META,S,T=null,E=null,V={view:"home",id:"",page:0},pendingLog=null,flipAll=false,flipped=new Set();
-const modName=id=>(M.find(m=>m.id===id)||{t:""}).t;
+let cur,M,Q,QM,QID,SK,SC,G,N,BR,P,META,S,T=null,E=null,V={view:"home",id:"",page:0},pendingLog=null,flipAll=false,flipped=new Set();
+const XM=[{id:"x-gloss",t:"Medical terms"},{id:"x-skill",t:"Skill steps"},{id:"x-scen",t:"Scenario steps"}];
+const modName=id=>(M.find(m=>m.id===id)||XM.find(m=>m.id===id)||{t:""}).t;
+
+/* ---------- question pool: hand-written plus questions built from the glossary, skills and scenarios ---------- */
+function rng(str){let h=1779033703^str.length;for(let i=0;i<str.length;i++){h=Math.imul(h^str.charCodeAt(i),3432918353);h=h<<13|h>>>19}return()=>{h=Math.imul(h^h>>>16,2246822507);h=Math.imul(h^h>>>13,3266489909);h^=h>>>16;return(h>>>0)/4294967296}}
+function sshuf(a,r){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function others(list,exclude,n,r){const seen=new Set(exclude.map(x=>x.toLowerCase()));const out=[];for(const x of sshuf(list,r)){const k=x.toLowerCase();if(!seen.has(k)){seen.add(k);out.push(x);if(out.length===n)break}}return out}
+function buildQ(c){
+  if(c._all)return c._all;
+  const out=c.Q.map((q,i)=>Object.assign({id:"q"+i},q));
+  const defs=c.G.map(g=>g[1]),terms=c.G.map(g=>g[0]);
+  c.G.forEach(([term,def])=>{
+    const r=rng("g"+term),d=others(defs,[def],3,r);
+    if(d.length===3)out.push({id:"g:"+term,m:"x-gloss",q:`What does ‘${term}’ mean?`,o:[def,...d],e:`${term}: ${def}.`});
+    const w=term.toLowerCase().split(/[ (]/)[0];
+    const tt=others(terms,[term],3,rng("t"+term));
+    if(tt.length===3&&!(w.length>3&&def.toLowerCase().includes(w)))out.push({id:"t:"+term,m:"x-gloss",q:`Which term means: ${def}?`,o:[term,...tt],e:`${term}: ${def}.`});
+  });
+  for(const k of c.SK){const st=k.st;if(st.length<5)continue;
+    out.push({id:`k:${k.id}:f`,m:"x-skill",q:`${k.t}: what is the first step?`,o:[st[0],...others(st.slice(2),[st[0]],3,rng(k.id+"f"))],e:`Step 1: ${st[0]} Then: ${st[1]}`});
+    for(let i=0;i<st.length-1;i++){const d=others(st,[st[i],st[i+1]],3,rng(k.id+i));if(d.length<3)continue;
+      out.push({id:`k:${k.id}:${i}`,m:"x-skill",q:`${k.t}. You've just done: “${st[i]}” In the order taught here, what comes next?`,o:[st[i+1],...d],e:`Step ${i+2}: ${st[i+1]}${i+2<st.length?` Then step ${i+3}: ${st[i+2]}`:" That's the last step."}`})}}
+  for(const s of c.SC){const a=s.ans;if(a.length<5)continue;
+    out.push({id:`c:${s.id}:f`,m:"x-scen",q:`${s.set} What should you do first?`,o:[a[0],...others(a.slice(2),[a[0]],3,rng(s.id+"f"))],e:`First: ${a[0]} Key lesson: ${s.k}`});
+    for(let i=0;i<a.length-1;i++){const d=others(a,[a[i],a[i+1]],3,rng(s.id+i));if(d.length<3)continue;
+      out.push({id:`c:${s.id}:${i}`,m:"x-scen",q:`Scenario: ${s.t}. You've just done: “${a[i]}” What should come next?`,o:[a[i+1],...d],e:`Next: ${a[i+1]}`})}}
+  c._all=out;return out;
+}
 
 /* ---------- state ---------- */
-function readS(key){const v=store.get(key,{});const s={st:[],best:null,sk:[],pw:[],wr:[],pos:null};for(const k of ["st","sk","pw","wr"])if(Array.isArray(v[k]))s[k]=v[k];if(typeof v.best==="number")s.best=v.best;if(v.pos&&typeof v.pos.m==="string")s.pos=v.pos;s.wr=s.wr.filter(i=>Number.isInteger(i)&&i>=0&&i<Q.length);return s}
-const save=()=>store.set(META.key,S);
-function load(id){cur=window.COURSES&&COURSES[id]?id:"frec3";({M,Q,SK,SC,G,N,BR,P,META}=COURSES[cur]);S=readS(META.key);T=null;E=null;flipped=new Set();flipAll=false;store.set("frecCourse",cur)}
-let C=store.get("frecCPD",{e:[]});if(!Array.isArray(C.e))C={e:[]};let lastDel=null;
-const cpdSave=()=>store.set("frecCPD",C);
+const ARR=["st","sk","sc","pw","wr","hist","days"],OBJ=["seen","qs","lq"];
+function blank(){return{st:[],best:null,sk:[],sc:[],pw:[],wr:[],pos:null,seen:{},qs:{},lq:{},hist:[],days:[],u:0}}
+function clean(v){const s=blank();if(!v||typeof v!=="object")return s;for(const k of ARR)if(Array.isArray(v[k]))s[k]=v[k];for(const k of OBJ)if(v[k]&&typeof v[k]==="object"&&!Array.isArray(v[k]))s[k]=v[k];if(typeof v.best==="number")s.best=v.best;if(v.pos&&typeof v.pos.m==="string")s.pos=v.pos;if(typeof v.u==="number")s.u=v.u;s.wr=s.wr.map(x=>typeof x==="number"?"q"+x:x).filter(x=>typeof x==="string");return s}
+function mergeS(a,b){a=clean(a);b=clean(b);const n=(b.u||0)>(a.u||0)?b:a,o=Object.assign({},n);
+  o.best=a.best==null?b.best:b.best==null?a.best:Math.max(a.best,b.best);
+  o.seen=Object.assign({},a.seen);for(const k in b.seen)o.seen[k]=Math.max(o.seen[k]||0,b.seen[k]||0);
+  o.qs=Object.assign({},a.qs);for(const k in b.qs){const x=o.qs[k],y=b.qs[k];if(!x||(y&&y[1]>x[1]))o.qs[k]=y}
+  o.lq=Object.assign({},a.lq);for(const k in b.lq)o.lq[k]=Math.max(o.lq[k]||0,b.lq[k]||0);
+  const h=new Map();for(const x of [...a.hist,...b.hist])if(x&&x.t)h.set(x.t,x);o.hist=[...h.values()].sort((p,q)=>q.t-p.t).slice(0,40);
+  o.days=[...new Set([...a.days,...b.days])].sort().slice(-400);o.u=Math.max(a.u||0,b.u||0);return o}
+function mergeC(a,b){a=a&&Array.isArray(a.e)?a:{e:[]};b=b&&Array.isArray(b.e)?b:{e:[]};const del=new Set([...(a.del||[]),...(b.del||[])]);const m=new Map();for(const x of [...a.e,...b.e])if(x&&x.at&&!del.has(x.at))m.set(x.at,x);return{e:[...m.values()].sort((p,q)=>p.at-q.at),del:[...del].slice(-500)}}
+function readS(key){const s=clean(store.get(key,{}));s.wr=s.wr.filter(id=>QID[id]!=null);return s}
+let toastT=null;
+function toast(msg){const el=$("#toast");if(!el)return;el.textContent=msg;el.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>{el.hidden=true},2600)}
+function markDay(){const d=today();if(S.days.includes(d))return false;S.days.push(d);return true}
+function save(){S.u=Date.now();store.set(META.key,S);cloudQueue(META.key)}
+function load(id){cur=window.COURSES&&COURSES[id]?id:"frec3";({M,SK,SC,G,N,BR,P,META}=COURSES[cur]);Q=buildQ(COURSES[cur]);QID={};Q.forEach((q,i)=>{QID[q.id]=i});QM=[...M,...XM.filter(x=>Q.some(q=>q.m===x.id))];S=readS(META.key);T=null;E=null;flipped=new Set();flipAll=false;store.set("frecCourse",cur)}
+let C=mergeC(store.get("frecCPD",{e:[]}),null);let lastDel=null;
+const cpdSave=()=>{store.set("frecCPD",C);cloudQueue("frecCPD")};
 const cpdTotal=()=>Math.round(C.e.reduce((s,x)=>s+(+x.h||0),0)*100)/100;
 
+/* ---------- cloud save to the viewer's Claude account (only inside Claude) ---------- */
+const cloud={state:"none",db:null,base:"",ready:{},busy:{},dirty:{},timer:{}};
+function cloudQueue(key){if(cloud.state!=="on"||!cloud.ready[key])return;clearTimeout(cloud.timer[key]);cloud.timer[key]=setTimeout(()=>cloudPush(key),1500)}
+async function cloudPush(key){if(cloud.busy[key]){cloud.dirty[key]=true;return}cloud.busy[key]=true;try{const v=key==="frecCPD"?C:(key===META.key?S:store.get(key,null));if(v)await cloud.db.doc(cloud.base+key).set({j:JSON.stringify(v),u:Date.now()})}catch(e){}cloud.busy[key]=false;if(cloud.dirty[key]){cloud.dirty[key]=false;cloudPush(key)}}
+async function cloudPull(key,tries){
+  try{const snap=await cloud.db.doc(cloud.base+key).get();const cached=!!(snap&&snap.metadata&&snap.metadata.fromCache);
+    if(snap&&snap.exists){let r=null;try{r=JSON.parse(snap.data().j)}catch(e){}
+      if(r){if(key==="frecCPD"){C=mergeC(C,r);store.set(key,C)}else{const m=mergeS(store.get(key,{}),r);store.set(key,m);if(key===META.key){S=readS(key)}}}}
+    if(cached&&(tries||0)<3){setTimeout(()=>cloudPull(key,(tries||0)+1),3000);return}
+    cloud.ready[key]=true;cloudQueue(key);
+  }catch(e){}
+}
+async function cloudInit(){
+  if(!window.claude||typeof window.claude.use!=="function")return;
+  cloud.state="connecting";
+  try{const db=await window.claude.use("db"),user=await window.claude.use("user");
+    if(!db||!user||typeof user.id!=="function"){cloud.state="off";return}
+    const uid=await user.id();if(!uid){cloud.state="off";return}
+    cloud.db=db;cloud.base="data/users/"+uid+"/";cloud.state="on";
+    await Promise.all([...KEYS,"frecCPD"].map(k=>cloudPull(k)));
+    if(!(T&&V.view==="practise"))render();
+    document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&cloud.state==="on"){Promise.all([...KEYS,"frecCPD"].map(k=>cloudPull(k))).then(()=>{if(!T&&["home","progress","modules","cpd"].includes(V.view))render()})}});
+  }catch(e){cloud.state="off"}
+}
+
+/* ---------- picking questions: least-seen first, spread across lessons ---------- */
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function idsFor(id){return Q.map((q,i)=>q.m===id?i:-1).filter(i=>i>=0)}
-function pick(n){n=Math.min(n,Q.length);const by=M.map(m=>shuffle(idsFor(m.id)));const out=[];let r=0;while(out.length<n&&by.some(b=>b.length)){const b=by[r%by.length];if(b.length)out.push(b.pop());r++}return shuffle(out)}
+const seenN=i=>S.seen[Q[i].id]||0;
+function leastSeen(ids,n){return shuffle(ids).sort((a,b)=>seenN(a)-seenN(b)).slice(0,n)}
+function pick(n){n=Math.min(n,Q.length);const by=shuffle(QM).map(m=>leastSeen(idsFor(m.id),n));const out=[];let r=0;while(out.length<n&&by.some(b=>b.length)){const b=by[r%by.length];if(b.length)out.push(b.shift());r++}return shuffle(out)}
 const score=()=>T&&T.kind==="quiz"?T.ans.filter(a=>a===0).length:0;
+const seenCount=()=>Object.keys(S.seen).filter(id=>QID[id]!=null).length;
+function overall(){return Math.min(1,.4*S.st.length/M.length+.2*S.sk.length/Math.max(1,SK.length)+.1*S.sc.length/Math.max(1,SC.length)+.3*seenCount()/Q.length)}
+function accuracy(){let c=0,n=0;for(const k in S.qs){c+=S.qs[k][0];n+=S.qs[k][1]}return n?Math.round(c/n*100):null}
+function streak(){const set=new Set(S.days);let d=new Date(),n=0;if(!set.has(today()))d.setDate(d.getDate()-1);for(;;){const p=x=>String(x).padStart(2,"0"),k=`${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}`;if(!set.has(k))break;n++;d.setDate(d.getDate()-1)}return n}
 
 /* ---------- small renderers ---------- */
 function ring(f,label,col){f=Math.max(0,Math.min(1,f||0));const c=2*Math.PI*44,o=c*(1-f);return `<svg viewBox="0 0 104 104" class="ring" role="img" aria-label="${esc(label)}"><circle cx="52" cy="52" r="44" fill="none" stroke="rgba(127,127,127,.3)" stroke-width="12"/><circle cx="52" cy="52" r="44" fill="none" style="stroke:${col||"var(--gt)"}" stroke-width="12" stroke-linecap="round" stroke-dasharray="${c.toFixed(1)}" stroke-dashoffset="${o.toFixed(1)}" transform="rotate(-90 52 52)"/><text x="52" y="60" text-anchor="middle" font-size="24" font-weight="900" fill="currentColor">${Math.round(f*100)}%</text></svg>`}
@@ -372,53 +476,69 @@ const head=(t,l)=>`<div class="pagehead"><h2>${esc(t)}</h2>${l?`<p class="lead">
 const dots=(n,i)=>`<div class="dots" aria-hidden="true">${Array.from({length:n},(_,k)=>`<i class="${k<i?"on":k===i?"cur":""}"></i>`).join("")}</div>`;
 const pager=(i,n,lastLabel)=>`<div class="pager"><button class="btn ghost" data-pg="prev"${i===0?" disabled":""}>${ico("back")} Back</button><button class="btn" data-pg="next">${i>=n-1?(lastLabel||"Done"):"Next "+ico("next")}</button></div>`;
 const progress=(i,n,lab)=>`<div class="ltop"><div class="ltrack"><i style="width:${((i+1)/n*100).toFixed(1)}%"></i></div><span>${lab||`${i+1} / ${n}`}</span></div>`;
+const IM=window.IMG||{};
 
 /* ---------- lesson pages ---------- */
 function chunks(a){const n=Math.ceil(a.length/3),out=[];let k=0;for(let i=0;i<n;i++){const sz=Math.ceil((a.length-k)/(n-i));out.push(a.slice(k,k+sz));k+=sz}return out}
-function pagesFor(m){const p=[{t:"intro"}];m.s.forEach(([h,items],si)=>{const cs=chunks(items);cs.forEach((c,ci)=>p.push({t:"sec",h,si,ci,cn:cs.length,items:c,fig:ci===0?(FIG[m.id+":"+si]||""):""}))});p.push({t:"end"});return p}
-
+function pagesFor(m){const p=[{t:"intro"}];m.s.forEach(([h,items],si)=>{const key=m.id+":"+si,f=FIG[key]||"",im=IM[key]||"",cs=chunks(items);const imAt=f&&cs.length>1?1:0;cs.forEach((c,ci)=>p.push({t:"sec",h,si,ci,cn:cs.length,items:c,fig:(ci===0?f:"")+(ci===imAt?im:"")}))});p.push({t:"end"});return p}
+const QUIZN=15;
 function vLesson(){
   const m=M.find(x=>x.id===V.id);if(!m)return vModules();
   const pages=pagesFor(m),n=pages.length;V.page=Math.max(0,Math.min(n-1,V.page|0));const pg=pages[V.page];
-  S.pos={m:m.id,p:V.page};save();
-  let body="";
-  if(pg.t==="intro"){body=`<div class="lhero">${ico(MICON[m.id])}</div><p class="kick">Lesson ${M.indexOf(m)+1} of ${M.length}</p><h2>${esc(m.t)}</h2><p class="meta">About ${m.min} minutes · ${n-2} short pages · ${idsFor(m.id).length} practice questions</p><div class="bridge1"><b>Building on what you know.</b> ${esc(m.efaw)}</div><ol class="map">${m.s.map(s=>`<li>${esc(s[0])}</li>`).join("")}</ol>`}
+  S.pos={m:m.id,p:V.page};store.set(META.key,S);
+  let body="";const nq=idsFor(m.id).length;
+  if(pg.t==="intro"){body=`<div class="lhero">${ico(MICON[m.id])}</div><p class="kick">Lesson ${M.indexOf(m)+1} of ${M.length}</p><h2>${esc(m.t)}</h2><p class="meta">About ${m.min} minutes · ${n-2} short pages · ${nq} practice questions</p><div class="bridge1"><b>Building on what you know.</b> ${esc(m.efaw)}</div><ol class="map">${m.s.map(s=>`<li>${esc(s[0])}</li>`).join("")}</ol>`}
   else if(pg.t==="sec"){body=`<p class="kick">Part ${pg.si+1} of ${m.s.length}${pg.cn>1?` · page ${pg.ci+1} of ${pg.cn}`:""}</p><h2>${esc(pg.h)}</h2>${pg.fig}<ul class="pts">${pg.items.map(pt).join("")}</ul>`}
-  else{const on=S.st.includes(m.id),i=M.indexOf(m),nx=M[i+1];
+  else{const on=S.st.includes(m.id),i=M.indexOf(m),nx=M[i+1],lq=S.lq[m.id];
     body=`<p class="kick">Lesson complete</p><h2>${esc(m.t)}</h2><div class="trapbox">${ico("alert")}<div><b>Exam trap</b><p>${esc(m.w)}</p></div></div>
-<button class="toggle" data-m="${m.id}" aria-pressed="${on}">${on?ico("check")+" Studied":"Mark as studied"}</button>
-<div class="acts3"><button class="btn g" data-quiz="${m.id}">Quiz (${idsFor(m.id).length})</button><button class="btn ghost" data-flash="${m.id}">Flashcards</button><button class="btn ghost" data-log="${m.id}">Log study time</button></div>
+<button class="toggle" data-m="${m.id}" aria-pressed="${on}">${on?ico("check")+" Studied: tap to untick":"Mark as studied"}</button>
+<div class="acts3"><button class="btn g" data-quiz="${m.id}">Quiz: ${Math.min(QUIZN,nq)} of ${nq}${lq!=null?` · best ${lq}%`:""}</button><button class="btn ghost" data-flash="${m.id}">Flashcards</button><button class="btn ghost" data-log="${m.id}">Log study time</button></div>
 ${nx?`<a class="nextmod" href="#lesson-${nx.id}">Next lesson: ${esc(nx.t)} ${ico("next")}</a>`:`<a class="nextmod" href="#practise">Last lesson done: try a full mock ${ico("next")}</a>`}`}
   return `<div class="page paged">${progress(V.page,n)}<article class="lcard" id="swipe">${body}</article>${pager(V.page,n,"All lessons")}</div>`;
 }
 
 /* ---------- views ---------- */
+function saveLine(){if(cloud.state==="on")return "Saving to your Claude account";if(!storageOK)return "Progress can't be saved in this view";return "Progress saves on this device"}
 function vHome(){
-  const f=S.st.length/M.length,pm=S.pos&&M.find(x=>x.id===S.pos.m);
+  const f=overall(),pm=S.pos&&M.find(x=>x.id===S.pos.m);
   let resume;
   if(pm&&!S.st.includes(pm.id))resume={h:`#lesson-${pm.id}`,t:`Continue: ${pm.t}`};
   else{const nx=M.find(x=>!S.st.includes(x.id));resume=nx?{h:`#lesson-${nx.id}`,t:`${S.st.length?"Next":"Start"}: ${nx.t}`}:{h:"#practise",t:"All lessons studied: take a mock"}}
   const T1=[["start","flag","Start here",`What's new at ${META.short}`,"y"],["modules","book","Lessons",`${S.st.length} of ${M.length} studied`,"g"]];
   if(META.ecg)T1.push(["ecg","wave","ECG trainer","14 rhythms on real paper","r"]);
-  T1.push(["practise","check","Mock exam",S.best==null?`${Math.min(40,Q.length)} questions`:`Best ${S.best}%`,""],["flash","cards","Flashcards","20 at a time",""],["skills","hand","Skills lab",`${S.sk.length} of ${SK.length} practised`,""],["scens","play","Scenarios",`${SC.length} drills`,""],["numbers","hash","Numbers",`${N.length} to know`,""],["glossary","book","Glossary",`${G.length} terms`,""],["plan","calendar","Study plan",`${S.pw.length} of ${P.length} done`,""],["cpd","clock","CPD log",`${cpdTotal()} of 118 hours`,""],["assess","award","Assessment","How you're tested",""]);
+  T1.push(["practise","check","Mock exam",S.best==null?`${Q.length} questions in the pool`:`Best ${S.best}%`,""],["progress","award","My progress",`${Math.round(f*100)}% · ${streak()} day streak`,""],["flash","cards","Flashcards","20 at a time",""],["skills","hand","Skills lab",`${S.sk.length} of ${SK.length} practised`,""],["scens","play","Scenarios",`${S.sc.length} of ${SC.length} done`,""],["numbers","hash","Numbers",`${N.length} to know`,""],["glossary","book","Glossary",`${G.length} terms`,""],["plan","calendar","Study plan",`${S.pw.length} of ${P.length} done`,""],["cpd","clock","CPD log",`${cpdTotal()} of 118 hours`,""],["assess","flag","Assessment","How you're tested",""]);
   return `<section class="hhero"><div class="in"><div class="sw" role="group" aria-label="Choose a course">${["frec3","frec4","frec5"].map(c=>`<button data-c="${c}" aria-pressed="${c===cur}">${COURSES[c].META.short}</button>`).join("")}</div>
 <div class="hgrid"><div><h1>${esc(META.title)}</h1><p class="sub">${esc(META.sub)}</p><a class="btn" href="${resume.h}">${esc(resume.t)} ${ico("next")}</a></div>
-<div class="ringbox">${ring(f,`${Math.round(f*100)}% of lessons studied`,"#e4ee1e")}<p><b>${S.st.length}/${M.length}</b> lessons<br><b>${S.sk.length}/${SK.length}</b> skills<br>Best mock <b>${S.best==null?"–":S.best+"%"}</b></p></div></div></div></section>
+<a class="ringbox" href="#progress">${ring(f,`${Math.round(f*100)}% through the course`,"#e4ee1e")}<p><b>${S.st.length}/${M.length}</b> lessons<br><b>${seenCount()}/${Q.length}</b> questions seen<br>Best mock <b>${S.best==null?"–":S.best+"%"}</b></p><span class="go">${ico("next")}</span></a></div></div></section>
 <div class="batt" aria-hidden="true"></div>
-<div class="page wide">${META.preview?`<p class="prev">${esc(META.short)} is being built in stages: an overview, how to prepare and the first clinical lessons so far.</p>`:""}
+<div class="page wide">${!storageOK?`<p class="warn">${ico("alert")} This view can't save your progress. Open the app from your Home Screen icon, or in Safari or Chrome rather than a private window.</p>`:""}${META.preview?`<p class="prev">${esc(META.short)} is being built in stages: an overview, how to prepare and the first clinical lessons so far.</p>`:""}
 <div class="tilegrid">${T1.map(([v,i,t,s,c])=>{const inner=`<div class="ic">${ico(i)}</div><div><b>${t}</b><span>${esc(s)}</span></div>`;return v==="flash"?`<button class="tile ${c}" data-act="flash">${inner}</button>`:`<a class="tile ${c}" href="#${v}">${inner}</a>`}).join("")}</div>
-<p class="small note">Unofficial study aid for personal revision, not produced by Qualsafe. Your centre's materials and instructors set the protocols and scope you're assessed on.</p></div>`;
+<p class="small note">${esc(saveLine())}. Unofficial study aid for personal revision, not produced by Qualsafe. Your centre's materials and instructors set the protocols and scope you're assessed on.</p></div>`;
 }
-function vModules(){return `<div class="page">${head(`${M.length} lessons`,META.modLead)}<div class="list">${M.map((m,i)=>{const on=S.st.includes(m.id),inp=!on&&S.pos&&S.pos.m===m.id;return `<a class="row1${on?" done":""}" href="#lesson-${m.id}"><div class="ic">${ico(on?"check":MICON[m.id])}</div><div class="tx"><b>${i+1}. ${esc(m.t)}</b><span>${on?"Studied · ":inp?"In progress · ":""}About ${m.min} min · ${idsFor(m.id).length} questions</span></div><span class="go">${ico("next")}</span></a>`}).join("")}</div></div>`}
-function vSkills(){return `<div class="page">${head("Skills lab","The procedures you'll be watched doing. Tap one and step through it out loud until the order is automatic.")}<div class="list">${SK.map(k=>{const on=S.sk.includes(k.id);return `<a class="row1${on?" done":""}" href="#skill-${k.id}"><div class="ic">${ico(on?"check":"hand")}</div><div class="tx"><b>${esc(k.t)}</b><span>${on?"Practised · ":""}${k.st.length} steps</span></div><span class="go">${ico("next")}</span></a>`}).join("")}</div></div>`}
+function vProgress(){
+  const f=overall(),acc=accuracy(),sc=seenCount(),stk=streak();
+  const rows=M.map((m,i)=>{const q=S.qs[m.id],a=q&&q[1]?Math.round(q[0]/q[1]*100):null,on=S.st.includes(m.id),lq=S.lq[m.id];return `<a class="prow" href="#lesson-${m.id}"><span class="pt ${on?"on":""}">${on?ico("check"):i+1}</span><span class="pn">${esc(m.t)}<small>${a==null?"No questions answered yet":`${a}% of ${q[1]} answers right`}${lq!=null?` · quiz best ${lq}%`:""}</small></span><span class="bt"><i class="${a==null?"":a>=85?"hi":a>=70?"mid":"lo"}" style="width:${a||0}%"></i></span></a>`}).join("");
+  const xrows=XM.filter(x=>QM.includes(x)).map(x=>{const q=S.qs[x.id],a=q&&q[1]?Math.round(q[0]/q[1]*100):null;return `<div class="prow"><span class="pt">${ico(x.id==="x-gloss"?"book":x.id==="x-skill"?"hand":"play")}</span><span class="pn">${esc(x.t)}<small>${a==null?"No questions answered yet":`${a}% of ${q[1]} answers right`}</small></span><span class="bt"><i class="${a==null?"":a>=85?"hi":a>=70?"mid":"lo"}" style="width:${a||0}%"></i></span></div>`}).join("");
+  const hist=S.hist.slice(0,10).map(h=>{const d=new Date(h.t);return `<li><span>${d.toLocaleDateString("en-GB",{day:"numeric",month:"short"})}</span><b>${esc(h.l)}</b><em class="${h.c/h.n>=.85?"hi":h.c/h.n>=.7?"mid":"lo"}">${Math.round(h.c/h.n*100)}%</em></li>`}).join("");
+  return `<div class="page">${head(`${META.short}: my progress`)}
+<div class="cpdtop">${ring(f,`${Math.round(f*100)}% through the course`)}<div><b style="font-size:20px">Course progress</b><br><span class="small">Lessons, skills, scenarios and how much of the question pool you've seen</span></div></div>
+<div class="fstats"><div class="g"><b>${S.st.length}/${M.length}</b><span>lessons studied</span></div><div><b>${S.sk.length}/${SK.length}</b><span>skills practised</span></div><div><b>${S.sc.length}/${SC.length}</b><span>scenarios done</span></div><div><b>${sc}/${Q.length}</b><span>questions seen</span></div><div class="y"><b>${acc==null?"–":acc+"%"}</b><span>answers right overall</span></div><div><b>${S.best==null?"–":S.best+"%"}</b><span>best full mock</span></div><div><b>${S.days.length}</b><span>days studied</span></div><div><b>${stk}</b><span>day streak</span></div></div>
+<h3 class="sec2">By lesson</h3><div class="plist">${rows}${xrows}</div>
+<h3 class="sec2">Recent tests</h3>${hist?`<ol class="hist">${hist}</ol>`:`<p class="small">No tests yet. Lesson quizzes, Quick 10s and mocks all show up here.</p>`}
+<h3 class="sec2">Where it's saved</h3><p class="small">${cloud.state==="on"?"Saved to your Claude account, so it's the same wherever you open this in Claude.":storageOK?"Saved on this device, in this app. Safari, the Home Screen app and the Claude version each keep their own copy. Use a backup code to move it between them.":"This view can't save progress. Open the app from your Home Screen icon instead."}</p>
+<div class="acts"><button class="btn ghost" id="bkcopy">Copy backup code</button><button class="btn ghost" id="bkshow">Restore from a code</button><span class="small" id="bkmsg" role="status"></span></div>
+<div id="bkbox" hidden><textarea id="bktxt" class="gsearch" style="min-height:110px;margin-top:10px" placeholder="Paste a backup code here" aria-label="Backup code"></textarea><div class="acts" style="margin-top:8px"><button class="btn" id="bkgo">Restore and merge</button></div></div></div>`;
+}
+function vModules(){return `<div class="page">${head(`${M.length} lessons`,META.modLead)}<div class="list">${M.map((m,i)=>{const on=S.st.includes(m.id),inp=!on&&S.pos&&S.pos.m===m.id,lq=S.lq[m.id];return `<a class="row1${on?" done":""}" href="#lesson-${m.id}"><div class="ic">${ico(on?"check":MICON[m.id])}</div><div class="tx"><b>${i+1}. ${esc(m.t)}</b><span>${on?"Studied · ":inp?"In progress · ":""}About ${m.min} min · ${idsFor(m.id).length} questions${lq!=null?` · quiz best ${lq}%`:""}</span></div><span class="go">${ico("next")}</span></a>`}).join("")}</div></div>`}
+function vSkills(){return `<div class="page">${head("Skills lab","The procedures you'll be watched doing. Step through one out loud until the order is automatic. Reaching the end ticks it off.")}<div class="list">${SK.map(k=>{const on=S.sk.includes(k.id);return `<a class="row1${on?" done":""}" href="#skill-${k.id}"><div class="ic">${ico(on?"check":"hand")}</div><div class="tx"><b>${esc(k.t)}</b><span>${on?"Practised · ":""}${k.st.length} steps</span></div><span class="go">${ico("next")}</span></a>`}).join("")}</div></div>`}
 function vSkill(){
   const k=SK.find(x=>x.id===V.id);if(!k)return vSkills();
   const n=k.st.length+1;V.page=Math.max(0,Math.min(n-1,V.page|0));let body;
   if(V.page<k.st.length)body=`<p class="kick">${esc(k.t)}</p><div class="stepnum">${V.page+1}</div><p class="steptx">${esc(k.st[V.page])}</p>${dots(k.st.length,V.page)}`;
-  else{const on=S.sk.includes(k.id);body=`<p class="kick">${esc(k.t)}</p><h2>What assessors look for</h2><div class="keyl">${esc(k.a)}</div><h3 class="sec2">All steps</h3><ol class="reveal all">${k.st.map(s=>`<li>${esc(s)}</li>`).join("")}</ol><button class="toggle" style="margin-top:14px" data-k="${k.id}" aria-pressed="${on}">${on?ico("check")+" I can do this without looking":"Tick when you can do it without looking"}</button>`}
+  else{const on=S.sk.includes(k.id);body=`<p class="kick">${esc(k.t)}</p><h2>What assessors look for</h2><div class="keyl">${esc(k.a)}</div><h3 class="sec2">All steps</h3><ol class="reveal all">${k.st.map(s=>`<li>${esc(s)}</li>`).join("")}</ol><button class="toggle" style="margin-top:14px" data-k="${k.id}" aria-pressed="${on}">${on?ico("check")+" Practised: tap to untick":"Mark as practised"}</button>`}
   return `<div class="page paged">${progress(V.page,n,V.page<k.st.length?`Step ${V.page+1} of ${k.st.length}`:"Summary")}<article class="lcard" id="swipe">${body}</article>${pager(V.page,n,"All skills")}</div>`;
 }
-function vScens(){return `<div class="page">${head("Scenario drills","Practicals are scenarios. Read the set-up, say out loud what you'd do, then step through the model answer.")}<div class="list">${SC.map((c,i)=>`<a class="row1" href="#scen-${c.id}"><div class="ic">${ico("play")}</div><div class="tx"><b>${i+1}. ${esc(c.t)}</b><span>${c.ans.length} steps</span></div><span class="go">${ico("next")}</span></a>`).join("")}</div></div>`}
+function vScens(){return `<div class="page">${head("Scenario drills","Practicals are scenarios. Read the set-up, say out loud what you'd do, then step through the model answer.")}<div class="list">${SC.map((c,i)=>{const on=S.sc.includes(c.id);return `<a class="row1${on?" done":""}" href="#scen-${c.id}"><div class="ic">${ico(on?"check":"play")}</div><div class="tx"><b>${i+1}. ${esc(c.t)}</b><span>${on?"Done · ":""}${c.ans.length} steps</span></div><span class="go">${ico("next")}</span></a>`}).join("")}</div></div>`}
 function vScen(){
   const c=SC.find(x=>x.id===V.id);if(!c)return vScens();
   const n=c.ans.length+2;V.page=Math.max(0,Math.min(n-1,V.page|0));let body;
@@ -431,7 +551,7 @@ function vNumbers(){return `<div class="page">${head("Numbers to know","Test you
 function vGlossary(){return `<div class="page">${head("Glossary","The medical language you'll hear on the course and see in the papers.")}<label for="gq" class="small">Search terms</label><input id="gq" class="gsearch" type="search" placeholder="For example: hypoxia" autocomplete="off" value="${esc(V.gq||"")}"><p class="small" id="gn"></p><dl id="gl"></dl></div>`}
 function vPlan(){return `<div class="page">${head(META.planH,META.planLead)}<ol class="tl">${P.map(([w,t],i)=>{const on=S.pw.includes(i);return `<li class="${on?"done":""}"><label><input type="checkbox" id="pw-${i}" data-p="${i}"${on?" checked":""}><span><b>${esc(w)}</b>${esc(t)}</span></label></li>`}).join("")}</ol></div>`}
 function vStart(){
-  const how=[["Read a lesson","short pages, one idea at a time"],["Tick it off","and log your study time"],["Quiz yourself","and do flashcards"],["Practise skills","out loud, step by step"],["Run scenarios","as if an assessor is watching"],["Full mocks","until you score 85% or more","g"]];
+  const how=[["Read a lesson","short pages; finishing it ticks it off"],["Quiz yourself","new questions come up first"],["Practise skills","out loud, step by step"],["Run scenarios","as if an assessor is watching"],["Check My progress","and redo weak lessons"],["Full mocks","until you score 85% or more","g"]];
   return `<div class="page">${head(META.startH,META.startLead)}<div class="bcards">${BR.map(r=>`<div class="bcard"><b>${esc(r[0])}</b><div class="pair"><div class="was"><i>${esc(META.cols[1])}</i>${esc(r[1])}</div><div class="arr">→</div><div class="now"><i>${esc(META.cols[2])}</i>${esc(r[2])}</div></div></div>`).join("")}</div>
 ${META.road?`<h3 class="sec2">Coming next</h3><div class="chips">${META.road.map(x=>`<span>${esc(x)}</span>`).join("")}</div>`:""}
 <h3 class="sec2">How to use this app</h3><div class="flow">${how.map(x=>`<div class="fs ${x[2]||""}"><b>${x[0]}</b><span>${x[1]}</span></div>`).join('<i class="fa">↓</i>')}</div></div>`;
@@ -443,14 +563,15 @@ function vCPD(){const t=cpdTotal();return `<div class="page">${head("CPD log","S
 <div class="acts" style="margin-top:12px"><button class="btn ghost" id="cpdcopy">Copy log</button><button class="link" id="cpdundo"${lastDel?"":" hidden"}>Undo delete</button><span id="cpdmsg" class="small" role="status"></span></div><textarea id="cpdtxt" readonly hidden aria-label="CPD log text to copy"></textarea><div class="cpdl" id="cpdl"></div></div>`}
 function vPractise(){
   if(T)return `<div class="page"><div id="qbox"></div></div>`;
-  const ts=[["full","check","Full mock",`${Math.min(40,Q.length)} questions from every lesson`,"g"],["quick","play","Quick 10","A fast warm-up","y"],["flash","cards","Flashcards","20 cards, answer in your head",""],["weak","alert","Weak spots",S.wr.length?`${S.wr.length} questions you got wrong`:"None yet",S.wr.length?"r":""]];
-  return `<div class="page">${head("Practise",`Best full mock: ${S.best==null?"not taken yet":S.best+"%"}. Aim for 85% or more. That's a practice target, not an official pass mark.`)}<div class="tilegrid">${ts.map(([a,i,t,s,c])=>`<button class="tile ${c}" data-act="${a}"${a==="weak"&&!S.wr.length?" disabled":""}><div class="ic">${ico(i)}</div><div><b>${t}</b><span>${esc(s)}</span></div></button>`).join("")}${META.ecg?`<a class="tile r" href="#ecg"><div class="ic">${ico("wave")}</div><div><b>ECG trainer</b><span>Rhythm recognition</span></div></a>`:""}</div><p class="small note">Each lesson also has its own quiz on its last page.</p></div>`;
+  const sc=seenCount();
+  const ts=[["full","check","Full mock",`40 questions from every lesson`,"g"],["quick","play","Quick 10","A fast warm-up","y"],["flash","cards","Flashcards","20 cards, answer in your head",""],["weak","alert","Weak spots",S.wr.length?`${S.wr.length} questions you got wrong`:"None yet",S.wr.length?"r":""]];
+  return `<div class="page">${head("Practise",`${Q.length} questions in the pool. You've seen ${sc}; the ones you haven't seen come up first. Best full mock: ${S.best==null?"not taken yet":S.best+"%"}. Aim for 85% or more, a practice target, not an official pass mark.`)}<div class="tilegrid">${ts.map(([a,i,t,s,c])=>`<button class="tile ${c}" data-act="${a}"${a==="weak"&&!S.wr.length?" disabled":""}><div class="ic">${ico(i)}</div><div><b>${t}</b><span>${esc(s)}</span></div></button>`).join("")}${META.ecg?`<a class="tile r" href="#ecg"><div class="ic">${ico("wave")}</div><div><b>ECG trainer</b><span>Rhythm recognition</span></div></a>`:""}<a class="tile" href="#progress"><div class="ic">${ico("award")}</div><div><b>My progress</b><span>Scores by lesson</span></div></a></div><p class="small note">Each lesson also has its own quiz on its last page.</p></div>`;
 }
 function vECG(){return `<div class="page">${head("ECG rhythm trainer","A new 6-second strip every time at 25 mm/s (one large square = 0.2 s). Use the five steps: activity, rate, regularity, P waves and PR, QRS width.")}<div id="ecgbox"></div><details class="card" id="ecggal"><summary>Rhythm gallery: every rhythm and its key features</summary><div class="gal" id="galbox" style="padding:0 16px 16px"></div></details></div>`}
 
-const VIEWS={home:[vHome,""],start:[vStart,"Start here"],plan:[vPlan,"Study plan"],modules:[vModules,"Lessons"],lesson:[vLesson,""],skills:[vSkills,"Skills lab"],skill:[vSkill,""],scens:[vScens,"Scenarios"],scen:[vScen,""],numbers:[vNumbers,"Numbers"],glossary:[vGlossary,"Glossary"],cpd:[vCPD,"CPD log"],assess:[vAssess,"Assessment"],practise:[vPractise,"Practise"],ecg:[vECG,"ECG trainer"]};
+const VIEWS={home:[vHome,""],start:[vStart,"Start here"],plan:[vPlan,"Study plan"],modules:[vModules,"Lessons"],lesson:[vLesson,""],skills:[vSkills,"Skills lab"],skill:[vSkill,""],scens:[vScens,"Scenarios"],scen:[vScen,""],numbers:[vNumbers,"Numbers"],glossary:[vGlossary,"Glossary"],cpd:[vCPD,"CPD log"],assess:[vAssess,"Assessment"],practise:[vPractise,"Practise"],ecg:[vECG,"ECG trainer"],progress:[vProgress,"My progress"]};
 const PARENT={lesson:"modules",skill:"skills",scen:"scens",ecg:"practise"};
-const TAB={home:"home",start:"home",plan:"home",numbers:"home",glossary:"home",assess:"home",skills:"home",skill:"home",scens:"home",scen:"home",modules:"learn",lesson:"learn",practise:"practise",ecg:"practise",cpd:"cpd"};
+const TAB={home:"home",start:"home",plan:"home",numbers:"home",glossary:"home",assess:"home",skills:"home",skill:"home",scens:"home",scen:"home",progress:"home",modules:"learn",lesson:"learn",practise:"practise",ecg:"practise",cpd:"cpd"};
 
 /* ---------- render + router ---------- */
 let galDone=false;
@@ -470,24 +591,28 @@ function render(){
 function courseFor(view,id){if(!id)return null;const key=view==="lesson"?"M":view==="skill"?"SK":view==="scen"?"SC":null;if(!key)return null;return Object.keys(COURSES).find(k=>COURSES[k][key].some(x=>x.id===id))||null}
 function parse(){let h="";try{h=decodeURIComponent(location.hash.slice(1))}catch(e){}if(!/^[a-z0-9-]*$/.test(h))h="";if(h.startsWith("mod-"))h="lesson-"+h.slice(4);const i=h.indexOf("-");let view=i<0?h:h.slice(0,i),id=i<0?"":h.slice(i+1);if(!VIEWS[view]){view="home";id=""}return{view,id}}
 let resumeOnce=null;
-function route(){const r=parse();const c=courseFor(r.view,r.id);if(c&&c!==cur)load(c);let page=0;if(r.view==="lesson"&&S.pos&&S.pos.m===r.id&&(!S.st.includes(r.id)||(resumeOnce===r.id)))page=S.pos.p|0;resumeOnce=null;V={view:r.view,id:r.id,page,gq:V.gq};render();top0()}
+function pageCount(){const v=V.view;if(v==="lesson"){const m=M.find(x=>x.id===V.id);return m?pagesFor(m).length:0}if(v==="skill"){const k=SK.find(x=>x.id===V.id);return k?k.st.length+1:0}if(v==="scen"){const c=SC.find(x=>x.id===V.id);return c?c.ans.length+2:0}return 0}
+/* finishing a lesson, skill or scenario ticks it off by itself */
+function arrive(){const n=pageCount();if(!n||V.page!==n-1)return;const lists={lesson:"st",skill:"sk",scen:"sc"},k=lists[V.view],id=V.id;if(!k||S[k].includes(id))return;S[k].push(id);markDay();save();toast(V.view==="lesson"?"Lesson ticked off":V.view==="skill"?"Skill ticked off":"Scenario ticked off")}
+function route(){const r=parse();const c=courseFor(r.view,r.id);if(c&&c!==cur)load(c);let page=0;if(r.view==="lesson"&&S.pos&&S.pos.m===r.id&&(!S.st.includes(r.id)||(resumeOnce===r.id)))page=S.pos.p|0;resumeOnce=null;V={view:r.view,id:r.id,page,gq:V.gq};if(page)arrive();render();top0()}
 function go(view,id){const h=view+(id?"-"+id:"");if(location.hash.slice(1)===h)route();else location.hash=h}
 addEventListener("hashchange",route);
-function pageCount(){const v=V.view;if(v==="lesson"){const m=M.find(x=>x.id===V.id);return m?pagesFor(m).length:0}if(v==="skill"){const k=SK.find(x=>x.id===V.id);return k?k.st.length+1:0}if(v==="scen"){const c=SC.find(x=>x.id===V.id);return c?c.ans.length+2:0}return 0}
-function turn(d){const n=pageCount();if(!n)return;const np=V.page+d;if(np<0)return;if(np>=n){go(PARENT[V.view]);return}V.page=np;render();top0()}
+function turn(d){const n=pageCount();if(!n)return;const np=V.page+d;if(np<0)return;if(np>=n){go(PARENT[V.view]);return}V.page=np;if(d>0){if(markDay())save();arrive()}render();top0()}
 
 /* ---------- glossary ---------- */
 function renderGloss(){const inp=$("#gq");if(!inp)return;const q=(inp.value||"").trim().toLowerCase();V.gq=inp.value;const r=G.filter(([a,b])=>!q||a.toLowerCase().includes(q)||b.toLowerCase().includes(q));$("#gl").innerHTML=r.map(([a,b])=>`<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join("");$("#gn").textContent=r.length?`${r.length} of ${G.length} terms`:"No terms match. Try a shorter word."}
 
 /* ---------- quiz and flashcards ---------- */
-function start(ids,label,full){if(!ids.length)return;T={kind:"quiz",label,full:!!full,items:shuffle(ids).map(i=>({i,ord:shuffle([0,1,2,3])})),k:0,ans:[],fin:false};go("practise")}
-function flash(ids,label){if(!ids.length)return;T={kind:"flash",label,items:shuffle(ids),k:0,show:false,res:{}};go("practise")}
+function start(ids,label,full,from){if(!ids.length)return;T={kind:"quiz",label,full:!!full,from:from||null,items:shuffle(ids).map(i=>({i,ord:shuffle([0,1,2,3])})),k:0,ans:[],fin:false};go("practise")}
+function flash(ids,label,from){if(!ids.length)return;T={kind:"flash",label,from:from||null,items:shuffle(ids),k:0,show:false,res:{}};go("practise")}
+function record(qi,ok){const q=Q[qi];S.seen[q.id]=(S.seen[q.id]||0)+1;if(ok!=null){const a=S.qs[q.m]||[0,0];S.qs[q.m]=[a[0]+(ok?1:0),a[1]+1];S.wr=S.wr.filter(x=>x!==q.id);if(!ok)S.wr.push(q.id)}markDay();save()}
+function finish(){const n=T.items.length,c=score(),p=Math.round(c/n*100);T.fin=true;S.hist.unshift({t:Date.now(),l:T.label,c,n});S.hist=S.hist.slice(0,40);if(T.full&&(S.best==null||p>S.best))S.best=p;if(T.from)S.lq[T.from]=Math.max(S.lq[T.from]||0,p);save()}
 function drawQ(){
   const box=$("#qbox");if(!box)return;
   if(T.kind==="flash")return drawF(box);
   if(T.fin)return drawRes(box);
   const it=T.items[T.k],q=Q[it.i],a=T.ans[T.k],done=a!=null;
-  box.innerHTML=`<div class="qtop"><span>Question ${T.k+1} of ${T.items.length}</span><span>${score()} correct</span></div><div class="track"><i style="width:${(T.k/T.items.length*100).toFixed(1)}%"></i></div><p class="mtag">${esc(modName(q.m))}</p><h3 class="qq">${esc(q.q)}</h3>
+  box.innerHTML=`<div class="qtop"><span>Question ${T.k+1} of ${T.items.length}</span><span>${score()} correct</span></div><div class="track"><i style="width:${(T.k/T.items.length*100).toFixed(1)}%"></i></div><p class="mtag">${esc(modName(q.m))}${seenN(it.i)<=(done?1:0)?' <span class="badge">New</span>':""}</p><h3 class="qq">${esc(q.q)}</h3>
 <div class="opts">${it.ord.map(o=>{let c="";if(done){if(o===0)c=" ok";else if(o===a)c=" bad"}return `<button class="opt${c}" data-o="${o}"${done?" disabled":""}>${esc(q.o[o])}</button>`}).join("")}</div>
 ${done?`<div class="fb ${a===0?"good":"nope"}" role="status"><b>${a===0?"Correct.":"Not quite."}</b> ${esc(q.e)}</div><div class="pager" style="padding-top:4px"><button class="btn" id="next">${T.k+1<T.items.length?"Next question "+ico("next"):"See results"}</button></div>`:""}
 <div class="acts"><button class="link" id="quit">End test</button></div>`;
@@ -503,9 +628,9 @@ function drawF(box){
 }
 function drawRes(box){
   const n=T.items.length,c=score(),pct=Math.round(c/n*100),rows=T.items.map((it,k)=>({it,k}));
-  const per=M.map(m=>{const r=rows.filter(x=>Q[x.it.i].m===m.id);return{m,t:r.length,c:r.filter(x=>T.ans[x.k]===0).length}}).filter(x=>x.t);
+  const per=QM.map(m=>{const r=rows.filter(x=>Q[x.it.i].m===m.id);return{m,t:r.length,c:r.filter(x=>T.ans[x.k]===0).length}}).filter(x=>x.t);
   const wrong=rows.filter(x=>T.ans[x.k]!==0);
-  box.innerHTML=`<div class="res">${ring(c/n,`${pct}% correct`)}<p><b>${c} of ${n} correct</b> · ${esc(T.label)}</p><p>${pct>=85?"Strong: you're on track.":pct>=70?"Getting there. Go back over the weaker lessons below.":"Work through the lessons below again, then retry."}</p></div>
+  box.innerHTML=`<div class="res">${ring(c/n,`${pct}% correct`)}<p><b>${c} of ${n} correct</b> · ${esc(T.label)}</p><p>${pct>=85?"Strong: you're on track.":pct>=70?"Getting there. Go back over the weaker lessons below.":"Work through the lessons below again, then retry."}</p><p class="small">Saved to My progress.</p></div>
 <h3>By lesson</h3><div class="bars">${per.map(x=>{const f=x.c/x.t;return `<div class="bar2"><span>${esc(x.m.t)}</span><div class="bt"><i class="${f>=.85?"hi":f>=.7?"mid":"lo"}" style="width:${f*100}%"></i></div><b>${x.c}/${x.t}</b></div>`}).join("")}</div>
 ${wrong.length?`<h3>Review your mistakes</h3>${wrong.map(x=>{const q=Q[x.it.i],a=T.ans[x.k];return `<details class="rev"><summary>${esc(q.q)}</summary><p><span class="bad-t">You said:</span> ${esc(a==null?"No answer":q.o[a])}</p><p><span class="ok-t">Answer:</span> ${esc(q.o[0])}</p><p>${esc(q.e)}</p></details>`}).join("")}`:"<p>No mistakes. Nice work.</p>"}
 <div class="acts" style="margin-top:12px">${wrong.length?`<button class="btn" id="retry">Retry mistakes (${wrong.length})</button>`:""}<button class="btn g" id="full2">New full mock</button><button class="link" id="quit">Close</button></div>`;
@@ -542,6 +667,10 @@ document.addEventListener("submit",e=>{
   render();$("#cpdmsg").textContent=`Added ${h} h.`;
 });
 
+/* ---------- backup codes (move progress between copies of the app) ---------- */
+function backupCode(){const o={v:1};for(const k of KEYS)o[k]=store.get(k,null);o.frecCPD=C;const s=JSON.stringify(o);return "FREC1:"+btoa(unescape(encodeURIComponent(s)))}
+function restoreCode(code){const m=/FREC1:([A-Za-z0-9+/=\s]+)/.exec(code||"");if(!m)throw new Error("bad");const o=JSON.parse(decodeURIComponent(escape(atob(m[1].replace(/\s/g,"")))));let n=0;for(const k of KEYS)if(o[k]){store.set(k,mergeS(store.get(k,{}),o[k]));n++;cloudQueue(k)}if(o.frecCPD){C=mergeC(C,o.frecCPD);cpdSave();n++}S=readS(META.key);return n}
+
 /* ---------- events ---------- */
 document.addEventListener("click",e=>{
   const b=e.target.closest("button");if(!b)return;
@@ -549,17 +678,20 @@ document.addEventListener("click",e=>{
   if(d.c){if(d.c!==cur){load(d.c);render();top0()}return}
   if(d.pg){turn(d.pg==="next"?1:-1);return}
   if(id==="backbtn"){if(V.view==="practise"&&T&&T.from){resumeOnce=T.from;go("lesson",T.from)}else go(PARENT[V.view]||"home");return}
-  if(d.quiz){start(idsFor(d.quiz),"Lesson quiz: "+modName(d.quiz));if(T)T.from=d.quiz;return}
-  if(d.flash){flash(idsFor(d.flash),"Flashcards: "+modName(d.flash));if(T)T.from=d.flash;return}
+  if(d.quiz){start(leastSeen(idsFor(d.quiz),QUIZN),"Lesson quiz: "+modName(d.quiz),false,d.quiz);return}
+  if(d.flash){flash(leastSeen(idsFor(d.flash),20),"Flashcards: "+modName(d.flash),d.flash);return}
   if(d.log){const m=M.find(x=>x.id===d.log);if(m){pendingLog={a:`${META.short} prep course: ${m.t}`,h:String(Math.max(0.25,Math.round(m.min/15)/4))};go("cpd")}return}
   if(d.m){S.st=S.st.filter(x=>x!==d.m);if(b.getAttribute("aria-pressed")!=="true")S.st.push(d.m);save();render();return}
   if(d.k){S.sk=S.sk.filter(x=>x!==d.k);if(b.getAttribute("aria-pressed")!=="true")S.sk.push(d.k);save();render();return}
   if(d.flip!=null){const i=+d.flip,on=b.getAttribute("aria-pressed")!=="true";on?flipped.add(i):flipped.delete(i);b.setAttribute("aria-pressed",on);b.querySelector("b").innerHTML=on?esc(N[i][0]):"&nbsp;";return}
   if(id==="flipall"){flipAll=!flipAll;flipped=new Set();render();return}
-  if(d.act){const a=d.act;if(a==="full")start(pick(40),"Full mock",true);else if(a==="quick")start(pick(10),"Quick 10");else if(a==="flash")flash(pick(20),"Flashcards");else if(a==="weak"&&S.wr.length)start(S.wr.slice(),"Weak spots");return}
-  if(d.del!=null){const i=+d.del;lastDel={x:C.e[i],i};C.e.splice(i,1);cpdSave();render();$("#cpdmsg").textContent="Entry deleted.";return}
-  if(id==="cpdundo"&&lastDel){C.e.splice(Math.min(lastDel.i,C.e.length),0,lastDel.x);lastDel=null;cpdSave();render();$("#cpdmsg").textContent="Restored.";return}
+  if(d.act){const a=d.act;if(a==="full")start(pick(40),"Full mock",true);else if(a==="quick")start(pick(10),"Quick 10");else if(a==="flash")flash(pick(20),"Flashcards");else if(a==="weak"&&S.wr.length)start(S.wr.map(x=>QID[x]).filter(x=>x!=null),"Weak spots");return}
+  if(d.del!=null){const i=+d.del;lastDel={x:C.e[i],i};C.del=[...(C.del||[]),C.e[i].at];C.e.splice(i,1);cpdSave();render();$("#cpdmsg").textContent="Entry deleted.";return}
+  if(id==="cpdundo"&&lastDel){C.del=(C.del||[]).filter(a=>a!==lastDel.x.at);C.e.splice(Math.min(lastDel.i,C.e.length),0,lastDel.x);lastDel=null;cpdSave();render();$("#cpdmsg").textContent="Restored.";return}
   if(id==="cpdcopy"){const txt=cpdText(),ta=$("#cpdtxt");const fb=()=>{ta.hidden=false;ta.value=txt;ta.focus();ta.select();$("#cpdmsg").textContent="Couldn't copy automatically: the log is selected below, copy it from there."};try{navigator.clipboard.writeText(txt).then(()=>{$("#cpdmsg").textContent="Log copied. Paste it into your portfolio.";ta.hidden=true},fb)}catch(err){fb()}return}
+  if(id==="bkcopy"){const code=backupCode(),box=$("#bkbox"),ta=$("#bktxt");const fb=()=>{box.hidden=false;ta.value=code;ta.focus();ta.select();$("#bkmsg").textContent="Copy the code below and keep it somewhere safe."};try{navigator.clipboard.writeText(code).then(()=>{$("#bkmsg").textContent="Backup code copied. Paste it into a note to keep it."},fb)}catch(err){fb()}return}
+  if(id==="bkshow"){const box=$("#bkbox");box.hidden=false;$("#bktxt").value="";$("#bktxt").focus();$("#bkmsg").textContent="";return}
+  if(id==="bkgo"){try{const n=restoreCode($("#bktxt").value);render();toast(n?"Progress restored and merged":"Nothing to restore in that code")}catch(err){$("#bkmsg").textContent="That doesn't look like a backup code from this app."}return}
   if(d.e){if(E&&E.ans==null){E.ans=d.e;E.n++;if(E.ans===E.id)E.c++;drawE()}return}
   if(id==="enext"){newStrip();drawE();return}
   if(id==="full2"){start(pick(40),"Full mock",true);return}
@@ -567,14 +699,14 @@ document.addEventListener("click",e=>{
   if(!T)return;
   if(id==="quit"){T=null;render();top0();return}
   if(T.kind==="quiz"){
-    if(d.o!=null&&!T.fin&&T.ans[T.k]==null){const o=+d.o,qi=T.items[T.k].i;T.ans[T.k]=o;S.wr=S.wr.filter(x=>x!==qi);if(o!==0)S.wr.push(qi);save();drawQ();const nx=$("#next");if(nx)nx.focus({preventScroll:true});return}
-    if(id==="next"){if(T.k+1<T.items.length)T.k++;else{T.fin=true;if(T.full){const p=Math.round(score()/T.items.length*100);if(S.best==null||p>S.best){S.best=p;save()}}}drawQ();top0();return}
+    if(d.o!=null&&!T.fin&&T.ans[T.k]==null){const o=+d.o,qi=T.items[T.k].i;T.ans[T.k]=o;record(qi,o===0);drawQ();const nx=$("#next");if(nx)nx.focus({preventScroll:true});return}
+    if(id==="next"){if(T.k+1<T.items.length)T.k++;else finish();drawQ();top0();return}
     if(id==="retry"){start(T.items.filter((it,k)=>T.ans[k]!==0).map(it=>it.i),"Your mistakes");return}
   }else{
     const i=T.items[T.k];
     if(id==="reveal"){T.show=true;drawQ();return}
-    if(id==="knew"){if(!(i in T.res))T.res[i]=true;T.k++;T.show=false;drawQ();top0();return}
-    if(id==="again"){if(!(i in T.res))T.res[i]=false;T.items.push(i);T.k++;T.show=false;drawQ();top0();return}
+    if(id==="knew"){if(!(i in T.res)){T.res[i]=true;record(i,null)}T.k++;T.show=false;drawQ();top0();return}
+    if(id==="again"){if(!(i in T.res)){T.res[i]=false;record(i,null)}T.items.push(i);T.k++;T.show=false;drawQ();top0();return}
   }
 });
 document.addEventListener("change",e=>{const c=e.target;if(c.dataset&&c.dataset.p!=null){const k=+c.dataset.p;S.pw=S.pw.filter(x=>x!==k);if(c.checked)S.pw.push(k);save();c.closest("li").classList.toggle("done",c.checked)}});
@@ -600,11 +732,11 @@ function init(d){
   if(typeof d.page==="number"&&pageCount()){V.page=d.page;render()}
   if(d.gq&&V.view==="glossary"){$("#gq").value=d.gq;renderGloss()}
   if(d.cf&&V.view==="cpd")setForm(d.cf);
+  cloudInit();
 }
 const hot=window.claude&&window.claude.hot;
 if(hot&&hot.snapshot)hot.snapshot(()=>({cur,T,page:V.page,gq:V.gq||"",cf:cpdForm()}));
 if(hot&&hot.ready)hot.ready(init);else init((hot&&hot.data)||{});
-}
-</script>
+}</script>
 </body>
 </html>
